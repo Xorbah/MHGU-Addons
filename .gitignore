@@ -1,0 +1,47 @@
+# Local installations, game data and saves
+**/save/
+**/saves/
+**/data/
+**/mods/
+**/cache/
+**/cheats/
+**/engine_modules/
+**/romfs/
+**/exefs/
+*.arc
+*.nsp
+*.xci
+*.nca
+*.nro
+*.nso
+*.ips
+*.bin
+*.key
+*.keys
+*.pem
+*.ini
+.env
+.env.*
+# Local tools and build output
+.venv/
+__pycache__/
+*.py[cod]
+*.dll
+*.exe
+*.o
+*.so
+*.a
+*.wasm
+/build/
+/out/
+/work/
+# Session logs, raw captures and editor state
+*.log
+*.jsonl
+*.mp4
+*.wav
+*.zip
+.codex-attachments/
+.vscode/
+.idea/
+.DS_Store
