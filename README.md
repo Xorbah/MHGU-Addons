@@ -2,7 +2,11 @@
 
 Greatbow adds a grounded ranged weapon to MHGURecomp. Plant the lower limb, commit to a slow draw and fire a single heavy greatarrow. The regular Bow keeps its own category. Greatbow has 29 forge entries, branching upgrades, six Hunter Styles and dedicated Hunter Arts.
 
-**Development source for English MHGU 1.4.0, MHGURecomp 0.20.5 and Definitive Edition 3.1.1.** A playable installation also needs compatible local game data, prepared mod inputs and generated resources. Game files, saves and ready-to-install builds are excluded.
+**[Download Greatbow v0.1.0 for Windows x64](https://github.com/Xorbah/MHGU-Addons/releases/download/greatbow-v0.1.0/Greatbow-v0.1.0-win64.zip)** · [Installation guide](release/INSTALL.txt) · [Release notes and checksum](https://github.com/Xorbah/MHGU-Addons/releases/tag/greatbow-v0.1.0)
+
+This prerelease requires the supported MHGURecomp 0.20.5 build and English MHGU 1.4.0 data. Extract the entire ZIP and open **Install Greatbow.exe**. Select your `mhgurecomp.exe`. Setup verifies the build, downloads the pinned Definitive Edition and Magnet Spike dependencies and generates the mod from your local files. Open **Greatbow-0.1.0 → Play Greatbow.exe** beside the game to start a separate hunter profile. The original installation and saves stay separate.
+
+The source checkout includes the [installer and packaging tools](release). The game, port and personal saves are excluded.
 
 ## Playing Greatbow
 

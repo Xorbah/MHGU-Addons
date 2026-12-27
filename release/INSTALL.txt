@@ -1,0 +1,57 @@
+GREATBOW 0.1.0  |  WINDOWS x64  |  PRE-RELEASE
+
+REQUIREMENTS
+Use the English MHGU 1.4.0 data with the supported Windows MHGURecomp
+0.20.5 build, .NET Framework 4.8 and a writable game directory.
+The installer checks the executable, game DLL, main and donor resources.
+Keep at least 500 MB free, plus space for the game's normal shader cache.
+This package does not include the game, the port or a hunter save.
+
+INSTALL
+1. Close the game. Extract the entire ZIP to a short, writable path.
+2. Open Greatbow-Setup and double-click Install Greatbow.exe.
+3. Choose the supported mhgurecomp.exe. Confirm the new profile location.
+4. Once setup finishes, open Greatbow-0.1.0 beside mhgurecomp.exe.
+   Double-click Play Greatbow.exe there whenever you want to use the mod.
+
+The installer and launcher are unsigned. Verify the ZIP against the
+SHA-256 file on GitHub before running. No administrator access is needed.
+Setup downloads two pinned prerequisites from their GitHub publishers.
+For offline setup, place these unchanged ZIPs beside Install Greatbow.exe.
+https://github.com/Scrimas/MHGU-Definitive-Edition-Packages/releases/download/v3.1.1/core-3.1.1.zip
+https://github.com/403JT/MHGURecomp-Magnet-Spike/releases/download/Magnet-Spike-v0.2.3-beta.7/Magnet-Spike-v0.1.0-beta.7.5.zip
+
+PROFILE AND SAVES
+Setup builds the resources locally from your game data. The launcher
+uses the new profile's own mods, engine modules, settings and saves.
+Start a new hunter. No saves are imported. Personal save migration has
+not been tested for this release. Keep the folder beside the game.
+Do not load a hunter carrying Greatbow equipment in the unmodified game.
+Use the normal game launcher for your original setup.
+
+PLAY
+Visit the smithy and choose Forge Weapons, then Greatbow after Bow.
+The starter Petrified Greatbow uses the standard Bow recipe. See the
+forge guide for the rest of the tree. Hold R to plant and draw. Tilt the
+left stick sideways while planted to turn up to 35 degrees each way.
+Center the stick to hold your aim. Release R to fire. An early release
+queues the shot until full draw. Press B during the draw to Brace.
+
+SCOPE
+This English profile exposes the original weapon categories and Greatbow.
+It uses shared mod code. It does not install the full Definitive Edition
+content packs, Magnet Spike, Tonfa or the optional Circular HUD.
+Use matching builds in multiplayer. Release angles matched in development
+tests, but flight paths can diverge after launch. The packaged profile
+has had a solo smoke test. Multiplayer remains experimental.
+
+REMOVAL AND TROUBLESHOOTING
+Back up Greatbow-0.1.0\save before removing the Greatbow-0.1.0 folder.
+If setup finds an existing profile it stops without replacing it.
+An interrupted setup can leave a Greatbow-0.1.0.install-* staging folder.
+Keep your original installation intact and use the exact supported files
+if you see a version or checksum error. Do not replace individual DLLs.
+The extracted setup folder can be removed after installation.
+
+Source and notices are included. The game and port are separate.
+https://github.com/Xorbah/MHGU-Addons
