@@ -871,23 +871,59 @@ static void test_pivot(void){
     pivot_aim(&b,&p,0);
     assert(b.plant_yaw==65530 && !memcmp(p.grip,b.grip,sizeof p.grip));
 }
+static void test_height(void){
+    FlightId a={.start={100,25,-60},.launch={0,5.22f,59.7725f}};
+    float p[3]={100,25,-60}, y,vy;
+    assert(height_at(&a,p,&y,&vy) && y==25.f && vy==a.launch[1]);
+    // Independent, one-frame-at-a-time reference. A late frame can cross
+    // any number of these ticks, including the start of gravity.
+    double speed=a.launch[2],lift=.0017367*hypot(a.launch[1],speed);
+    double forward=0,vertical=a.launch[1],expected=25;
+    for(int t=1;t<=70;t++){
+        vertical+=lift;
+        expected+=vertical;
+        if(t>4){expected-=.24;vertical-=.48;}
+        speed*=1.-.0001523;lift*=1.-.0001523;
+        forward+=speed;
+        p[2]=(float)(a.start[2]+forward);
+        assert(height_at(&a,p,&y,&vy));
+        assert(fabs(y-expected)<.001 && fabs(vy-vertical)<.0001);
+    }
+    float final=y;
+    p[2]=a.start[2]+320.f;
+    assert(height_at(&a,p,&y,&vy));
+    p[2]=(float)(a.start[2]+forward);
+    assert(height_at(&a,p,&y,&vy) && y==final);
+    p[0]+=20.f;assert(!height_at(&a,p,&y,&vy));
+    p[0]=100;p[2]=NAN;assert(!height_at(&a,p,&y,&vy));
+    p[2]=-100;assert(!height_at(&a,p,&y,&vy));
+    a.launch[2]=0;assert(!height_at(&a,p,&y,&vy));
+    puts("PASS: reference arc, gravity transition, skipped frames and invalid range");
+}
 static void test_speed(void){
     const float speeds[]={48.f,60.f,75.f,90.f,120.f};
+    const unsigned gear[]={3,5,53,20,11};
+    assert(nominal_speed(36,0)==120 && nominal_speed(45,0)==90 && nominal_speed(54,0)==75);
+    assert(nominal_speed(11,74)==48 && nominal_speed(20,71)==0);
+    float low[]={11.6721449f,4.17785788f,46.3713989f};
+    assert(central_speed(low,5,0) && fabsf(low[1]-5.222322f)<.00001f);
+    assert(fabsf(low[0]-14.59018f)<.00001f && fabsf(low[2]-57.96425f)<.00001f);
     for(unsigned k=0;k<5;k++){
         for(int j=-4;j<=4;j++){
             float size=speeds[k]*(1+j*.01f);
             float v[3]={-.6f*size,0,.8f*size};
-            assert(central_speed(v));
+            assert(central_speed(v,gear[k],k ? 0 : 74));
             assert(fabsf(v[0]+.6f*speeds[k])<.0001f && !v[1] && fabsf(v[2]-.8f*speeds[k])<.0001f);
         }
     }
     float high[3]={1.f,86.f,3.f},unknown[3]={34.f,0,0},invalid[3]={NAN,0,0};
-    assert(!central_speed(high) && high[1]==86.f);
-    assert(!central_speed(unknown) && unknown[0]==34.f);
-    assert(!central_speed(invalid));
+    assert(!central_speed(high,5,0) && high[1]==86.f);
+    assert(!central_speed(unknown,5,0) && unknown[0]==34.f);
+    assert(!central_speed(invalid,5,0));
     puts("Greatarrow launch speed tiers and exceptional trajectories passed");
 }
 int main(void){
+    test_height();
     test_speed();
     test_pivot();
     MhguHost stub={.setting=settings};

@@ -1,6 +1,6 @@
 # Greatbow draw and Brace feedback
 
-Use the same updated module on all four hunters. The [four-hunter flight test](Multiplayer%20flight.md) verified matching Greatarrow hit positions under congestion. Playback timing and intermediate arrow heights can still differ.
+Use the same updated module on all four hunters. The [four-hunter flight test](Multiplayer%20flight.md) verified matching Greatarrow hit positions under congestion. The [mixed-frame-rate test](Multiplayer%20height.md) checks the revised flight arc and all four impact positions. Network delay can still shift playback timing.
 
 This module requires a compatible Greatbow installation. The meter appears above the hunter during a plant. It disappears after release or interruption. A Perfect Brace flash can finish during recoil.
 

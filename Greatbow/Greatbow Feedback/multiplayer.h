@@ -34,11 +34,14 @@ typedef struct {
     float rebound;
     ShotPower release;
     Record records[4];
-    uint32_t other[8],plant_yaw,tail[43],sounded;
+    uint32_t other[8],plant_yaw,brace_left,loaded;
+    struct {uint32_t coating,spent;float x,z;uint32_t effect;} ammo[4];
+    uint32_t tail[21],sounded;
 } Bow;
 _Static_assert(offsetof(Bow,anchor)==24 && offsetof(Bow,queued_release)==52 &&
                offsetof(Bow,grip_set)==56 && offsetof(Bow,contact)==76 && offsetof(Bow,plant_yaw)==216 &&
                offsetof(Bow,count)==92 && offsetof(Bow,records)==120 &&
+               offsetof(Bow,ammo)==228 && offsetof(Bow,ammo[0].effect)==244 &&
                offsetof(Bow,sounded)==392 && sizeof(Bow)==396,"Greatbow state");
 static Bow *bow(unsigned i){return (Bow*)(uintptr_t)(0x10000000000ull+GB_STATES+i*GB_STRIDE);}
 static bool active(void){return linked && up() && !cross() && compensated();}
@@ -603,35 +606,104 @@ static void commit_action(Cpu *c){
 // GU's Bow projectile adds a random lateral impulse and random drag in
 // flight. The seed belongs to a local shell, not to the replicated release.
 // Select the central sample for these two rolls only. Don't change the
-// game's seed, global RNG, time step, gravity, speed bonuses or hit routine.
+// game's seed, global RNG, time step, speed bonuses or hit routine.
 enum { FLIGHT_ROLL=0x67c738 };
-// GU also varies the initial speed per machine. Remove that small roll
-// once per release, preserving direction and each existing speed tier.
-// Unrecognized speeds and the vertical Heavenfall launch stay native.
-static bool central_speed(float v[3]){
-    const float speeds[]={48.f,60.f,75.f,90.f,120.f};
-    float speed=sqrtf(v[0]*v[0]+v[1]*v[1]+v[2]*v[2]);
-    if(!isfinite(speed) || fabsf(v[1])>=.95f*speed)return false;
-    for(unsigned k=0;k<sizeof speeds/sizeof *speeds;k++){
-        if(fabsf(speed-speeds[k])>speeds[k]*.05f)continue;
-        float factor=speeds[k]/speed;
-        for(unsigned axis=0;axis<3;axis++)v[axis]*=factor;
-        return true;
+// Match gb_family() and ff_greatbow_arrow() in the supported native build.
+// An observer can spawn a lower-charge Bow shell at 30 Hz. Never infer
+// the Greatarrow tier from that local roll. Use the equipment and the
+// effect saved in this exact release slot, even across rapid replants.
+static float nominal_speed(unsigned gear,unsigned effect){
+    if(!gear || gear>55 || (effect>=71 && effect<74))return 0; // Heavenfall
+    if(effect>=74 && effect<77)return 48.f; // Siegebreaker
+    if(gear>=26 && gear<=46)gear-=25; // final evolutions
+    switch(gear){
+        case 11:return 120.f; // Valstrax
+        case 20:return 90.f;  // Kirin
+        case 53:case 54:return 75.f; // Vespersting and Gilded Sting
+        default:return 60.f;
     }
-    return false;
 }
-typedef struct {uint32_t session,actor,number,shell;} FlightId;
+static bool central_speed(float v[3],unsigned gear,unsigned effect){
+    float nominal=nominal_speed(gear,effect);
+    float speed=sqrtf(v[0]*v[0]+v[1]*v[1]+v[2]*v[2]);
+    if(!nominal || !isfinite(speed) || fabsf(v[1])>=.95f*speed ||
+       speed<.70f*nominal || speed>1.15f*nominal)return false;
+    float factor=nominal/speed;
+    for(unsigned axis=0;axis<3;axis++)v[axis]*=factor;
+    return true;
+}
+// Sample the 60 Hz trajectory by horizontal range. GU normally applies
+// gravity to the entire frame crossing the threshold. A variable frame
+// length then changes every subsequent height. The initial speed roll also
+// affects GU's per-shell gravity, even after launch speed is normalized.
+typedef struct {
+    uint32_t session,actor,number,shell,slot;
+    float start[3],launch[3];
+    bool valid;
+} FlightId;
 static FlightId initialized[4][4];
+static __thread FlightId *integrating;
+enum { MOVE_STRAIGHT=0x739efc, MOVE_FALLING=0x739f4c };
+
+static bool height_at(const FlightId *id,const float xyz[3],float *height,float *vy){
+    const double vx=id->launch[0], vz=id->launch[2], up=id->launch[1];
+    double horizontal=hypot(vx,vz);
+    if(!(horizontal>=1.))return false;
+    double dx=(double)xyz[0]-id->start[0],dz=(double)xyz[2]-id->start[2];
+    double range=(dx*vx+dz*vz)/horizontal;
+    if(!(range>=0 && range<50000) || !(fabs(dx*vz-dz*vx)<horizontal*2.))return false;
+    // The central drag roll removes 0.0001523 of horizontal speed per
+    // reference tick. Invert the geometric distance sum, then integrate
+    // the matching lift. Keep the four-tick flat interval and the nominal
+    // 0.48 downward acceleration of the standard Greatarrow.
+    const double drag=.0001523, retain=1.-drag;
+    double fraction=range*drag/(horizontal*retain);
+    if(!(fraction<1.))return false;
+    double t=log1p(-fraction)/log1p(-drag),fall=fmax(0.,t-4.);
+    double lift=.0017367*hypot(horizontal,up);
+    double y=id->start[1]+up*t+lift*(t-retain*fraction/drag)/drag-.24*fall*fall;
+    double speed=up+lift*fraction/drag-.48*fall;
+    if(!(fabs(y)<1000000. && fabs(speed)<1000.))return false;
+    *height=(float)y; *vy=(float)speed;
+    return true;
+}
 static void start_flight(unsigned i,unsigned n,uint32_t h,uint32_t shell,unsigned bucket){
     FlightId *id=&initialized[i][(n-1)&3];
-    if(id->session==game.session && id->actor==h && id->number==n && id->shell==shell)return;
-    *id=(FlightId){game.session,h,n,shell};
-    float v[3];
-    if(bucket<=4 && guest(shell+0x1010,v,sizeof v) && central_speed(v))
-        memcpy((void*)(uintptr_t)(0x10000000000ull+shell+0x1010),v,sizeof v);
+    if(id->session!=game.session || id->actor!=h || id->number!=n || id->shell!=shell){
+        *id=(FlightId){.session=game.session,.actor=h,.number=n,.shell=shell,.slot=i};
+        if(bucket<=4 && guest(shell+0x1010,id->launch,12) &&
+           guest(shell+64,id->start,12) && central_speed(id->launch,family_of(i),bow(i)->ammo[(n-1)&3].effect)){
+            memcpy((void*)(uintptr_t)(0x10000000000ull+shell+0x1010),id->launch,12);
+            id->valid=true;
+        }
+    }
+    if(id->valid)integrating=id;
 }
+// Only the verified Greatarrow drag callback arms the next integration.
+// Let GU advance X/Z and its simulation clock. Finalize Y before GU
+// computes the arrow orientation and passes the segment to collision.
+static void move_arrow(Cpu *c,uint32_t address){
+    FlightId *id=integrating;
+    uint32_t shell=c->r[0];
+    if(!id || id->shell!=shell){next_handler(c,address);return;}
+    integrating=NULL;
+    next_handler(c,address);
+    float p[3],y,vy;
+    if(!id->valid || id->session!=game.session || !active() ||
+       !guest(shell+64,p,12) || !height_at(id,p,&y,&vy)){
+        id->valid=false;
+        return;
+    }
+    memcpy((void*)(uintptr_t)(0x10000000000ull+shell+0x44),&y,4);
+    memcpy((void*)(uintptr_t)(0x10000000000ull+shell+0x1014),&vy,4);
+    if(trace)host->log("[gb-height] slot=%u native=%u xyz=%.9g,%.9g,%.9g dy=%.9g\n",
+        id->slot,id->number,p[0],y,p[2],y-p[1]);
+}
+static void straight_step(Cpu *c){move_arrow(c,MOVE_STRAIGHT);}
+static void falling_step(Cpu *c){move_arrow(c,MOVE_FALLING);}
 static void flight_roll(Cpu *c){
     uint32_t shell=c->r[0],factor=c->r[3],bucket=c->r[2];
+    integrating=NULL;
     next_handler(c,FLIGHT_ROLL);
     if((factor!=0x3045 && factor!=0x147f) || !game.session || !shell ||
        !active() || word(shell)!=0x1961870)return;
@@ -661,7 +733,9 @@ static void flight_roll(Cpu *c){
 }
 static void init_link(void){
     init_next();
-    linked=outer(FLIGHT_ROLL,add_handler("greatbow:flight",flight_roll)) &&
+    linked=outer(MOVE_STRAIGHT,add_handler("greatbow:straight",straight_step)) &&
+           outer(MOVE_FALLING,add_handler("greatbow:falling",falling_step)) &&
+           outer(FLIGHT_ROLL,add_handler("greatbow:flight",flight_roll)) &&
            outer(UPDATE,add_handler("greatbow:update",update_bow)) &&
            outer(HIT_TEST,add_handler("greatbow:hit",on_hit)) &&
            outer(SPARK,add_handler("greatbow:spark",on_spark)) &&

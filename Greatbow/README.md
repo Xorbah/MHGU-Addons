@@ -57,7 +57,7 @@ The native builder in `tools/build_tonfa_native.py` also needs a local MS Test02
 
 ## Multiplayer status
 
-Use matching versions on all clients. [Three-player congestion testing](Greatbow%20Feedback/Multiplayer%20pivot.md) matched release angles and initial trajectories in 42 observer views. Some flight paths diverged after launch. Identical impact locations remain unverified. See also the [solo planted aim checks](Greatbow%20Feedback/Planted%20aim.md).
+Use matching versions on all clients. [Three-player congestion testing](Greatbow%20Feedback/Multiplayer%20pivot.md) matched release angles and initial trajectories in 42 observer views. The [four-hunter test at 30 and 60 FPS](Greatbow%20Feedback/Multiplayer%20height.md) recorded all 78 remote flights and six matching hits on every client. These changes are in the development source. The v0.1.0 download predates the flight and impact fixes. See also the [solo planted aim checks](Greatbow%20Feedback/Planted%20aim.md).
 
 Live tests expect an existing Windows lab with independent test saves, game installations and input files. Set `GREATBOW_LAB_ROOT` to its root. Review `local_pair.py` for the expected layout and use disposable profiles.
 
