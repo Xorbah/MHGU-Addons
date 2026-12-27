@@ -1,0 +1,14 @@
+# Local preferences, game sessions and build output
+/PartyModules/CircularHUD/textures.txt*
+/Review/
+/engine_modules/
+*.dll
+*.o
+*.pdb
+*.spv
+*.log
+*.ini
+*.dmp
+*.exe
+*.bak
+*.tmp

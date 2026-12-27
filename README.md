@@ -2,6 +2,12 @@
 
 Mods and development tools for MHGURecomp. Each project has its own folder with setup instructions, source, tests and notices.
 
+## [Circular HUD](CircularHUD/)
+
+Use circular health and stamina gauges, party and Palico health rings, a vertical item selector, floating damage numbers and monster status meters. The standalone HUD runs on Minegarde without Connected Fields or Greatbow.
+
+[Build and launch](CircularHUD/README.md) · [Controls and display options](CircularHUD/README.md#during-a-hunt) · [Test coverage](CircularHUD/docs/testing.md)
+
 ## [Connected Fields](ConnectedFields/)
 
 Explore Jurassic Frontier as one connected field. Eighteen trails link camp and all eleven numbered areas. Includes the day and night stage builders, a circular HUD with a field map, and experimental same-PC multiplayer synchronization.

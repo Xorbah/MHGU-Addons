@@ -5,7 +5,9 @@ import json,shutil,subprocess
 from pathlib import Path
 from field import ROOMS, HERE,LAB,origins,links,NIGHT
 from navigation import region_segments,chart_lines
-base=HERE.parents[1]/'Circular HUD'
+base=HERE.parents[2]/'CircularHUD'
+if not (base/'hud.c').is_file():
+    raise FileNotFoundError('Keep CircularHUD and ConnectedFields side by side in the same checkout.')
 build=LAB/'hud_src'
 dst=LAB/'engine_modules/CircularHUD'
 build.mkdir(exist_ok=True)

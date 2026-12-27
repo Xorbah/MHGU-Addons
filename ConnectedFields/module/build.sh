@@ -13,7 +13,11 @@ if [[ ! -f "$headers/vulkan/vulkan.h" ]]; then
   echo "Set VULKAN_HEADERS to the include directory containing vulkan/vulkan.h." >&2
   exit 1
 fi
-shared="../Circular HUD"
+shared="../../CircularHUD"
+if [[ ! -f "$shared/engine_module_api.h" ]]; then
+  echo "Keep CircularHUD and ConnectedFields side by side in the same checkout." >&2
+  exit 1
+fi
 build="../build/$variant"
 module="$build/engine_modules/CircularHUD"
 mkdir -p "$build/src" "$module"

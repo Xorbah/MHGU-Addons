@@ -25,7 +25,7 @@ The tests use synthetic geometry and [small regression fixtures](Tools/Expeditio
 
 ## Compile a HUD module
 
-In Linux or WSL, install Bash, the x86-64 MinGW-w64 GCC cross-compiler and Vulkan headers. Run one of the following commands from this folder.
+Keep [CircularHUD](../CircularHUD/) and `ConnectedFields` side by side in the same checkout. There is no need to build or launch the standalone HUD first. In Linux or WSL, install Bash, the x86-64 MinGW-w64 GCC cross-compiler and Vulkan headers. Run one of the following commands from this folder.
 
 ~~~sh
 bash module/build.sh day
@@ -35,7 +35,7 @@ bash module/build.sh sync
 
 Set `VULKAN_HEADERS` to the directory containing `vulkan/vulkan.h` if it is outside `/usr/include`. Set `MINGW_CC` to select a different MinGW-w64 compiler. The script places a DLL, shader sources and module list in `build/<variant>/engine_modules/`. It does not install anything in the game. The field module also needs the matching `frontier.bin` texture stream generated from local game data.
 
-The [base HUD](Circular%20HUD/) is the input for the source generator. The [module folder](module/) holds the reviewed field variants so the compiler can build them independently of the archive tools. The Sync Trial shares the night renderer and fragment shader, and adds the latest checks around flight, landing and damage at zero HP.
+The [standalone HUD](../CircularHUD/) supplies the base code for the source generator, shared headers, MinHook and common shaders. The [module folder](module/) holds the reviewed field variants so the compiler can build them independently of the archive tools. The Sync Trial shares the night renderer and fragment shader, and adds the latest checks around flight, landing and damage at zero HP. Use the field module alone when playing Connected Fields.
 
 ## Work with local stages
 
