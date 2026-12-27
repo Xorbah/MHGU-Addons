@@ -54,4 +54,4 @@ if you see a version or checksum error. Do not replace individual DLLs.
 The extracted setup folder can be removed after installation.
 
 Source and notices are included. The game and port are separate.
-https://github.com/Xorbah/MHGU-Addons
+https://github.com/Xorbah/MHGU-Addons/tree/main/Greatbow

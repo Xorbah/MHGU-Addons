@@ -4,7 +4,7 @@ The playable download is the Windows ZIP on the [release page](https://github.co
 
 ## Maintainer build
 
-Use Windows x64, .NET Framework 4.8, Python 3.12 or newer and Git from a clean, committed checkout. Run from the repository root with three local directories. The output must be new.
+Use Windows x64, .NET Framework 4.8, Python 3.12 or newer and Git from a clean, committed checkout. From the repository root, run `Set-Location Greatbow` first. Run the following command with three local directories. The output must be new.
 
 ```powershell
 .\release\build.ps1 -Profile C:\Dev\Greatbow -Dependencies C:\Dev\Upstream -Output C:\Dev\Package
@@ -12,7 +12,7 @@ Use Windows x64, .NET Framework 4.8, Python 3.12 or newer and Git from a clean, 
 
 The profile is a prepared development build. It must contain the retail donor data in `data`, the integrated native build in `mods/MHGU Definitive Edition/exefs`, the compiled resources in `mods/Greatbow Animation` and `mods/Tonfa Equipment Icon`, and the matching Windows feedback build in `engine_modules/GreatbowFeedback`. The dependencies directory contains the two original ZIPs listed in INSTALL.txt. The public installer downloads them or uses local copies after checking their SHA-256 hashes.
 
-The build uses the verified integration as input. It does not produce a complete development profile from an empty checkout. The feedback compiler instructions are in the root README. Native sources are under module. The shared native builder uses the original Test02 baseline. Keep the production fingerprints in Greatbow.cs in sync with tested builds.
+The build uses the verified integration as input. It does not produce a complete development profile from an empty checkout. The feedback compiler instructions are in the [Greatbow README](../README.md). Native sources are under module. The shared native builder uses the original Test02 baseline. Keep the production fingerprints in Greatbow.cs in sync with tested builds.
 
 ## Patch format
 

@@ -32,9 +32,9 @@ __pycache__/
 *.so
 *.a
 *.wasm
-/build/
-/out/
-/work/
+build/
+out/
+work/
 # Session logs, raw captures and editor state
 *.log
 *.jsonl

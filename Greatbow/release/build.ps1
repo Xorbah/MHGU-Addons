@@ -35,9 +35,9 @@ Copy-Item -LiteralPath "$source\docs" -Destination $setup -Recurse
 $src=Join-Path $setup 'source'
 $null=New-Item -ItemType Directory -Path $src
 # Export tracked files only. Commit all changes before packaging.
-& git -C $source diff --quiet HEAD --
+& git -C $source diff --quiet HEAD -- .
 if($LASTEXITCODE -ne 0){throw 'Commit source changes before packaging.'}
-foreach($name in (& git -C $source ls-files)){
+foreach($name in (& git -C $source ls-files -- .)){
     $dst=Join-Path $src $name
     $null=New-Item -ItemType Directory -Force -Path (Split-Path $dst -Parent)
     Copy-Item -LiteralPath (Join-Path $source $name) -Destination $dst
