@@ -11,7 +11,7 @@ using System.Text;
 using System.Windows.Forms;
 
 class Greatbow {
-    const string Version = "Greatbow-0.1.0";
+    const string Version = "Greatbow-0.1.1";
     const string DE = "MHGU Definitive Edition";
     const string Core = "core-3.1.1.zip";
     const string Spike = "Magnet-Spike-v0.1.0-beta.7.5.zip";
@@ -166,7 +166,7 @@ class Greatbow {
         var files=new Dictionary<string,string> {
             {"feedback.frag","c12e9b859269d50aa7374ba9dcea84e4f10030ae33c2c9545015fbbc2b240d17"},
             {"feedback.vert","dc392963f6452e0cae55b3a3ec0391edcc1fefc438e1b85665a76e3453f40418"},
-            {"GreatbowFeedback.dll","da4531717ac8074dde1752da86515557bff20b8215c6a13fe36d412c76bba7ad"}
+            {"GreatbowFeedback.dll","5b9144edf0120802c4e0e15e554aef3e9c2b7e41ba1c44d95e1d92f725ff1405"}
         };
         foreach(var f in files) Save(Path.Combine(folder,"GreatbowFeedback",f.Key),
             Require(Path.Combine(here,"GreatbowFeedback",f.Key),f.Value));
@@ -203,7 +203,7 @@ class Greatbow {
                 Launch(root);
                 return 0;
             }
-            Console.WriteLine("Greatbow 0.1.0  |  Windows x64  |  Separate hunter profile");
+            Console.WriteLine("Greatbow 0.1.1  |  Windows x64  |  Separate hunter profile");
             if(args.Length>0) root=Path.GetFullPath(args[0]);
             else if(!File.Exists(Path.Combine(root,"mhgurecomp.exe"))) {
                 using(var dia=new OpenFileDialog()) {

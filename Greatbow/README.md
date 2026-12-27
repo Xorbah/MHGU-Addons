@@ -2,9 +2,9 @@
 
 Greatbow adds a grounded ranged weapon to MHGURecomp. Plant the lower limb, commit to a slow draw and fire a single heavy greatarrow. The regular Bow keeps its own category. Greatbow has 29 forge entries, branching upgrades, six Hunter Styles and dedicated Hunter Arts.
 
-**[Download Greatbow v0.1.0 for Windows x64](https://github.com/Xorbah/MHGU-Addons/releases/download/greatbow-v0.1.0/Greatbow-v0.1.0-win64.zip)** · [Installation guide](release/INSTALL.txt) · [Release notes and checksum](https://github.com/Xorbah/MHGU-Addons/releases/tag/greatbow-v0.1.0)
+**[Download Greatbow v0.1.1 for Windows x64](https://github.com/Xorbah/MHGU-Addons/releases/download/greatbow-v0.1.1/Greatbow-v0.1.1-win64.zip)** · [Installation guide](release/INSTALL.txt) · [Release notes and checksum](https://github.com/Xorbah/MHGU-Addons/releases/tag/greatbow-v0.1.1)
 
-This prerelease requires the supported MHGURecomp 0.20.5 build and English MHGU 1.4.0 data. Extract the entire ZIP and open **Install Greatbow.exe**. Select your `mhgurecomp.exe`. Setup verifies the build, downloads the pinned Definitive Edition and Magnet Spike dependencies and generates the mod from your local files. Open **Greatbow-0.1.0 → Play Greatbow.exe** beside the game to start a separate hunter profile. The original installation and saves stay separate.
+This prerelease requires the supported MHGURecomp 0.20.5 build and English MHGU 1.4.0 data. Extract the entire ZIP and open **Install Greatbow.exe**. Select your `mhgurecomp.exe`. Setup verifies the build, downloads the pinned Definitive Edition and Magnet Spike dependencies and generates the mod from your local files. Open **Greatbow-0.1.1 → Play Greatbow.exe** beside the game to start a separate hunter profile. Setup leaves your original installation and any Greatbow-0.1.0 profile in place. It does not import saves.
 
 The source checkout includes the [installer and packaging tools](release). The game, port and personal saves are excluded.
 
@@ -57,7 +57,7 @@ The native builder in `tools/build_tonfa_native.py` also needs a local MS Test02
 
 ## Multiplayer status
 
-Use matching versions on all clients. [Three-player congestion testing](Greatbow%20Feedback/Multiplayer%20pivot.md) matched release angles and initial trajectories in 42 observer views. The [four-hunter test at 30 and 60 FPS](Greatbow%20Feedback/Multiplayer%20height.md) recorded all 78 remote flights and six matching hits on every client. These changes are in the development source. The v0.1.0 download predates the flight and impact fixes. See also the [solo planted aim checks](Greatbow%20Feedback/Planted%20aim.md).
+Use matching versions on all clients. [Three-player congestion testing](Greatbow%20Feedback/Multiplayer%20pivot.md) matched release angles and initial trajectories in 42 observer views. The [four-hunter test at 30 and 60 FPS](Greatbow%20Feedback/Multiplayer%20height.md) recorded all 78 remote flights and six matching hits on every client. The v0.1.1 installer includes these flight and impact fixes. The tests used four local clients with simulated congestion. Multiplayer remains experimental. See also the [solo planted aim checks](Greatbow%20Feedback/Planted%20aim.md).
 
 Live tests expect an existing Windows lab with independent test saves, game installations and input files. Set `GREATBOW_LAB_ROOT` to its root. Review `local_pair.py` for the expected layout and use disposable profiles.
 

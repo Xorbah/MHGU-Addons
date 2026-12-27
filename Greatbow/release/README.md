@@ -1,6 +1,6 @@
 # Packaging Greatbow for Windows
 
-The playable download is the Windows ZIP on the [release page](https://github.com/Xorbah/MHGU-Addons/releases/tag/greatbow-v0.1.0). See [INSTALL.txt](INSTALL.txt) for setup and removal.
+The playable download is the Windows ZIP on the [release page](https://github.com/Xorbah/MHGU-Addons/releases/tag/greatbow-v0.1.1). See [INSTALL.txt](INSTALL.txt) for setup and removal.
 
 ## Maintainer build
 

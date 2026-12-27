@@ -1,4 +1,4 @@
-"""Build the Greatbow 0.1.0 binary delta from a verified development profile."""
+"""Build the Greatbow 0.1.1 binary delta from a verified development profile."""
 import argparse
 import gzip
 import hashlib

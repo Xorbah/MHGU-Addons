@@ -1,4 +1,4 @@
-GREATBOW 0.1.0  |  WINDOWS x64  |  PRE-RELEASE
+GREATBOW 0.1.1  |  WINDOWS x64  |  PRE-RELEASE
 
 REQUIREMENTS
 Use the English MHGU 1.4.0 data with the supported Windows MHGURecomp
@@ -11,7 +11,7 @@ INSTALL
 1. Close the game. Extract the entire ZIP to a short, writable path.
 2. Open Greatbow-Setup and double-click Install Greatbow.exe.
 3. Choose the supported mhgurecomp.exe. Confirm the new profile location.
-4. Once setup finishes, open Greatbow-0.1.0 beside mhgurecomp.exe.
+4. Once setup finishes, open Greatbow-0.1.1 beside mhgurecomp.exe.
    Double-click Play Greatbow.exe there whenever you want to use the mod.
 
 The installer and launcher are unsigned. Verify the ZIP against the
@@ -24,6 +24,7 @@ https://github.com/403JT/MHGURecomp-Magnet-Spike/releases/download/Magnet-Spike-
 PROFILE AND SAVES
 Setup builds the resources locally from your game data. The launcher
 uses the new profile's own mods, engine modules, settings and saves.
+Your Greatbow-0.1.0 profile can stay beside the new one.
 Start a new hunter. No saves are imported. Personal save migration has
 not been tested for this release. Keep the folder beside the game.
 Do not load a hunter carrying Greatbow equipment in the unmodified game.
@@ -41,14 +42,15 @@ SCOPE
 This English profile exposes the original weapon categories and Greatbow.
 It uses shared mod code. It does not install the full Definitive Edition
 content packs, Magnet Spike, Tonfa or the optional Circular HUD.
-Use matching builds in multiplayer. Release angles matched in development
-tests, but flight paths can diverge after launch. The packaged profile
-has had a solo smoke test. Multiplayer remains experimental.
+Use v0.1.1 on every client. This version fixes Greatarrow speed, flight
+height and impact placement across clients. Four local clients at 30 and
+60 FPS reproduced all six hits at matching positions under simulated
+congestion. Playback can still arrive late. Multiplayer remains experimental.
 
 REMOVAL AND TROUBLESHOOTING
-Back up Greatbow-0.1.0\save before removing the Greatbow-0.1.0 folder.
+Back up Greatbow-0.1.1\save before removing the Greatbow-0.1.1 folder.
 If setup finds an existing profile it stops without replacing it.
-An interrupted setup can leave a Greatbow-0.1.0.install-* staging folder.
+An interrupted setup can leave a Greatbow-0.1.1.install-* staging folder.
 Keep your original installation intact and use the exact supported files
 if you see a version or checksum error. Do not replace individual DLLs.
 The extracted setup folder can be removed after installation.
