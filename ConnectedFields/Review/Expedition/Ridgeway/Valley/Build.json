@@ -1,0 +1,29 @@
+{
+  "baseline": {
+    "hud": "c4516a94a25e907d0e1ba79ab26841d9cd708ea3d4ddd2c2be90b76c0180b6e7",
+    "combat": "2f473283f0435283de3136820664bb0276dd24aebb058b758b772c97bc5e348e"
+  },
+  "source": {
+    "summit.h": "90162a6d607cfc1f15233b86b4ba5afe557eaad19f9be138fdc04ec4dbfb9138",
+    "crest_gate.py": "25574f283cb461bcf94e010459302dae060913cb6b7a60f4f44bcdaa49264199",
+    "crest_gate.h": "bea74a32c10398a96443b3457006727f72444a3e34a93604be29629b87ac8581",
+    "ridge_valley.py": "943fa89277b6ba81c3649acac56f8b58a47747de6fca1b9cea619abe073348cf",
+    "ridge_west.h": "923fe79b8555dbfb4c193cc614408161bd4a97186637fc73ded9e8b2873f48e6",
+    "ridge_west.py": "a5ad08dc40b04a1d43bd4c7124fe992f94f8ad58a3f49309989907e8b1a57c93",
+    "build_valley.py": "4c7aedb4c77f97d93a8242840a8ac4062e063ddbd2a8236a3a047606702423cb",
+    "valley_pause.h": "b0a5b82dd8f0522e946048ee816d360f5564c7916da076adeaae4e8951064e62",
+    "valley_pause.py": "ac97278ee9fa0c2da816750907c567bd72ff36ef96592d361bf3534fc0810882",
+    "arrivals.h": "79139c411afd27b9f025099439849727f25babf29e91724550faffbff50b490d",
+    "ascent.h": "eb070251d51e0241dea9bb63235ad52cfe4fce22dddcdf3f246be4a22c526072",
+    "echo.h": "dae3a7eb1981eab73678100bf50cfc70a86d521ccd75e37275f9da19ed648a27",
+    "build_tandem.py": "76a8bc4fe2e873fdc68d62669786d932c93853f3967c1fb8eb4220f2eacdd71b"
+  },
+  "test": {
+    "hud": "3960297f0db60f8bd14b27c3b56398fd1d7a64d283135af025e54505ed32a9ba",
+    "combat": "56b12779c8494760a3e29cb1b5f1ae49b4386567513dea2328e3dbc31a1dd719"
+  },
+  "release": {
+    "hud": "35d1ad63e4ba29f320fd0b796be9d2134977faf04d60d86a94a1287beafe6778",
+    "combat": "825a4b5b719d815cd8783e8ab8903e63f51b017bc69ee8cb00213702dd97b5af"
+  }
+}

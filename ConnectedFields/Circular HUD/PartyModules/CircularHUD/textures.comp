@@ -1,0 +1,39 @@
+#version 450
+// Reconstruct just the extra level from the base image. Preserve the game's
+// authored mip chain and alpha coverage, enhancing local contrast gently.
+layout(local_size_x=8, local_size_y=8) in;
+layout(binding=0) uniform sampler2D original;
+layout(rgba8, binding=1) writeonly uniform image2D result;
+layout(push_constant) uniform Push { int level; } pc;
+vec4 sampleAt(ivec2 p, int mip) {
+    return texelFetch(original,clamp(p,ivec2(0),textureSize(original,mip)-1),mip);
+}
+vec4 cubic(float x) {
+    float a=x*x, b=a*x;
+    return vec4(-0.5*x+a-0.5*b, 1.-2.5*a+1.5*b, 0.5*x+2.*a-1.5*b, 0.5*(b-a));
+}
+void main() {
+    ivec2 q=ivec2(gl_GlobalInvocationID.xy);
+    if (any(greaterThanEqual(q,imageSize(result)))) return;
+    if (pc.level==0) {
+        vec2 uv=(vec2(q)+0.5)*0.5-0.5;
+        ivec2 base=ivec2(floor(uv));
+        vec4 wx=cubic(fract(uv.x)), wy=cubic(fract(uv.y));
+        vec4 c=vec4(0), lo=vec4(1), hi=vec4(0);
+        for(int y=0;y<4;y++) for(int x=0;x<4;x++) {
+            vec4 s=sampleAt(base+ivec2(x-1,y-1),0);
+            c+=s*wx[x]*wy[y];
+            if ((x==1||x==2)&&(y==1||y==2)) { lo=min(lo,s); hi=max(hi,s); }
+        }
+        vec3 mid=(lo.rgb+hi.rgb)*0.5;
+        c.rgb+=clamp((c.rgb-mid)*0.24,vec3(-0.035),vec3(0.035));
+        imageStore(result,q,clamp(c,lo,hi));
+    } else {
+        int m=pc.level-1;
+        vec4 c=sampleAt(q,m);
+        vec3 avg=0.25*(sampleAt(q+ivec2(1,0),m).rgb+sampleAt(q-ivec2(1,0),m).rgb+
+                       sampleAt(q+ivec2(0,1),m).rgb+sampleAt(q-ivec2(0,1),m).rgb);
+        c.rgb+=clamp((c.rgb-avg)*0.32,vec3(-0.045),vec3(0.045));
+        imageStore(result,q,c);
+    }
+}

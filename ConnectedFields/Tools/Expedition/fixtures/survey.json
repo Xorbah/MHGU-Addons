@@ -1,0 +1,137 @@
+[
+  {
+    "stage": "m22",
+    "rooms": [
+      0,
+      4,
+      6
+    ],
+    "exits": [
+      [
+        0,
+        6
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        6,
+        4
+      ]
+    ],
+    "trails": [
+      [
+        0,
+        6
+      ],
+      [
+        4,
+        6
+      ]
+    ],
+    "one_way": [],
+    "parallel": [
+      [
+        6,
+        4,
+        2
+      ]
+    ],
+    "unresolved": [],
+    "assets": {
+      "d": [
+        0,
+        4,
+        6
+      ],
+      "n": [
+        0,
+        4,
+        6
+      ]
+    },
+    "collision_missing": [],
+    "gates": [
+      {
+        "origin": 0,
+        "index": 0,
+        "target": 6,
+        "variant": 0,
+        "reverse": [
+          6,
+          0
+        ],
+        "arrivals": [
+          {}
+        ],
+        "issues": []
+      },
+      {
+        "origin": 6,
+        "index": 0,
+        "target": 0,
+        "variant": 0,
+        "reverse": [
+          0,
+          0
+        ],
+        "arrivals": [
+          {}
+        ],
+        "issues": []
+      },
+      {
+        "origin": 6,
+        "index": 1,
+        "target": 4,
+        "variant": 1,
+        "reverse": null,
+        "arrivals": [],
+        "issues": [
+          "missing_arrival"
+        ]
+      },
+      {
+        "origin": 6,
+        "index": 2,
+        "target": 4,
+        "variant": 0,
+        "reverse": [
+          4,
+          0
+        ],
+        "arrivals": [
+          {}
+        ],
+        "issues": []
+      },
+      {
+        "origin": 4,
+        "index": 0,
+        "target": 6,
+        "variant": 0,
+        "reverse": [
+          6,
+          2
+        ],
+        "arrivals": [
+          {}
+        ],
+        "issues": []
+      }
+    ],
+    "gate_check": {
+      "gates": 5,
+      "reciprocal_pairs": 2,
+      "issues": {
+        "missing_arrival": 1
+      },
+      "unique_arrivals": 4
+    }
+  }
+]

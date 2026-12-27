@@ -1,6 +1,12 @@
 # MHGU Addons
 
-Mods and development tools for MHGURecomp. Each project has its own folder with setup instructions, source, tests and licensing.
+Mods and development tools for MHGURecomp. Each project has its own folder with setup instructions, source, tests and notices.
+
+## [Connected Fields](ConnectedFields/)
+
+Explore Jurassic Frontier as one connected field. Eighteen trails link camp and all eleven numbered areas. Includes the day and night stage builders, a circular HUD with a field map, and experimental same-PC multiplayer synchronization.
+
+[Source and setup](ConnectedFields/README.md) · [Multiplayer results](ConnectedFields/docs/playtest.md) · [Map conversion guide](ConnectedFields/Tools/Expedition/CONVERSION.md)
 
 ## [Greatbow](Greatbow/)
 

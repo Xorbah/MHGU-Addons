@@ -1,0 +1,456 @@
+{
+  "combat": {
+    "controls": [
+      {
+        "both": 13,
+        "both_in_patch": 0
+      },
+      {
+        "both": 137,
+        "both_in_patch": 0
+      },
+      {
+        "both": 65,
+        "both_in_patch": 0
+      },
+      {
+        "both": 27,
+        "both_in_patch": 0
+      },
+      {
+        "both": 0,
+        "both_in_patch": 0
+      }
+    ],
+    "overlap_patch": [
+      {
+        "melee": 234,
+        "report": 233,
+        "both_in_patch": false
+      },
+      {
+        "melee": 244,
+        "report": 245,
+        "both_in_patch": false
+      },
+      {
+        "melee": 314,
+        "report": 313,
+        "both_in_patch": false
+      },
+      {
+        "melee": 328,
+        "report": 330,
+        "both_in_patch": false
+      },
+      {
+        "melee": 329,
+        "report": 330,
+        "both_in_patch": false
+      },
+      {
+        "melee": 398,
+        "report": 397,
+        "both_in_patch": false
+      },
+      {
+        "melee": 413,
+        "report": 414,
+        "both_in_patch": false
+      },
+      {
+        "melee": 418,
+        "report": 419,
+        "both_in_patch": false
+      },
+      {
+        "melee": 424,
+        "report": 423,
+        "both_in_patch": false
+      },
+      {
+        "melee": 432,
+        "report": 433,
+        "both_in_patch": false
+      }
+    ],
+    "ground_echo": [],
+    "flight_retry": [
+      {
+        "serial": 7339,
+        "newer_air_before_draw": []
+      },
+      {
+        "serial": 7366,
+        "newer_air_before_draw": []
+      }
+    ],
+    "damage": {
+      "host": {
+        "ready": true,
+        "two_hunters": true
+      },
+      "guest": {
+        "ready": true,
+        "two_hunters": true
+      },
+      "issues": [
+        "follower invalid or repeated [field-track] at line 124307"
+      ],
+      "unverified_displays": [],
+      "post_clear_marker": {
+        "line": 124307,
+        "serial": 1,
+        "hp": 0,
+        "ms_to_menu": 195
+      },
+      "stalls": {
+        "events": []
+      },
+      "overlap": {
+        "pairs": [
+          {
+            "melee": 234,
+            "report": 233,
+            "host_difference_ms": -70,
+            "melee_amount": 2,
+            "report_amount": 11,
+            "both_receipts": true,
+            "guest_to_report_ms": 13,
+            "contact_difference_ms": -83,
+            "corroborated": true,
+            "host_contact": {
+              "amount": 2,
+              "shot": 0
+            },
+            "guest_contact": {
+              "amount": 11,
+              "shot": 1
+            }
+          },
+          {
+            "melee": 244,
+            "report": 245,
+            "host_difference_ms": 31,
+            "melee_amount": 2,
+            "report_amount": 6,
+            "both_receipts": true,
+            "guest_to_report_ms": 14,
+            "contact_difference_ms": 17,
+            "corroborated": true,
+            "host_contact": {
+              "amount": 2,
+              "shot": 0
+            },
+            "guest_contact": {
+              "amount": 6,
+              "shot": 1
+            }
+          },
+          {
+            "melee": 314,
+            "report": 313,
+            "host_difference_ms": -37,
+            "melee_amount": 1,
+            "report_amount": 11,
+            "both_receipts": true,
+            "guest_to_report_ms": 9,
+            "contact_difference_ms": -46,
+            "corroborated": true,
+            "host_contact": {
+              "amount": 1,
+              "shot": 0
+            },
+            "guest_contact": {
+              "amount": 11,
+              "shot": 1
+            }
+          },
+          {
+            "melee": 328,
+            "report": 330,
+            "host_difference_ms": 65,
+            "melee_amount": 1,
+            "report_amount": 6,
+            "both_receipts": true,
+            "guest_to_report_ms": 4,
+            "contact_difference_ms": 61,
+            "corroborated": true,
+            "host_contact": {
+              "amount": 1,
+              "shot": 0
+            },
+            "guest_contact": {
+              "amount": 6,
+              "shot": 1
+            }
+          },
+          {
+            "melee": 329,
+            "report": 330,
+            "host_difference_ms": 31,
+            "melee_amount": 1,
+            "report_amount": 6,
+            "both_receipts": true,
+            "guest_to_report_ms": 4,
+            "contact_difference_ms": 27,
+            "corroborated": true,
+            "host_contact": {
+              "amount": 1,
+              "shot": 0
+            },
+            "guest_contact": {
+              "amount": 6,
+              "shot": 1
+            }
+          },
+          {
+            "melee": 398,
+            "report": 397,
+            "host_difference_ms": -3,
+            "melee_amount": 2,
+            "report_amount": 11,
+            "both_receipts": true,
+            "guest_to_report_ms": 4,
+            "contact_difference_ms": -7,
+            "corroborated": true,
+            "host_contact": {
+              "amount": 2,
+              "shot": 0
+            },
+            "guest_contact": {
+              "amount": 11,
+              "shot": 1
+            }
+          },
+          {
+            "melee": 413,
+            "report": 414,
+            "host_difference_ms": 30,
+            "melee_amount": 3,
+            "report_amount": 11,
+            "both_receipts": true,
+            "guest_to_report_ms": 6,
+            "contact_difference_ms": 25,
+            "corroborated": true,
+            "host_contact": {
+              "amount": 3,
+              "shot": 0
+            },
+            "guest_contact": {
+              "amount": 11,
+              "shot": 1
+            }
+          },
+          {
+            "melee": 418,
+            "report": 419,
+            "host_difference_ms": 30,
+            "melee_amount": 5,
+            "report_amount": 11,
+            "both_receipts": true,
+            "guest_to_report_ms": 17,
+            "contact_difference_ms": 13,
+            "corroborated": true,
+            "host_contact": {
+              "amount": 5,
+              "shot": 0
+            },
+            "guest_contact": {
+              "amount": 11,
+              "shot": 1
+            }
+          },
+          {
+            "melee": 424,
+            "report": 423,
+            "host_difference_ms": -3,
+            "melee_amount": 2,
+            "report_amount": 11,
+            "both_receipts": true,
+            "guest_to_report_ms": 5,
+            "contact_difference_ms": -8,
+            "corroborated": true,
+            "host_contact": {
+              "amount": 2,
+              "shot": 0
+            },
+            "guest_contact": {
+              "amount": 11,
+              "shot": 1
+            }
+          },
+          {
+            "melee": 432,
+            "report": 433,
+            "host_difference_ms": 97,
+            "melee_amount": 2,
+            "report_amount": 11,
+            "both_receipts": true,
+            "guest_to_report_ms": 25,
+            "contact_difference_ms": 72,
+            "corroborated": true,
+            "host_contact": {
+              "amount": 2,
+              "shot": 0
+            },
+            "guest_contact": {
+              "amount": 11,
+              "shot": 1
+            }
+          }
+        ]
+      },
+      "health": {
+        "owner_events": 502,
+        "received": 502,
+        "owner_sequence_complete": true,
+        "missing": [],
+        "wrong": [],
+        "recaps": [],
+        "start": 1400,
+        "end": 0,
+        "marker_end": 0,
+        "marker_conflicts": [],
+        "observed_hp_loss": 1400,
+        "damage": 1400,
+        "guest_total": 1400,
+        "overkill": 0,
+        "finisher": null,
+        "unexplained": 0,
+        "reconciled": false
+      }
+    },
+    "finish": {
+      "owner_terminal_zero": true,
+      "native_joint_zero": true,
+      "balance": {
+        "raw": 1400,
+        "effective": 1400,
+        "overkill": 0,
+        "reconciled": false,
+        "same_frame_proof": null
+      },
+      "native": {
+        "positive_after_zero": false,
+        "invalid_before_zero": 0,
+        "live_role_change_after_zero": false,
+        "first_joint_zero": {
+          "hp": [
+            0,
+            0
+          ]
+        },
+        "last_exclusive": {
+          "hp": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "end": {
+    "passed": true,
+    "joint_defeat": true,
+    "paired_town": true,
+    "orderly_exits": true,
+    "conflicts": [],
+    "incomplete": [],
+    "post_clear_marker": {
+      "line": 124307,
+      "serial": 1,
+      "hp": 0,
+      "ms_to_menu": 195
+    },
+    "checks": {
+      "HunterA_Objective": true,
+      "HunterA_Stamp": true,
+      "HunterA_Rewards": true,
+      "HunterA_Results": true,
+      "HunterA_Regroup": true,
+      "HunterB_Objective": true,
+      "HunterB_Stamp": true,
+      "HunterB_Rewards": true,
+      "HunterB_Results": true,
+      "HunterB_Regroup": true
+    }
+  },
+  "motion": {
+    "ground": {
+      "events": [],
+      "live_checks": 0
+    },
+    "flight": {
+      "same_publication_xyz": {
+        "count": 64,
+        "median": 0.0,
+        "mean": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "peak": 0.0
+      },
+      "timed_xyz": {
+        "count": 63,
+        "median": 377.013,
+        "mean": 390.9539,
+        "p95": 483.308,
+        "p99": 498.216,
+        "peak": 498.216
+      }
+    },
+    "retry": {
+      "events": [
+        {
+          "serial": 7339,
+          "prior_air_verified": true,
+          "interrupted": false,
+          "newer_publication": false,
+          "new_air_before_draw": false,
+          "verified_new_draw": false,
+          "next_serial": 7339
+        },
+        {
+          "serial": 7366,
+          "prior_air_verified": true,
+          "interrupted": false,
+          "newer_publication": false,
+          "new_air_before_draw": false,
+          "verified_new_draw": false,
+          "next_serial": 7366
+        }
+      ]
+    }
+  },
+  "routes": {
+    "shadow": []
+  },
+  "flights": {
+    "departures": [
+      {
+        "draw": {
+          "same_publication": true,
+          "y": 228.5
+        }
+      },
+      {
+        "draw": {
+          "same_publication": true,
+          "y": 223.03
+        }
+      }
+    ]
+  },
+  "landings": {
+    "flights": [
+      {
+        "confirmation_status": "no_landing",
+        "paired_samples": 0
+      },
+      {
+        "confirmation_status": "no_landing",
+        "paired_samples": 0
+      }
+    ]
+  }
+}

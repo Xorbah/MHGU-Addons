@@ -1,0 +1,71 @@
+{
+  "source": "937f8dbc731f05a23e21170a6b97abe1309b8a72de9da4c441d57a181a7527b4",
+  "prior": "14136a9384e2f795bb3ba1a29d195fd557a00c9f3e4e32078f602b79ef866f0d",
+  "scope": "Display-only guard in paired connected quest 10106 for loaded large actors in room 1 with a successful zero HP read before the weapon, blast or owner hitsync apply callback.",
+  "test": {
+    "hud": "8fad814de9e13e9c438386e0ff9a6f2220b75ac05d9c7accd1fa844d9d468f91",
+    "combat": "0a826128f615f26bfbfeff39d5ce0dc5add3891dab5b06d3c95188e475ea1b90",
+    "baseline": {
+      "hud": "3960297f0db60f8bd14b27c3b56398fd1d7a64d283135af025e54505ed32a9ba",
+      "combat": "56b12779c8494760a3e29cb1b5f1ae49b4386567513dea2328e3dbc31a1dd719"
+    },
+    "unchanged": {
+      "engine_modules/CircularHUD/circular.frag": "2817c4a2e1855a0ebed0fac8a967339b771eda553764b1041ca07b41912b9f91",
+      "engine_modules/CircularHUD/circular.vert": "d29c791d9175a70d06f5feeee0cbf209bced2dff93f3d40b15d1c647f7364a7f",
+      "engine_modules/CircularHUD/frontier.bin": "0adf5c2eaf05a7fd5818b50537ff4fe112d3b063acd016d715e30a330fd07da1",
+      "engine_modules/CircularHUD/textures.comp": "c3b7b13e5c3c6978978efabacff3e3732ba24f617fdac4c72f7aa44a02cdf918",
+      "engine_modules/enabled.txt": "6c720e93666ac56ade9e8c2f64cd13fb72c32d14a6b42f320e765e1309adee58",
+      "hud_src/build.sh": "bdd0364e20324daaaed4da2137e80daf018c588aaa13b649badfe98398cd1c53",
+      "hud_src/engine_module_api.h": "0700a45dfacad33eb410197c9a93365a6f6721cfcc718f880d41283d991d3908",
+      "hud_src/hud.c": "50d3f8675fe64c644b2c8bc50ae751cd2cb2b725f8e8760806352f60be127b30",
+      "hud_src/minhook/include/MinHook.h": "62dff05e63155c6bf8135c36a0d79dedbdcaaede9da26fe38daf0bea34323e38",
+      "hud_src/minhook/LICENSE.txt": "d5c2224982b0b95a16b098a561335fa93f3eaf4d0aa964b7843edb986df78dc8",
+      "hud_src/minhook/src/buffer.c": "0ab484d7870c3a8e7a3a1ee61e2070072cf445ed85b619d4c4207fed34356d99",
+      "hud_src/minhook/src/buffer.h": "9769702bd625249e59a19ede05c84365fcc7707e1fa0e5df08df42227cee13e3",
+      "hud_src/minhook/src/hde/hde32.c": "5da4941e9044f7b325c7f952b5840089e365f374740b7fe7318805d08c0d6c32",
+      "hud_src/minhook/src/hde/hde32.h": "5132de5be8ac7a9d054420f5caef0fb01437faa892f03b3cdc77f795973bf15a",
+      "hud_src/minhook/src/hde/hde64.c": "824eafa315322e6da105a7ce4ec1fc0e0adeee0106d32152fbb0b59e709bd15c",
+      "hud_src/minhook/src/hde/hde64.h": "e99aa4997bda14b534c614c3d8cb78a72c4aca91a1212c8b03ec605d1d75e36e",
+      "hud_src/minhook/src/hde/pstdint.h": "604d1cdf45c5a95bc9cf1bbf39ca05ef83013541101d34971c5cd7577e3d5247",
+      "hud_src/minhook/src/hde/table32.h": "43bf687a9fff071b5f46070db4d36c846f8e069cdc57485ee897c499aacdde23",
+      "hud_src/minhook/src/hde/table64.h": "b774446d2f110ce954fb0a710f4693c5562ddbd8d56fe84106f2ee80db8b50a2",
+      "hud_src/minhook/src/hook.c": "edcce4c81985d7dd5b73feae96d6498c8f749b1bca4c3d2d9926ea9a17a84755",
+      "hud_src/minhook/src/trampoline.c": "f13a169f803ff5a8e45c58ce668b4377a9878c0fc4452369b8a1325065186b2b",
+      "hud_src/minhook/src/trampoline.h": "53ed9934492320617a27bfd952ffe7f5b7a4a1d09963d4512447082fe7b727b4",
+      "hud_src/textures.h": "00f96160f98db929ee6a28c3f29e6b24dae205cfe6af1ee02022b45ca3a2c400"
+    }
+  },
+  "release": {
+    "hud": "a977fd3765ae44ce824054d38a4caa259c7f927c9a36ac55876de36ac78002c3",
+    "combat": "efeefe1c6a61a2a9dbc3fc3d843b2d985aa9b336b44dfd62e2ed02abb457e0fd",
+    "baseline": {
+      "hud": "35d1ad63e4ba29f320fd0b796be9d2134977faf04d60d86a94a1287beafe6778",
+      "combat": "825a4b5b719d815cd8783e8ab8903e63f51b017bc69ee8cb00213702dd97b5af"
+    },
+    "unchanged": {
+      "engine_modules/CircularHUD/circular.frag": "2817c4a2e1855a0ebed0fac8a967339b771eda553764b1041ca07b41912b9f91",
+      "engine_modules/CircularHUD/circular.vert": "d29c791d9175a70d06f5feeee0cbf209bced2dff93f3d40b15d1c647f7364a7f",
+      "engine_modules/CircularHUD/frontier.bin": "0adf5c2eaf05a7fd5818b50537ff4fe112d3b063acd016d715e30a330fd07da1",
+      "engine_modules/CircularHUD/textures.comp": "c3b7b13e5c3c6978978efabacff3e3732ba24f617fdac4c72f7aa44a02cdf918",
+      "engine_modules/enabled.txt": "6c720e93666ac56ade9e8c2f64cd13fb72c32d14a6b42f320e765e1309adee58",
+      "hud_src/build.sh": "bdd0364e20324daaaed4da2137e80daf018c588aaa13b649badfe98398cd1c53",
+      "hud_src/engine_module_api.h": "0700a45dfacad33eb410197c9a93365a6f6721cfcc718f880d41283d991d3908",
+      "hud_src/hud.c": "50d3f8675fe64c644b2c8bc50ae751cd2cb2b725f8e8760806352f60be127b30",
+      "hud_src/minhook/include/MinHook.h": "62dff05e63155c6bf8135c36a0d79dedbdcaaede9da26fe38daf0bea34323e38",
+      "hud_src/minhook/LICENSE.txt": "d5c2224982b0b95a16b098a561335fa93f3eaf4d0aa964b7843edb986df78dc8",
+      "hud_src/minhook/src/buffer.c": "0ab484d7870c3a8e7a3a1ee61e2070072cf445ed85b619d4c4207fed34356d99",
+      "hud_src/minhook/src/buffer.h": "9769702bd625249e59a19ede05c84365fcc7707e1fa0e5df08df42227cee13e3",
+      "hud_src/minhook/src/hde/hde32.c": "5da4941e9044f7b325c7f952b5840089e365f374740b7fe7318805d08c0d6c32",
+      "hud_src/minhook/src/hde/hde32.h": "5132de5be8ac7a9d054420f5caef0fb01437faa892f03b3cdc77f795973bf15a",
+      "hud_src/minhook/src/hde/hde64.c": "824eafa315322e6da105a7ce4ec1fc0e0adeee0106d32152fbb0b59e709bd15c",
+      "hud_src/minhook/src/hde/hde64.h": "e99aa4997bda14b534c614c3d8cb78a72c4aca91a1212c8b03ec605d1d75e36e",
+      "hud_src/minhook/src/hde/pstdint.h": "604d1cdf45c5a95bc9cf1bbf39ca05ef83013541101d34971c5cd7577e3d5247",
+      "hud_src/minhook/src/hde/table32.h": "43bf687a9fff071b5f46070db4d36c846f8e069cdc57485ee897c499aacdde23",
+      "hud_src/minhook/src/hde/table64.h": "b774446d2f110ce954fb0a710f4693c5562ddbd8d56fe84106f2ee80db8b50a2",
+      "hud_src/minhook/src/hook.c": "edcce4c81985d7dd5b73feae96d6498c8f749b1bca4c3d2d9926ea9a17a84755",
+      "hud_src/minhook/src/trampoline.c": "f13a169f803ff5a8e45c58ce668b4377a9878c0fc4452369b8a1325065186b2b",
+      "hud_src/minhook/src/trampoline.h": "53ed9934492320617a27bfd952ffe7f5b7a4a1d09963d4512447082fe7b727b4",
+      "hud_src/textures.h": "00f96160f98db929ee6a28c3f29e6b24dae205cfe6af1ee02022b45ca3a2c400"
+    }
+  }
+}

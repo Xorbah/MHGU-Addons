@@ -1,0 +1,35 @@
+# Local installations, launch profiles and generated field packages
+/.local/
+/build/
+/dist/
+*.csv
+*.png
+*.jpg
+*.jpeg
+*.pdb
+*.spv
+*.sav
+*.dmp
+*.bak
+*.tmp
+.pytest_cache/
+# Only the small build manifests and route plan are versioned.
+/Review/*
+!/Review/Expedition/
+/Review/Expedition/*
+!/Review/Expedition/Routes.json
+!/Review/Expedition/Fern/
+!/Review/Expedition/Cairn/
+!/Review/Expedition/Ridgeway/
+/Review/Expedition/Fern/*
+!/Review/Expedition/Fern/Installed.json
+/Review/Expedition/Cairn/*
+!/Review/Expedition/Cairn/Installed.json
+!/Review/Expedition/Cairn/Terminal/
+/Review/Expedition/Cairn/Terminal/*
+!/Review/Expedition/Cairn/Terminal/Build.json
+/Review/Expedition/Ridgeway/*
+!/Review/Expedition/Ridgeway/Build.json
+!/Review/Expedition/Ridgeway/Valley/
+/Review/Expedition/Ridgeway/Valley/*
+!/Review/Expedition/Ridgeway/Valley/Build.json

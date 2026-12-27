@@ -1,0 +1,20 @@
+{
+  "scope": "Same-PC night Sync Trial after the hunt. Only the HUD damage guard changed.",
+  "stage": "ee5aa0e722abc2b1ef3fc1fd8ebef567a10c0d37c26d651fa2d852331ec775e1",
+  "release": {
+    "hud": "a977fd3765ae44ce824054d38a4caa259c7f927c9a36ac55876de36ac78002c3",
+    "combat": "efeefe1c6a61a2a9dbc3fc3d843b2d985aa9b336b44dfd62e2ed02abb457e0fd"
+  },
+  "instrumented": {
+    "hud": "8fad814de9e13e9c438386e0ff9a6f2220b75ac05d9c7accd1fa844d9d468f91",
+    "combat": "0a826128f615f26bfbfeff39d5ce0dc5add3891dab5b06d3c95188e475ea1b90"
+  },
+  "launcher": "88269790a406a7c7fa5882686da1a1fa1e6de8fbf40d6392fc8939b61589d9d0",
+  "original_day": "02c6a3a73a42d8dbcbfcef62b540e714e3a7d7e06e970f142f9f8dc29adc909f",
+  "original_night": "c6fbc38d14a1baeed08bea6b6ebdc87ea919a273ecb8562823fc4f173bd42dbc",
+  "trial_manifest": "f93b3a007af444291cdeedf3fbbee8b7ebc24734be5811e6febc2b1d4d372a59",
+  "hunt_build": "943cc797840f4da5cfc1ad30f7d8c33e0d42f0ba2cd1202a0dc294f84ecc3f46",
+  "terminal_build": "95a5ead66bb02d5842faae315a49451be3e0469aec1f11afb2ac3cfe2a2cc7dd",
+  "lobby": "a9afd706933cb0063f62d91331697b4e905cf18cee6460122e0dc0cb20c44f19",
+  "replay": "470d2936cb557db4620a4658d8c82d7ab5acd15f67c0f3f227df47d3bab067f6"
+}

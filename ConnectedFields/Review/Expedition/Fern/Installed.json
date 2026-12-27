@@ -1,0 +1,917 @@
+{
+  "launcher": "585c39623c29521337fe903fbf472c20d683371ad7d1a418db679184c2f3181c",
+  "previous": "88269790a406a7c7fa5882686da1a1fa1e6de8fbf40d6392fc8939b61589d9d0",
+  "builds": {
+    "day": {
+      "night": false,
+      "native_meshes": 63,
+      "native_vertex_bytes": 660072,
+      "protected_envelopes": 110,
+      "protected_indices": 704210,
+      "generated_meshes": 47,
+      "generated_vertices": 490272,
+      "generated_faces": 163424,
+      "geometry_sha256": "b1a9f8b739cb219c6bdc17628618727e641e8a8e1c384d740c7ea4d9a6dfbd50",
+      "deck_slot": 63,
+      "routes": 18,
+      "route_face_ranges": {
+        "0-1": [
+          0,
+          13
+        ],
+        "1-2": [
+          14,
+          57
+        ],
+        "1-6": [
+          58,
+          197
+        ],
+        "2-3": [
+          198,
+          317
+        ],
+        "2-4": [
+          318,
+          419
+        ],
+        "2-6": [
+          420,
+          499
+        ],
+        "3-7": [
+          500,
+          691
+        ],
+        "4-5": [
+          692,
+          801
+        ],
+        "4-6": [
+          802,
+          927
+        ],
+        "4-7": [
+          928,
+          1037
+        ],
+        "5-6": [
+          1038,
+          1165
+        ],
+        "5-8": [
+          1166,
+          1295
+        ],
+        "7-8": [
+          1296,
+          1509
+        ],
+        "8-9": [
+          1510,
+          1631
+        ],
+        "9-10": [
+          1632,
+          1869
+        ],
+        "9-11": [
+          1870,
+          2071
+        ],
+        "10-3": [
+          2072,
+          2343
+        ],
+        "10-11": [
+          2344,
+          2523
+        ]
+      },
+      "drop_10_to_3": 380,
+      "stride_changes": [
+        63,
+        79,
+        80,
+        81,
+        82
+      ],
+      "material_changes": [
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109
+      ],
+      "appended_meshes": 6,
+      "appended_faces": 112897,
+      "details": [
+        {
+          "slot": 110,
+          "material": 11,
+          "stride": 32,
+          "vertices": 23682,
+          "faces": 26409,
+          "bounds": [
+            [
+              -1286.5966796875,
+              -7305.95703125,
+              -20999.435546875
+            ],
+            [
+              74757.2109375,
+              718.199951171875,
+              29008.802734375
+            ]
+          ]
+        },
+        {
+          "slot": 111,
+          "material": 9,
+          "stride": 28,
+          "vertices": 31247,
+          "faces": 31159,
+          "bounds": [
+            [
+              -1509.84228515625,
+              -7305.95703125,
+              -21203.423828125
+            ],
+            [
+              74958.8984375,
+              718.199951171875,
+              29209.759765625
+            ]
+          ]
+        },
+        {
+          "slot": 112,
+          "material": 9,
+          "stride": 28,
+          "vertices": 30171,
+          "faces": 10057,
+          "bounds": [
+            [
+              -2095.21533203125,
+              -7305.95703125,
+              -22087.994140625
+            ],
+            [
+              75795.09375,
+              762.6356201171875,
+              30083.39453125
+            ]
+          ]
+        },
+        {
+          "slot": 113,
+          "material": 9,
+          "stride": 28,
+          "vertices": 5460,
+          "faces": 1820,
+          "bounds": [
+            [
+              -1004.9627075195312,
+              -249.8308868408203,
+              4249.6796875
+            ],
+            [
+              924.1570434570312,
+              -59.47596740722656,
+              6775.87646484375
+            ]
+          ]
+        },
+        {
+          "slot": 114,
+          "material": 9,
+          "stride": 28,
+          "vertices": 7767,
+          "faces": 14020,
+          "bounds": [
+            [
+              -7882.00634765625,
+              -8251.5263671875,
+              -29500.0
+            ],
+            [
+              86200.0,
+              5358.1318359375,
+              34000.0
+            ]
+          ]
+        },
+        {
+          "slot": 115,
+          "material": 35,
+          "stride": 24,
+          "vertices": 29432,
+          "faces": 29432,
+          "bounds": [
+            [
+              -796.4136352539062,
+              -7332.36572265625,
+              -21240.0
+            ],
+            [
+              74917.7578125,
+              789.9324340820312,
+              29259.392578125
+            ]
+          ]
+        }
+      ],
+      "backing": {
+        "corners": [
+          [
+            19232,
+            191,
+            4215
+          ],
+          [
+            19329,
+            187,
+            3989
+          ],
+          [
+            21382,
+            510,
+            3085
+          ],
+          [
+            21532,
+            543,
+            2761
+          ],
+          [
+            21556,
+            557,
+            3214
+          ]
+        ],
+        "copies": 15,
+        "shift_y": -78,
+        "samples": 8162,
+        "before": {
+          "exposed": 325,
+          "peak": 53.422
+        },
+        "after": {
+          "exposed": 0,
+          "peak": -4.74
+        }
+      },
+      "shrubs": 3679,
+      "flowers": 999,
+      "placements": "5ded41d1b057fd6f7ec7fdbb6c34df8e4d19b911bca4b91d21a2b63d2adfd047",
+      "archive_entries": 568,
+      "changed": [
+        "stage\\m01d\\m01a01d\\m01a01d",
+        "stage\\m01d\\m01a11d\\m01a11d"
+      ],
+      "source": "frontier",
+      "input": "d9ff530e08e0b204e23f45bed98035dfefb92dd432d35c956e06228a39530556",
+      "stage": "3379a0b381bdedf57021cb5552260d1cfb51d91ea78358123c520f92517dbaae",
+      "unmodified": {
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0000201.arc": "df911a3e4a647e84f80eab754996e45c090166f278130b0c0379fbc9eed133a0",
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0000206.arc": "3a95d4196c87800149cde28297f2728fc650d259f99270d78780f594102f447c",
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0010101.arc": "3de9b5cd6f85e272a6b4ce3fac4ae4a5098b831db684e80c1a7f0fc19f055104",
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/stage/map_com/m01.arc": "9742d1f57a011b392f408067a20bf93900d66c089894a179b897d2d19e1f56fc"
+      }
+    },
+    "night": {
+      "night": true,
+      "native_meshes": 72,
+      "native_vertex_bytes": 651544,
+      "protected_envelopes": 119,
+      "protected_indices": 704186,
+      "generated_meshes": 47,
+      "generated_vertices": 490272,
+      "generated_faces": 163424,
+      "geometry_sha256": "b1a9f8b739cb219c6bdc17628618727e641e8a8e1c384d740c7ea4d9a6dfbd50",
+      "deck_slot": 72,
+      "routes": 18,
+      "route_face_ranges": {
+        "0-1": [
+          0,
+          13
+        ],
+        "1-2": [
+          14,
+          57
+        ],
+        "1-6": [
+          58,
+          197
+        ],
+        "2-3": [
+          198,
+          317
+        ],
+        "2-4": [
+          318,
+          419
+        ],
+        "2-6": [
+          420,
+          499
+        ],
+        "3-7": [
+          500,
+          691
+        ],
+        "4-5": [
+          692,
+          801
+        ],
+        "4-6": [
+          802,
+          927
+        ],
+        "4-7": [
+          928,
+          1037
+        ],
+        "5-6": [
+          1038,
+          1165
+        ],
+        "5-8": [
+          1166,
+          1295
+        ],
+        "7-8": [
+          1296,
+          1509
+        ],
+        "8-9": [
+          1510,
+          1631
+        ],
+        "9-10": [
+          1632,
+          1869
+        ],
+        "9-11": [
+          1870,
+          2071
+        ],
+        "10-3": [
+          2072,
+          2343
+        ],
+        "10-11": [
+          2344,
+          2523
+        ]
+      },
+      "drop_10_to_3": 380,
+      "stride_changes": [
+        72,
+        88,
+        89,
+        90,
+        91
+      ],
+      "material_changes": [
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118
+      ],
+      "appended_meshes": 6,
+      "appended_faces": 112897,
+      "details": [
+        {
+          "slot": 119,
+          "material": 53,
+          "stride": 32,
+          "vertices": 23682,
+          "faces": 26409,
+          "bounds": [
+            [
+              -1286.5966796875,
+              -7305.95703125,
+              -20999.435546875
+            ],
+            [
+              74757.2109375,
+              718.199951171875,
+              29008.802734375
+            ]
+          ]
+        },
+        {
+          "slot": 120,
+          "material": 51,
+          "stride": 28,
+          "vertices": 31247,
+          "faces": 31159,
+          "bounds": [
+            [
+              -1509.84228515625,
+              -7305.95703125,
+              -21203.423828125
+            ],
+            [
+              74958.8984375,
+              718.199951171875,
+              29209.759765625
+            ]
+          ]
+        },
+        {
+          "slot": 121,
+          "material": 51,
+          "stride": 28,
+          "vertices": 30171,
+          "faces": 10057,
+          "bounds": [
+            [
+              -2095.21533203125,
+              -7305.95703125,
+              -22087.994140625
+            ],
+            [
+              75795.09375,
+              762.6356201171875,
+              30083.39453125
+            ]
+          ]
+        },
+        {
+          "slot": 122,
+          "material": 51,
+          "stride": 28,
+          "vertices": 5460,
+          "faces": 1820,
+          "bounds": [
+            [
+              -1004.9627075195312,
+              -249.8308868408203,
+              4249.6796875
+            ],
+            [
+              924.1570434570312,
+              -59.47596740722656,
+              6775.87646484375
+            ]
+          ]
+        },
+        {
+          "slot": 123,
+          "material": 51,
+          "stride": 28,
+          "vertices": 7767,
+          "faces": 14020,
+          "bounds": [
+            [
+              -7882.00634765625,
+              -8251.5263671875,
+              -29500.0
+            ],
+            [
+              86200.0,
+              5358.1318359375,
+              34000.0
+            ]
+          ]
+        },
+        {
+          "slot": 124,
+          "material": 23,
+          "stride": 24,
+          "vertices": 29432,
+          "faces": 29432,
+          "bounds": [
+            [
+              -796.4136352539062,
+              -7332.36572265625,
+              -21240.0
+            ],
+            [
+              74917.7578125,
+              789.9324340820312,
+              29259.392578125
+            ]
+          ]
+        }
+      ],
+      "backing": {
+        "corners": [
+          [
+            19232,
+            191,
+            4215
+          ],
+          [
+            19329,
+            187,
+            3989
+          ],
+          [
+            21382,
+            510,
+            3085
+          ],
+          [
+            21532,
+            543,
+            2761
+          ],
+          [
+            21556,
+            557,
+            3214
+          ]
+        ],
+        "copies": 15,
+        "shift_y": -78,
+        "samples": 8162,
+        "before": {
+          "exposed": 325,
+          "peak": 53.422
+        },
+        "after": {
+          "exposed": 0,
+          "peak": -4.74
+        }
+      },
+      "shrubs": 3679,
+      "flowers": 999,
+      "placements": "5ded41d1b057fd6f7ec7fdbb6c34df8e4d19b911bca4b91d21a2b63d2adfd047",
+      "archive_entries": 605,
+      "changed": [
+        "stage\\m01n\\m01a01n\\m01a01n",
+        "stage\\m01n\\m01a11n\\m01a11n"
+      ],
+      "source": "frontier-night",
+      "input": "d4a5eb4eae86a02ea1ffb30161c75108642fcef13b2cff1d91c739ffa11105c4",
+      "stage": "366150e63f4922423b21a070d679a5c3b567aee4c037e20fd373a33962316a43",
+      "unmodified": {
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0000303.arc": "a4de07c311f25640f006e9110f96aaf091f4b1383744fc27c2e623a5cf74a083",
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0000723.arc": "f4cd5e4dc1eb3db293e663a4fb243862a14360f1454ee2667cc80b8a83dbe402",
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0010106.arc": "c6ba2fd53b9cf26b382a900b6968e0cc06173d17a5d49c7b8508e288da1e39f4",
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/stage/map_com/m01.arc": "9742d1f57a011b392f408067a20bf93900d66c089894a179b897d2d19e1f56fc"
+      }
+    },
+    "sync": {
+      "night": true,
+      "native_meshes": 72,
+      "native_vertex_bytes": 651544,
+      "protected_envelopes": 119,
+      "protected_indices": 704186,
+      "generated_meshes": 47,
+      "generated_vertices": 490272,
+      "generated_faces": 163424,
+      "geometry_sha256": "9ede92778c86de6179b8c289e5b144bb3b7dfd2c7d3de9f687d70f13d0f89de7",
+      "deck_slot": 72,
+      "routes": 18,
+      "route_face_ranges": {
+        "0-1": [
+          0,
+          13
+        ],
+        "1-2": [
+          14,
+          57
+        ],
+        "1-6": [
+          58,
+          197
+        ],
+        "2-3": [
+          198,
+          317
+        ],
+        "2-4": [
+          318,
+          419
+        ],
+        "2-6": [
+          420,
+          499
+        ],
+        "3-7": [
+          500,
+          691
+        ],
+        "4-5": [
+          692,
+          801
+        ],
+        "4-6": [
+          802,
+          927
+        ],
+        "4-7": [
+          928,
+          1037
+        ],
+        "5-6": [
+          1038,
+          1165
+        ],
+        "5-8": [
+          1166,
+          1295
+        ],
+        "7-8": [
+          1296,
+          1509
+        ],
+        "8-9": [
+          1510,
+          1631
+        ],
+        "9-10": [
+          1632,
+          1869
+        ],
+        "9-11": [
+          1870,
+          2071
+        ],
+        "10-3": [
+          2072,
+          2343
+        ],
+        "10-11": [
+          2344,
+          2523
+        ]
+      },
+      "drop_10_to_3": 380,
+      "stride_changes": [
+        72,
+        88,
+        89,
+        90,
+        91
+      ],
+      "material_changes": [
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118
+      ],
+      "appended_meshes": 6,
+      "appended_faces": 112891,
+      "details": [
+        {
+          "slot": 119,
+          "material": 53,
+          "stride": 32,
+          "vertices": 23682,
+          "faces": 26409,
+          "bounds": [
+            [
+              -1286.5966796875,
+              -7305.95703125,
+              -20999.435546875
+            ],
+            [
+              74757.2109375,
+              718.199951171875,
+              29008.802734375
+            ]
+          ]
+        },
+        {
+          "slot": 120,
+          "material": 51,
+          "stride": 28,
+          "vertices": 31247,
+          "faces": 31159,
+          "bounds": [
+            [
+              -1509.84228515625,
+              -7305.95703125,
+              -21203.423828125
+            ],
+            [
+              74958.8984375,
+              718.199951171875,
+              29209.759765625
+            ]
+          ]
+        },
+        {
+          "slot": 121,
+          "material": 51,
+          "stride": 28,
+          "vertices": 30171,
+          "faces": 10057,
+          "bounds": [
+            [
+              -2095.21533203125,
+              -7305.95703125,
+              -22087.994140625
+            ],
+            [
+              75795.09375,
+              762.6356201171875,
+              30083.39453125
+            ]
+          ]
+        },
+        {
+          "slot": 122,
+          "material": 51,
+          "stride": 28,
+          "vertices": 5460,
+          "faces": 1820,
+          "bounds": [
+            [
+              -1004.9627075195312,
+              -249.8308868408203,
+              4249.6796875
+            ],
+            [
+              924.1570434570312,
+              -59.47596740722656,
+              6775.87646484375
+            ]
+          ]
+        },
+        {
+          "slot": 123,
+          "material": 51,
+          "stride": 28,
+          "vertices": 7767,
+          "faces": 14014,
+          "bounds": [
+            [
+              -7882.00634765625,
+              -8251.5263671875,
+              -29500.0
+            ],
+            [
+              86200.0,
+              5358.1318359375,
+              34000.0
+            ]
+          ]
+        },
+        {
+          "slot": 124,
+          "material": 23,
+          "stride": 24,
+          "vertices": 29432,
+          "faces": 29432,
+          "bounds": [
+            [
+              -796.4136352539062,
+              -7332.36572265625,
+              -21240.0
+            ],
+            [
+              74917.7578125,
+              789.9324340820312,
+              29259.392578125
+            ]
+          ]
+        }
+      ],
+      "backing": {
+        "corners": [
+          [
+            19232,
+            191,
+            4215
+          ],
+          [
+            19329,
+            187,
+            3989
+          ],
+          [
+            21382,
+            510,
+            3085
+          ],
+          [
+            21532,
+            543,
+            2761
+          ],
+          [
+            21556,
+            557,
+            3214
+          ]
+        ],
+        "copies": 15,
+        "shift_y": -78,
+        "samples": 8162,
+        "before": {
+          "exposed": 325,
+          "peak": 53.422
+        },
+        "after": {
+          "exposed": 0,
+          "peak": -4.74
+        }
+      },
+      "shrubs": 3679,
+      "flowers": 999,
+      "placements": "5ded41d1b057fd6f7ec7fdbb6c34df8e4d19b911bca4b91d21a2b63d2adfd047",
+      "archive_entries": 605,
+      "changed": [
+        "stage\\m01n\\m01a01n\\m01a01n",
+        "stage\\m01n\\m01a11n\\m01a11n"
+      ],
+      "source": "cairn-night",
+      "input": "ee5aa0e722abc2b1ef3fc1fd8ebef567a10c0d37c26d651fa2d852331ec775e1",
+      "stage": "66786d9489b6e477cd7396793522b1dcaa7d6bece6a8b135bb02baa976d55316",
+      "unmodified": {
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0000303.arc": "a4de07c311f25640f006e9110f96aaf091f4b1383744fc27c2e623a5cf74a083",
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0000723.arc": "f4cd5e4dc1eb3db293e663a4fb243862a14360f1454ee2667cc80b8a83dbe402",
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0010106.arc": "c6ba2fd53b9cf26b382a900b6968e0cc06173d17a5d49c7b8508e288da1e39f4",
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/stage/map_com/m01.arc": "9742d1f57a011b392f408067a20bf93900d66c089894a179b897d2d19e1f56fc"
+      }
+    }
+  },
+  "tools": {
+    "fern_paths.py": "57ab1a07c3a2ac3f7af47237f6890525efdc15badb3070c54d030b6a73f5f7cd",
+    "fern_flowers.py": "830523ebc670a7dc0278b98e16a3447c448433dfaf4264ac2271fd71a8629d4b",
+    "verify_fern_geometry.py": "232e0a0d3d6f5b7d89832275ad594519a2724cbe963ab96772594f9c9f7216e6"
+  }
+}

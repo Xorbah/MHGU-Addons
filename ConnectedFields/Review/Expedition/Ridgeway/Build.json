@@ -1,0 +1,24 @@
+{
+  "baseline": {
+    "hud": "15eda01068c0d6c579b9a30ecad64b1a60da8d7bf91c335fa4aebc5fab0dbb7b",
+    "combat": "72bfc72bffa71fb106c869df0cb173c64908aaafa18275eb6ab5eae82749b184"
+  },
+  "source": {
+    "summit.h": "90162a6d607cfc1f15233b86b4ba5afe557eaad19f9be138fdc04ec4dbfb9138",
+    "crest_gate.py": "25574f283cb461bcf94e010459302dae060913cb6b7a60f4f44bcdaa49264199",
+    "crest_gate.h": "bea74a32c10398a96443b3457006727f72444a3e34a93604be29629b87ac8581",
+    "build_ridgeway.py": "28a0d48e24c8b04c95f0b266df67a0463a389ce9617f1b3d9dd56eb464ccc85a",
+    "arrivals.h": "79139c411afd27b9f025099439849727f25babf29e91724550faffbff50b490d",
+    "ascent.h": "eb070251d51e0241dea9bb63235ad52cfe4fce22dddcdf3f246be4a22c526072",
+    "echo.h": "dae3a7eb1981eab73678100bf50cfc70a86d521ccd75e37275f9da19ed648a27",
+    "build_tandem.py": "76a8bc4fe2e873fdc68d62669786d932c93853f3967c1fb8eb4220f2eacdd71b"
+  },
+  "test": {
+    "hud": "3da7738202469368311d00e8c17e9387179bb2c39aa651913f425f65fca6f8d9",
+    "combat": "8b3b3ee2c37a45ece8f39550d3ea1713331e4b8eb0313b9756cf29538051fd2b"
+  },
+  "release": {
+    "hud": "c4516a94a25e907d0e1ba79ab26841d9cd708ea3d4ddd2c2be90b76c0180b6e7",
+    "combat": "2f473283f0435283de3136820664bb0276dd24aebb058b758b772c97bc5e348e"
+  }
+}

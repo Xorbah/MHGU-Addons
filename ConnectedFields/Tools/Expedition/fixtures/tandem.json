@@ -1,0 +1,297 @@
+{
+  "combat": {
+    "controls": [
+      {
+        "both": 6,
+        "both_in_patch": 6
+      },
+      {
+        "both": 5,
+        "both_in_patch": 0
+      },
+      {
+        "both": 23,
+        "both_in_patch": 6
+      },
+      {
+        "both": 11,
+        "both_in_patch": 1
+      },
+      {
+        "both": 0,
+        "both_in_patch": 0
+      },
+      {
+        "both": 0,
+        "both_in_patch": 0
+      },
+      {
+        "both": 2,
+        "both_in_patch": 0
+      },
+      {
+        "both": 17,
+        "both_in_patch": 0
+      }
+    ],
+    "overlap_patch": [
+      {
+        "melee": 111,
+        "report": 110,
+        "both_in_patch": false
+      },
+      {
+        "melee": 139,
+        "report": 138,
+        "both_in_patch": false
+      },
+      {
+        "melee": 148,
+        "report": 147,
+        "both_in_patch": false
+      },
+      {
+        "melee": 149,
+        "report": 147,
+        "both_in_patch": false
+      }
+    ],
+    "ground_echo": [],
+    "flight_retry": [],
+    "damage": {
+      "host": {
+        "ready": true,
+        "two_hunters": true
+      },
+      "guest": {
+        "ready": true,
+        "two_hunters": true
+      },
+      "issues": [
+        "follower invalid or repeated [field-track] at line 147477"
+      ],
+      "unverified_displays": [
+        86
+      ],
+      "post_clear_marker": {
+        "line": 147477,
+        "serial": 1,
+        "hp": 0,
+        "ms_to_menu": 144
+      },
+      "stalls": {
+        "events": []
+      },
+      "overlap": {
+        "pairs": [
+          {
+            "melee": 111,
+            "report": 110,
+            "host_difference_ms": -35,
+            "melee_amount": 3,
+            "report_amount": 6,
+            "both_receipts": true,
+            "guest_to_report_ms": 31,
+            "contact_difference_ms": -66,
+            "corroborated": true,
+            "host_contact": {
+              "amount": 3,
+              "shot": 0
+            },
+            "guest_contact": {
+              "amount": 6,
+              "shot": 1
+            }
+          },
+          {
+            "melee": 139,
+            "report": 138,
+            "host_difference_ms": -7,
+            "melee_amount": 1,
+            "report_amount": 11,
+            "both_receipts": true,
+            "guest_to_report_ms": 8,
+            "contact_difference_ms": -15,
+            "corroborated": true,
+            "host_contact": {
+              "amount": 1,
+              "shot": 0
+            },
+            "guest_contact": {
+              "amount": 11,
+              "shot": 1
+            }
+          },
+          {
+            "melee": 148,
+            "report": 147,
+            "host_difference_ms": -40,
+            "melee_amount": 2,
+            "report_amount": 11,
+            "both_receipts": true,
+            "guest_to_report_ms": 17,
+            "contact_difference_ms": -56,
+            "corroborated": true,
+            "host_contact": {
+              "amount": 2,
+              "shot": 0
+            },
+            "guest_contact": {
+              "amount": 11,
+              "shot": 1
+            }
+          },
+          {
+            "melee": 149,
+            "report": 147,
+            "host_difference_ms": -71,
+            "melee_amount": 2,
+            "report_amount": 11,
+            "both_receipts": true,
+            "guest_to_report_ms": 17,
+            "contact_difference_ms": -87,
+            "corroborated": true,
+            "host_contact": {
+              "amount": 2,
+              "shot": 0
+            },
+            "guest_contact": {
+              "amount": 11,
+              "shot": 1
+            }
+          }
+        ]
+      },
+      "health": {
+        "owner_events": 399,
+        "received": 399,
+        "owner_sequence_complete": true,
+        "missing": [],
+        "wrong": [],
+        "recaps": [],
+        "start": 1280,
+        "end": 0,
+        "marker_end": 0,
+        "marker_conflicts": [],
+        "observed_hp_loss": 1280,
+        "damage": 1285,
+        "guest_total": 1285,
+        "overkill": 0,
+        "finisher": null,
+        "unexplained": -5,
+        "reconciled": false
+      }
+    },
+    "finish": {
+      "owner_terminal_zero": true,
+      "native_joint_zero": true,
+      "balance": {
+        "raw": 1285,
+        "effective": 1280,
+        "overkill": 5,
+        "reconciled": true,
+        "same_frame_proof": {
+          "event": 399,
+          "full_hit": 6,
+          "remaining": 1,
+          "effective": 1,
+          "excess": 5,
+          "time_to_zero_ms": 34
+        }
+      },
+      "native": {
+        "positive_after_zero": false,
+        "invalid_before_zero": 0,
+        "live_role_change_after_zero": false,
+        "first_joint_zero": {
+          "hp": [
+            0,
+            0
+          ]
+        },
+        "last_exclusive": {
+          "hp": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "end": {
+    "passed": true,
+    "joint_defeat": true,
+    "paired_town": true,
+    "orderly_exits": true,
+    "conflicts": [],
+    "incomplete": [],
+    "post_clear_marker": {
+      "line": 147477,
+      "serial": 1,
+      "hp": 0,
+      "ms_to_menu": 144
+    },
+    "checks": {
+      "HunterA_Objective": true,
+      "HunterA_Stamp": true,
+      "HunterA_Rewards": true,
+      "HunterA_Results": true,
+      "HunterA_Regroup": true,
+      "HunterB_Objective": true,
+      "HunterB_Stamp": true,
+      "HunterB_Rewards": true,
+      "HunterB_Results": true,
+      "HunterB_Regroup": true
+    }
+  },
+  "motion": {
+    "ground": {
+      "events": [],
+      "live_checks": 18
+    },
+    "flight": {
+      "same_publication_xyz": {
+        "count": 108,
+        "median": 0.0,
+        "mean": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "peak": 0.0
+      },
+      "timed_xyz": {
+        "count": 15,
+        "median": 364.289,
+        "mean": 271.5326,
+        "p95": 384.326,
+        "p99": 384.326,
+        "peak": 384.326
+      }
+    },
+    "retry": {
+      "events": []
+    }
+  },
+  "routes": {
+    "shadow": [],
+    "lifts": [
+      {
+        "draw_error": 211.14
+      },
+      {
+        "draw_error": 206.72
+      }
+    ]
+  },
+  "landings": {
+    "flights": [
+      {
+        "confirmation_status": "verified",
+        "paired_samples": 6
+      },
+      {
+        "confirmation_status": "verified",
+        "paired_samples": 0
+      }
+    ]
+  }
+}
