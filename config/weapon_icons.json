@@ -1,0 +1,4 @@
+[
+  {"key": "gauntlets", "name": "Gauntlets", "type": 28, "icon": 125, "small": [288,976], "large": [400,976], "sdk_icon": 251},
+  {"key": "switch_blade", "name": "Switch Blade", "type": 29, "icon": 126, "small": [320,976], "large": [448,976], "sdk_icon": 250}
+]

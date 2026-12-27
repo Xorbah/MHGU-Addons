@@ -1,0 +1,30 @@
+# Greatbow draw and Brace feedback
+
+This module requires a compatible Greatbow installation. The meter appears above the hunter during a plant. It disappears after release or interruption. A Perfect Brace flash can finish during recoil.
+
+| Display | Meaning |
+| --- | --- |
+| Plant / Draw | The greatarrow advances as the actual combat cycle progresses. |
+| Queued | You released R early. The shot will fire when the draw finishes if the hunter stays planted. |
+| Full | The gold diamond marks full charge. |
+| Overdraw | The striped orange arrow appears 24 simulation ticks after full charge. |
+| Strain | At 60 ticks of holding, the warning turns red. |
+| Brace / Tired | An empty shield means B is available. Tired means stamina is below the cost. |
+| Armed | The blue shield means Brace is active. |
+| Wind | Only the remaining roar and wind protection applies during the draw. |
+| Perfect | The jade pulse and two-note chime confirm the perfect block. One short follow-up guard is available until spent or expired. |
+| Used | A crossed shield means this plant has no Brace left. |
+
+The extra chime uses Windows playback on the default output at the game's startup volume. Live changes of audio device or volume in the game aren't mirrored by this additional sound. The normal combat sounds remain in the game mix.
+
+## Planted aim
+
+Choose the initial facing as you plant. Once the lower tip touches down, tilt the left stick sideways to turn the bow. Full stick travels 15° per second and stops at 35° to either side of the planting direction. A light tilt makes a smaller correction. Center the stick to keep the new heading. A target outside the arc requires a new plant. There is no automatic tracking.
+
+Nightwatch still takes 0.8 seconds to plant and 4 seconds to draw at normal simulation speed. Releasing R early queues the same full draw. Turning does not spend Brace, reset charge or allow walking. Steering ends when the release starts. Hit reactions and normal recovery still take precedence.
+
+See [the field measurements](Planted%20aim.md) for the live checks and how to repeat them.
+
+## Multiplayer
+
+Use the same module on every client. See the [pivot test](Multiplayer%20pivot.md) for measurements under congestion and the [build instructions](../README.md) for offline tests.

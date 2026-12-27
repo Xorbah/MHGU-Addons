@@ -1,0 +1,87 @@
+{
+  "source": "https://github.com/403JT/MHGURecomp-Magnet-Spike/releases/tag/Magnet-Spike-v0.2.3-beta.7",
+  "source_archive": "Magnet-Spike-v0.1.0-beta.7.5-source.zip",
+  "source_archive_sha256": "bcc3607ee92efff7cf19d8cf435d2e9629fc927dbdaa06381f242d37998eb718",
+  "files": [
+    {
+      "path": "vendor/aan.py",
+      "source_path": "porting/third_party/MHGU-Definitive-Edition-209959bcf08f9d54be25b92ba8b6346d70cd57d8/weapons/magnet_spike/tools/aan.py",
+      "sha256": "9feb1cc65dce326892f771fa23a87b9afb9e0c23cc17a2ed4e9e81839f7669e8"
+    },
+    {
+      "path": "vendor/msmot.py",
+      "source_path": "porting/third_party/MHGU-Definitive-Edition-209959bcf08f9d54be25b92ba8b6346d70cd57d8/weapons/magnet_spike/tools/msmot.py",
+      "sha256": "03736e8c94914040ddf7d80a1d0eecf93c8f0bcdf47535504d2807dfc9177715"
+    },
+    {
+      "path": "vendor/msgrip.py",
+      "source_path": "porting/third_party/MHGU-Definitive-Edition-209959bcf08f9d54be25b92ba8b6346d70cd57d8/weapons/magnet_spike/tools/msgrip.py",
+      "sha256": "e63b2221206c27ab810852eca5cbcea047d06772735e5efa8719c24f86b3cc2f"
+    },
+    {
+      "path": "vendor/fmod.py",
+      "source_path": "porting/third_party/MHGU-Definitive-Edition-209959bcf08f9d54be25b92ba8b6346d70cd57d8/weapons/magnet_spike/tools/fmod.py",
+      "sha256": "590c3f724b4236927e594543efd993022690dad8381819fb1b2b0f6e6824da45"
+    },
+    {
+      "path": "vendor/fskl.py",
+      "source_path": "porting/third_party/MHGU-Definitive-Edition-209959bcf08f9d54be25b92ba8b6346d70cd57d8/weapons/magnet_spike/tools/fskl.py",
+      "sha256": "68864bc75e1982ab0c8f62ff60ad050bd721713e084488f57d85d32b482618c3"
+    },
+    {
+      "path": "vendor/mhfsnd.py",
+      "source_path": "porting/third_party/MHGU-Definitive-Edition-209959bcf08f9d54be25b92ba8b6346d70cd57d8/weapons/magnet_spike/tools/mhfsnd.py",
+      "sha256": "8394cc09a467228055d3a2f2ae08f8da73e33e16daec2965cf4704421a52a5cb"
+    },
+    {
+      "path": "vendor/lmt.py",
+      "source_path": "porting/third_party/MHGU-Definitive-Edition-209959bcf08f9d54be25b92ba8b6346d70cd57d8/tools/lmt.py",
+      "sha256": "bb90f37f7d081688fd8c12d12e56c34179dc5446c94175cf514e6bd2635bacfe"
+    },
+    {
+      "path": "vendor/lmtcodec.py",
+      "source_path": "porting/third_party/MHGU-Definitive-Edition-209959bcf08f9d54be25b92ba8b6346d70cd57d8/tools/lmtcodec.py",
+      "sha256": "82e4419a2924a514a328f6e168a455bb474d257361fec9b355359e146aaccafa"
+    },
+    {
+      "path": "vendor/fmod2gu.py",
+      "source_path": "porting/third_party/MHGU-Definitive-Edition-209959bcf08f9d54be25b92ba8b6346d70cd57d8/weapons/magnet_spike/tools/fmod2gu.py",
+      "sha256": "66b6f71748810bc157b2678878b1345e9c40e6764a68c8b2fadb654d9b01b9c6"
+    },
+    {
+      "path": "vendor/mod4u2gu.py",
+      "source_path": "porting/third_party/MHGU-Definitive-Edition-209959bcf08f9d54be25b92ba8b6346d70cd57d8/tools/mod4u2gu.py",
+      "sha256": "1477b12c6265703580b4b4b7169de73902b1b99161a0af517b548b2c7a2851ed"
+    },
+    {
+      "path": "vendor/mod.py",
+      "source_path": "porting/third_party/MHGU-Definitive-Edition-209959bcf08f9d54be25b92ba8b6346d70cd57d8/tools/mod.py",
+      "sha256": "e63c560ae8a9c42eb4a396d402a5e253185ddb8f2c752f52fd61d4102e229dd8"
+    },
+    {
+      "path": "vendor/arcpack.py",
+      "source_path": "porting/third_party/MHGU-Definitive-Edition-209959bcf08f9d54be25b92ba8b6346d70cd57d8/tools/arcpack.py",
+      "sha256": "2d28ca12423972a0ef84b2ced82fdba27702859242c0a23cc9c9aef9d0bc32d6"
+    },
+    {
+      "path": "vendor/tex.py",
+      "source_path": "porting/third_party/MHGU-Definitive-Edition-209959bcf08f9d54be25b92ba8b6346d70cd57d8/tools/tex.py",
+      "sha256": "91a5532591832f6b756b02f0db23ea2ac7e80a85d39879928dac1d51eaf50b78"
+    },
+    {
+      "path": "config/upstream_magnet_beta75_reference.json",
+      "source_path": "porting/balance-policy.json",
+      "sha256": "49fe06446fb0a2f6f14fbe1be245ad857405db3de5f30c08a70a1456443a4f5e"
+    },
+    {
+      "path": "vendor/sdt.py",
+      "source_path": "porting/third_party/MHGU-Definitive-Edition-209959bcf08f9d54be25b92ba8b6346d70cd57d8/weapons/magnet_spike/tools/sdt.py",
+      "sha256": "2410e688b677a41dcb930e796656a16e2f33c9da04280f6645ee6272c29c283c"
+    },
+    {
+      "path": "vendor/nso.py",
+      "source_path": "porting/third_party/MHGU-Definitive-Edition-209959bcf08f9d54be25b92ba8b6346d70cd57d8/tools/nso.py",
+      "sha256": "63645c613470e7ea026c7ad32a915ecd796d7ed38af558b4ea9ec758eea17ea8"
+    }
+  ]
+}
