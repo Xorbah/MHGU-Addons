@@ -57,6 +57,8 @@ static BOOL WINAPI read_fixture(HANDLE handle,LPCVOID addr,LPVOID out,SIZE_T n,S
         else if(in_party && a==0x820006d)v=1;
         else if(in_party && a==0x820000c)v=0x8400000;
         else if(in_party && a==0x8400000)v=0x1961870;
+        else if(in_party && a==0x840136c)v=0x8201000;
+        else if(in_party && a==0x820100c)v=0x8100000;
         else if(in_party && a==0x8200070)v=0x8100000;
         else if(in_party && a==0x8301428)v=0x8500000;
         else if(in_party && a==0x1a51fe0)v=0x8600000;
@@ -458,6 +460,32 @@ static void test_backlog(void){
     puts("PASS: both HP trial second shots before draw, exact native pose, once only, no idle retry");
 }
 
+static void original_roll(Cpu *c,uint32_t address){
+    assert(address==FLIGHT_ROLL);
+    c->r[0]=17;
+}
+static void test_roll(Bow *b){
+    Cpu c={0};
+    void (*next)(Cpu *,uint32_t)=next_handler;
+    next_handler=original_roll;
+    c.r[2]=7; // Already in flight. Only the drag and lateral rolls apply.
+    c.r[3]=0x3045;
+    c.r[0]=0x8400000;flight_roll(&c);assert(c.r[0]==0x8000);
+    c.r[3]=0x147f;
+    c.r[0]=0x8400000;flight_roll(&c);assert(c.r[0]==8000);
+    c.r[0]=0x8400004;flight_roll(&c);assert(c.r[0]==17);
+    c.r[3]=0x3121;
+    c.r[0]=0x8400000;flight_roll(&c);assert(c.r[0]==17);
+    c.r[3]=0x147f;
+    linked=false;
+    c.r[0]=0x8400000;flight_roll(&c);assert(c.r[0]==17);
+    linked=true;
+    unsigned count=b->count;b->count=0;
+    c.r[0]=0x8400000;flight_roll(&c);assert(c.r[0]==17);
+    b->count=count;
+    next_handler=next;
+    puts("PASS: multiplayer Greatarrow rolls, unrelated rolls, inactive link and unknown shell");
+}
 static void test_placement(Cpu *c){
     Bow *b=bow(1);
     // The preceding gap test bound owner 12 to native 11.
@@ -469,19 +497,20 @@ static void test_placement(Cpu *c){
     gear=26|(3<<16);
     publish_point(13,62,0x8300000,0x8100000);
     gear=17|(26<<16); // Observer is using a regular Bow.
-    assert(message_ok(&outgoing) && outgoing.kind==LINK_POINT);
+    assert(message_ok(&outgoing) && outgoing.kind==LINK_WORLD);
     ShotMessage m=outgoing;
     m.session=s->session;m.slot=1;m.family=5;m.sequence=s->sequence+1;
     ShotMessage state=m;
-    state.kind=LINK_STATE;state.target=release_key(b);state.power=(ShotPower){165,32,0};
+    unsigned meta=m.target & ~16383u;
+    state.idle=0;state.kind=LINK_STATE;state.target=release_key(b);state.power=(ShotPower){165,32,0};
     receive_aux(&state,sizeof state);update_bow(c);
     m.sequence++;receive_aux(&m,sizeof m);update_bow(c);
     assert(!s->pending[1].confirmed && !s->pending[1].placement.point.version);
     state.kind=LINK_CONTACT;state.target=62;state.sequence=++m.sequence;
     receive_aux(&state,sizeof state);
-    m.sequence++;m.target=61;receive_aux(&m,sizeof m);update_bow(c);
+    m.sequence++;m.target=meta|61;receive_aux(&m,sizeof m);update_bow(c);
     assert(!s->pending[1].placement.point.version);
-    m.target=62;m.sequence++;receive_aux(&m,sizeof m);update_bow(c);
+    m.target=meta|62;m.sequence++;receive_aux(&m,sizeof m);update_bow(c);
     assert(s->pending[1].placement.point.version && dust_calls==2);
     // Guest shot 8, second Boot to the Head hunt. Its confirmed contact
     // waited 4485 ms for native playback while the source stayed connected.
@@ -495,6 +524,7 @@ static void test_placement(Cpu *c){
         assert(s->pending[1].placement.received==received);
     }
     b->count=12;b->records[3].shell=0x8400000;test_area=5;
+    test_roll(b);
     update_bow(c);
     RemoteShot *a=by_owner(s,13);
     assert(a && !a->consumed && dust_calls==2);
@@ -505,7 +535,7 @@ static void test_placement(Cpu *c){
     a->contact_area=6;
     assert(!place_impact(a,b->actor,test_clock,point));
     a->contact_area=4;
-    assert(place_impact(a,b->actor,test_clock,point) && point[0]==353.f);
+    assert(place_impact(a,b->actor,test_clock,point) && !memcmp(point,contact_point,12));
     assert(place_impact(a,b->actor,test_clock+1199,point));
     monster_pos[0]-=50.f;
     assert(!place_impact(a,b->actor,test_clock+1200,point));
@@ -841,7 +871,24 @@ static void test_pivot(void){
     pivot_aim(&b,&p,0);
     assert(b.plant_yaw==65530 && !memcmp(p.grip,b.grip,sizeof p.grip));
 }
+static void test_speed(void){
+    const float speeds[]={48.f,60.f,75.f,90.f,120.f};
+    for(unsigned k=0;k<5;k++){
+        for(int j=-4;j<=4;j++){
+            float size=speeds[k]*(1+j*.01f);
+            float v[3]={-.6f*size,0,.8f*size};
+            assert(central_speed(v));
+            assert(fabsf(v[0]+.6f*speeds[k])<.0001f && !v[1] && fabsf(v[2]-.8f*speeds[k])<.0001f);
+        }
+    }
+    float high[3]={1.f,86.f,3.f},unknown[3]={34.f,0,0},invalid[3]={NAN,0,0};
+    assert(!central_speed(high) && high[1]==86.f);
+    assert(!central_speed(unknown) && unknown[0]==34.f);
+    assert(!central_speed(invalid));
+    puts("Greatarrow launch speed tiers and exceptional trajectories passed");
+}
 int main(void){
+    test_speed();
     test_pivot();
     MhguHost stub={.setting=settings};
     host=&stub;prepare_audio();

@@ -202,7 +202,35 @@ static void test_aim(void){
 #undef receive_turn
     puts("PASS: signed aim limits, replay, future and late angles, session, expiry and isolated shot queue");
 }
+static void test_world(void){
+    // A point is presentation only. It cannot create/confirm a release,
+    // consume another target, or displace a previously accepted point.
+    Source s={0};
+    ShotMessage m={.magic=SHOT_MAGIC,.quest=10101,.session=7,.slot=1,.family=5,
+        .shot=1,.sequence=1,.kind=LINK_WORLD,.target=62|(85u<<14),.idle=4};
+    const float xyz[3]={303.12345f,85.67891f,-125.54321f};
+    memcpy(&m.power,xyz,12);
+#define rx() accept_message(&s,&m,0,10101,0x1234,5,0,1000)
+    assert(message_ok(&m) && !rx());
+    ShotMessage packet=m;
+    m.kind=LINK_STATE;m.idle=0;m.target=456;m.power=(ShotPower){165,32,0};
+    assert(rx());m=packet;m.sequence=2;assert(!rx());
+    m.kind=LINK_CONTACT;m.target=62;m.idle=1;m.power=(ShotPower){165,32,0};
+    assert(rx());
+    m=packet;m.sequence=3;
+    m.power.motion=0x7fc00000;assert(!rx());
+    m=packet;m.sequence=3;m.target|=15u<<28;assert(!rx());
+    m=packet;m.sequence=3;m.idle=255;assert(!rx());
+    m=packet;m.sequence=3;m.target++;assert(!rx());
+    m=packet;m.sequence=3;assert(rx());
+    assert(s.pending[1].placement.exact && !memcmp(s.pending[1].placement.world,xyz,12));
+    m.sequence++;m.power.motion=0;assert(!rx());
+    assert(!memcmp(s.pending[1].placement.world,xyz,12));
+    puts("PASS: exact world contact, wrong identity, nonfinite, duplicate and unconfirmed coordinates");
+#undef rx
+}
 int main(void){
+    test_world();
     test_aim();
     test_native_tail();
     test_parties(3);test_parties(4);

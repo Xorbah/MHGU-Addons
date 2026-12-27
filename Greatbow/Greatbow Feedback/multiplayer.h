@@ -122,7 +122,7 @@ static void drain(uint64_t now){
         RemoteShot *a=mapped?mapped:&s->ring[(m->shot-1)&3];
         bool known=ahead ? p->number==m->shot : mapped || a->number==m->shot;
         bool confirmed=known && (ahead ? p->confirmed : a->confirmed);
-        if((m->kind==LINK_POINT || m->kind==LINK_ORIGIN) && now-queue[j].at>=1200)continue;
+        if((m->kind==LINK_POINT || m->kind==LINK_WORLD || m->kind==LINK_ORIGIN) && now-queue[j].at>=1200)continue;
         if(m->kind==LINK_ORIGIN && mapped)continue;
         if(!accept_message(s,m,game.me,game.quest,actor_at(i),family_of(i),count,now)){
             if(trace)host->log("[gb-link] rejected slot=%u shot=%u count=%u kind=%u at=%llu\n",
@@ -134,12 +134,15 @@ static void drain(uint64_t now){
         // after returning to the shooter must not authorize a missed flash.
         if(m->kind==LINK_CONTACT && !confirmed){
             unsigned area=area_of(game.actor);
+            // A precise contact must wait for its coordinates, even if the
+            // native collision runs between the two reliable messages.
+            if(m->idle)(ahead?&p->placement:&a->placement)->exact=true;
             if(ahead)p->contact_area=area;
             else a->contact_area=area;
             if(trace)host->log("[gb-fx] contact slot=%u shot=%u observer=%u shooter=%u at=%llu\n",
                 i,m->shot,area,area_of(actor_at(i)),now);
         }
-        if(m->kind==LINK_POINT){
+        if(m->kind==LINK_POINT || m->kind==LINK_WORLD){
             Placement *dst=mapped?&mapped->placement:&p->placement;
             dst->received=queue[j].at;
             continue;
@@ -198,7 +201,7 @@ static void publish(unsigned kind,unsigned shot,unsigned target,uint64_t now){
     bool idle=!s->phase && (word(s->actor+0x2506)&65535)==1 && !(word(s->actor+0x250a)&65535);
     if(kind==LINK_STATE && game.last && game.shot==shot && game.idle==idle && now-game.last<650)return;
     ShotMessage m={.magic=SHOT_MAGIC,.quest=game.quest,.session=game.session,.sequence=++game.seq,
-        .shot=shot,.slot=i,.family=f,.kind=kind,.idle=idle,.target=target};
+        .shot=shot,.slot=i,.family=f,.kind=kind,.idle=kind==LINK_CONTACT ? 1 : idle,.target=target};
     if(shot)m.power=s->records[(shot-1)&3].power;
     if(!message_ok(&m))return;
     bool new_release=kind==LINK_STATE && shot && shot!=game.shot;
@@ -238,8 +241,8 @@ static void trace_flash(const char *kind,unsigned i,const RemoteShot *a,unsigned
     if(trace)host->log("[gb-fx] %s slot=%u shot=%u contact=%u observer=%u shooter=%u target_area=%u at=%llu\n",
         kind,i,a->owner?a->owner:a->number,a->contact_area,area_of(game.actor),area_of(actor_at(i)),area,now);
 }
-// The effect follows the target on the receiving machine. Only a live entry
-// in the local monster list supplies its world position.
+// Confirm identity and proximity against the live local monster. Current
+// peers display the actual contact in world space, even if the monster moved.
 static bool monster_origin(uint32_t enemy,unsigned target,float pos[3]){
     if(!enemy || (word(enemy+0xb5f7)&255))return false;
     uint32_t info=word(enemy+0x1428);
@@ -260,10 +263,13 @@ static void publish_point(unsigned shot,unsigned target,uint32_t enemy,uint32_t 
         point.delta[k]=(int16_t)roundf(delta*4.f);
     }
     ShotMessage m={.magic=SHOT_MAGIC,.quest=game.quest,.session=game.session,.sequence=++game.seq,
-        .shot=shot,.slot=game.me,.family=family_of(game.me),.kind=LINK_POINT,.target=target};
-    memcpy(&m.power,&point,sizeof point);
+        .shot=shot,.slot=game.me,.family=family_of(game.me),.kind=LINK_WORLD,.idle=point.area,
+        .target=target|((uint32_t)point.species<<14)|((uint32_t)point.index<<28)};
+    memcpy(&m.power,hit,sizeof hit);
     if(!message_ok(&m))return;
     send_aux(&m,sizeof m);
+    if(trace)host->log("[gb-coordinate] local slot=%u shot=%u target=%u area=%u xyz=%.9g,%.9g,%.9g\n",
+        game.me,shot,target,point.area,hit[0],hit[1],hit[2]);
     if(trace)host->log("[gb-link] point slot=%u shot=%u area=%u index=%u species=%u offset=%d,%d,%d\n",
         game.me,shot,point.area,point.index,point.species,point.delta[0],point.delta[1],point.delta[2]);
 }
@@ -282,7 +288,11 @@ static bool place_impact(const RemoteShot *a,uint32_t actor,uint64_t now,float p
     uint32_t enemy=word(mgr+28+4*p->index);
     if(!monster_origin(enemy,a->target,pos) || area_of(enemy)!=p->area ||
        (word(enemy+0xb5f4)&65535)!=p->species)return false;
-    for(int k=0;k<3;k++)pos[k]+=p->delta[k]*.25f;
+    if(p->version==2){
+        for(int k=0;k<3;k++)
+            if(!(fabsf(pos[k]-a->placement.world[k])<=1024.f))return false;
+        memcpy(pos,a->placement.world,12);
+    }else for(int k=0;k<3;k++)pos[k]+=p->delta[k]*.25f;
     return true;
 }
 static void reconcile(unsigned i,uint64_t now){
@@ -461,9 +471,11 @@ static void update_bow(Cpu *c){
                 trace_flash("anchored",i,a,a->placement.point.area,now);
                 s->sounded|=1u<<k;
                 show_late(c,h,point);
+                if(trace)host->log("[gb-coordinate] remote slot=%u shot=%u target=%u area=%u xyz=%.9g,%.9g,%.9g\n",
+                    i,a->owner,a->target,a->placement.point.area,point[0],point[1],point[2]);
                 if(trace)host->log("[gb-link] anchored impact slot=%u shot=%u target=%u at=%llu\n",
                                     i,a->owner,a->target,now);
-            }else if(!a->placement.point.version && a->predicted && now-a->prediction_time<1200 &&
+            }else if(!a->placement.exact && !a->placement.point.version && a->predicted && now-a->prediction_time<1200 &&
                shared_impact(a,h,a->predicted_area) && target_here(a->predicted_target,a->predicted_area) &&
                admit_flash(a,a->predicted_target)){
                 trace_flash("late",i,a,a->predicted_area,now);
@@ -499,7 +511,7 @@ static bool identify(Cpu *c,Contact *hit,uint64_t now){
                 if(!recent(sources+i,now)||sources[i].actor!=shooter)return false;
                 reconcile(i,now);
                 RemoteShot *a=shot_entry(sources+i,number);
-                if(a->consumed||!a->confirmed||a->target!=(word(info+0x1b6)&65535))s->sounded|=1u<<k;
+                if(a->placement.exact||a->consumed||!a->confirmed||a->target!=(word(info+0x1b6)&65535))s->sounded|=1u<<k;
             }
             *hit=(Contact){i,number,word(info+0x1b6)&65535,at,enemy};
             return true;
@@ -532,7 +544,9 @@ static void on_spark(Cpu *c){
                 trace_flash("outside",h->slot,a,area,now);
                 return;
             }
-            if(!admit_flash(a,h->target)){
+            // Defer to the same verified effect path for both early and
+            // late confirmations. Never consume a locally predicted point.
+            if(a->placement.exact || !admit_flash(a,h->target)){
                 if(!a->consumed && guest(c->r[2],a->point,12)){
                     a->predicted_area=area;
                     a->predicted=true;a->predicted_target=h->target;a->prediction_time=now;
@@ -586,9 +600,69 @@ static void commit_action(Cpu *c){
     }
     next_handler(c,COMMIT_ACTION);
 }
+// GU's Bow projectile adds a random lateral impulse and random drag in
+// flight. The seed belongs to a local shell, not to the replicated release.
+// Select the central sample for these two rolls only. Don't change the
+// game's seed, global RNG, time step, gravity, speed bonuses or hit routine.
+enum { FLIGHT_ROLL=0x67c738 };
+// GU also varies the initial speed per machine. Remove that small roll
+// once per release, preserving direction and each existing speed tier.
+// Unrecognized speeds and the vertical Heavenfall launch stay native.
+static bool central_speed(float v[3]){
+    const float speeds[]={48.f,60.f,75.f,90.f,120.f};
+    float speed=sqrtf(v[0]*v[0]+v[1]*v[1]+v[2]*v[2]);
+    if(!isfinite(speed) || fabsf(v[1])>=.95f*speed)return false;
+    for(unsigned k=0;k<sizeof speeds/sizeof *speeds;k++){
+        if(fabsf(speed-speeds[k])>speeds[k]*.05f)continue;
+        float factor=speeds[k]/speed;
+        for(unsigned axis=0;axis<3;axis++)v[axis]*=factor;
+        return true;
+    }
+    return false;
+}
+typedef struct {uint32_t session,actor,number,shell;} FlightId;
+static FlightId initialized[4][4];
+static void start_flight(unsigned i,unsigned n,uint32_t h,uint32_t shell,unsigned bucket){
+    FlightId *id=&initialized[i][(n-1)&3];
+    if(id->session==game.session && id->actor==h && id->number==n && id->shell==shell)return;
+    *id=(FlightId){game.session,h,n,shell};
+    float v[3];
+    if(bucket<=4 && guest(shell+0x1010,v,sizeof v) && central_speed(v))
+        memcpy((void*)(uintptr_t)(0x10000000000ull+shell+0x1010),v,sizeof v);
+}
+static void flight_roll(Cpu *c){
+    uint32_t shell=c->r[0],factor=c->r[3],bucket=c->r[2];
+    next_handler(c,FLIGHT_ROLL);
+    if((factor!=0x3045 && factor!=0x147f) || !game.session || !shell ||
+       !active() || word(shell)!=0x1961870)return;
+    uint32_t info=word(shell+0x136c);
+    if(!info)return;
+    uint32_t h=word(info+12);
+    for(unsigned i=0;i<4 && h;i++){
+        if(actor_at(i)!=h || !family_of(i))continue;
+        Bow *b=bow(i);
+        for(unsigned j=0;j<4 && j<b->count;j++){
+            unsigned n=b->count-j;
+            if(b->records[(n-1)&3].shell!=shell)continue;
+            // A nonzero high bit skips lateral deflection. The low 14 bits
+            // of the drag sample are scaled by 4/64000 by the native routine.
+            c->r[0]=factor==0x3045 ? 0x8000 : 8000;
+            if(factor==0x147f)start_flight(i,n,h,shell,bucket);
+            if(trace && factor==0x147f){
+                float xyz[3],v[3];
+                if(guest(shell+64,xyz,12) && guest(shell+0x1010,v,12))
+                    host->log("[gb-flight] slot=%u native=%u step=%u xyz=%.9g,%.9g,%.9g v=%.9g,%.9g,%.9g\n",
+                        i,n,bucket,xyz[0],xyz[1],xyz[2],v[0],v[1],v[2]);
+            }
+            return;
+        }
+        return;
+    }
+}
 static void init_link(void){
     init_next();
-    linked=outer(UPDATE,add_handler("greatbow:update",update_bow)) &&
+    linked=outer(FLIGHT_ROLL,add_handler("greatbow:flight",flight_roll)) &&
+           outer(UPDATE,add_handler("greatbow:update",update_bow)) &&
            outer(HIT_TEST,add_handler("greatbow:hit",on_hit)) &&
            outer(SPARK,add_handler("greatbow:spark",on_spark)) &&
            outer(COMMIT_ACTION,add_handler("greatbow:commit",commit_action));

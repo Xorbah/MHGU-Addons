@@ -8,7 +8,7 @@
 #include <string.h>
 #include <math.h>
 
-enum { LINK_STATE=1, LINK_CONTACT=2, LINK_POINT=3, LINK_ORIGIN=4, LINK_AIM=5, LINK_TTL=3500, LINK_RING=4 };
+enum { LINK_STATE=1, LINK_CONTACT=2, LINK_POINT=3, LINK_ORIGIN=4, LINK_AIM=5, LINK_WORLD=6, LINK_TTL=3500, LINK_RING=4 };
 // A release can carry an optional description of its existing plant key.
 // This is used only for comparison. It never positions an actor or a shell.
 typedef struct { float x,z; uint16_t yaw; uint8_t area,version; } PlantOrigin;
@@ -20,7 +20,7 @@ typedef struct {
     uint8_t area,index;
     uint16_t version;
 } ImpactPoint;
-typedef struct { ImpactPoint point; uint64_t received; } Placement;
+typedef struct { ImpactPoint point; uint64_t received; float world[3]; bool exact; } Placement;
 // The observer can be several releases behind even while heartbeats arrive.
 // Never index a future release into the game's four live projectile slots.
 enum { LINK_AHEAD=12, LINK_WAIT=75000, LINK_NATIVE_WAIT=150000 };
@@ -114,7 +114,18 @@ static bool close_plant(PlantOrigin a,PlantOrigin b){
 }
 static bool message_ok(const ShotMessage *m){
     if(m->magic!=SHOT_MAGIC || !m->quest || !m->session || !m->sequence ||
-       m->slot>=4 || !m->family || m->family>55 || m->idle>1)return false;
+       m->slot>=4 || !m->family || m->family>55)return false;
+    if(m->kind==LINK_WORLD){
+        // The three full-precision coordinates occupy the power field. The
+        // target word holds target[14], species[14], monster slot[4].
+        float xyz[3];
+        memcpy(xyz,&m->power,sizeof xyz);
+        for(int k=0;k<3;k++)if(!(fabsf(xyz[k])<1000000.f))return false;
+        unsigned species=(m->target>>14)&16383;
+        return m->shot && (m->target&16383)<10000 && species && species<10000 &&
+               (m->target>>28)<10 && m->idle && m->idle<255;
+    }
+    if(m->idle>1)return false;
     if(m->kind==LINK_AIM){
         PlantOrigin p;
         memcpy(&p,&m->power,sizeof p);
@@ -159,16 +170,22 @@ static bool attach_point(Source *s,const ShotMessage *m,uint64_t received){
     if(!s->keyed || m->sequence<=s->sequence || m->session!=s->session)return false;
     RemoteShot *a=by_owner(s,m->shot);
     Placement *dst;
+    unsigned target=m->kind==LINK_WORLD ? m->target&16383 : m->target;
     if(a){
-        if(!a->confirmed || a->consumed || a->target!=m->target)return false;
+        if(!a->confirmed || a->consumed || a->target!=target)return false;
         dst=&a->placement;
     }else{
         PendingShot *p=&s->pending[m->shot%LINK_AHEAD];
-        if(p->number!=m->shot || !p->confirmed || p->target!=m->target)return false;
+        if(p->number!=m->shot || !p->confirmed || p->target!=target)return false;
         dst=&p->placement;
     }
     if(dst->point.version)return false;
-    memcpy(&dst->point,&m->power,sizeof dst->point);
+    if(m->kind==LINK_WORLD){
+        dst->point=(ImpactPoint){.version=2,.area=m->idle,.index=m->target>>28,
+                                 .species=(m->target>>14)&16383};
+        memcpy(dst->world,&m->power,sizeof dst->world);
+        dst->exact=true;
+    }else memcpy(&dst->point,&m->power,sizeof dst->point);
     dst->received=received;
     s->sequence=m->sequence;
     return true;
@@ -309,7 +326,7 @@ static bool accept_message(Source *s,const ShotMessage *m,uint32_t me,uint32_t q
         s->sequence=m->sequence;
         return true;
     }
-    if(m->kind==LINK_POINT)return attach_point(s,m,now);
+    if(m->kind==LINK_POINT || m->kind==LINK_WORLD)return attach_point(s,m,now);
     if(m->shot && s->expired[m->shot%(LINK_AHEAD+LINK_RING)]==m->shot){
         // A fresh heartbeat keeps the peer alive, never the expired shot.
         if(m->kind==LINK_STATE){s->seen=now;s->sequence=m->sequence;}
