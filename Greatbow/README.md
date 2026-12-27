@@ -2,9 +2,11 @@
 
 Greatbow adds a grounded ranged weapon to MHGURecomp. Plant the lower limb, commit to a slow draw and fire a single heavy greatarrow. The regular Bow keeps its own category. Greatbow has 29 forge entries, branching upgrades, six Hunter Styles and dedicated Hunter Arts.
 
-**[Download Greatbow v0.1.1 for Windows x64](https://github.com/Xorbah/MHGU-Addons/releases/download/greatbow-v0.1.1/Greatbow-v0.1.1-win64.zip)** · [Installation guide](release/INSTALL.txt) · [Release notes and checksum](https://github.com/Xorbah/MHGU-Addons/releases/tag/greatbow-v0.1.1)
+**[Download Greatbow v0.1.1 with Hunter Import for Windows x64](https://github.com/Xorbah/MHGU-Addons/releases/download/greatbow-v0.1.1-r2/Greatbow-v0.1.1-r2-win64.zip)** · [Installation guide](release/INSTALL.txt) · [Release notes and checksums](https://github.com/Xorbah/MHGU-Addons/releases/tag/greatbow-v0.1.1-r2)
 
-This prerelease requires the supported MHGURecomp 0.20.5 build and English MHGU 1.4.0 data. Extract the entire ZIP and open **Install Greatbow.exe**. Select your `mhgurecomp.exe`. Setup verifies the build, downloads the pinned Definitive Edition and Magnet Spike dependencies and generates the mod from your local files. Open **Greatbow-0.1.1 → Play Greatbow.exe** beside the game to start a separate hunter profile. Setup leaves your original installation and any Greatbow-0.1.0 profile in place. It does not import saves.
+**Already using v0.1.1?** [Download Hunter Import only](https://github.com/Xorbah/MHGU-Addons/releases/download/greatbow-v0.1.1-r2/Greatbow-v0.1.1-Hunter-Import-win64.zip) and follow the [save migration guide](release/MIGRATION.md). No reinstall is required.
+
+This prerelease requires the supported MHGURecomp 0.20.5 build and English MHGU 1.4.0 data. Extract the entire ZIP and open **Install Greatbow.exe**. Select your `mhgurecomp.exe`. Setup verifies the build, downloads the pinned Definitive Edition and Magnet Spike dependencies and generates the mod from your local files. Open **Greatbow-0.1.1 → Play Greatbow.exe** beside the game to start a separate hunter profile. Setup leaves your original installation and any Greatbow-0.1.0 profile in place. To bring over existing hunters, run **Hunter Import → Import Hunters.exe** from the extracted setup folder after installation.
 
 The source checkout includes the [installer and packaging tools](release). The game, port and personal saves are excluded.
 
@@ -57,7 +59,7 @@ The native builder in `tools/build_tonfa_native.py` also needs a local MS Test02
 
 ## Existing hunters
 
-Use the optional [hunter import companion](release/MIGRATION.md) with a regular MHGURecomp or Greatbow v0.1.0 save. It creates a separate **Play Imported Hunters.exe** launcher, a working copy and an original snapshot inside v0.1.1. Back up these folders before uninstalling. The original v0.1.1 download requires the separate companion.
+Use the optional [hunter import companion](release/MIGRATION.md) with a regular MHGURecomp or Greatbow v0.1.0 save. It creates a separate **Play Imported Hunters.exe** launcher, a working copy and an original snapshot inside v0.1.1. Back up these folders before uninstalling. The original v0.1.1 ZIP predates Hunter Import. Installer revision 2 includes it.
 
 ## Multiplayer status
 

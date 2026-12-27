@@ -1,10 +1,10 @@
 # Packaging Greatbow for Windows
 
-The playable download is the Windows ZIP on the [release page](https://github.com/Xorbah/MHGU-Addons/releases/tag/greatbow-v0.1.1). See [INSTALL.txt](INSTALL.txt) for setup and removal.
+The [installer revision 2 release](https://github.com/Xorbah/MHGU-Addons/releases/tag/greatbow-v0.1.1-r2) includes both the full Windows installer and a standalone Hunter Import ZIP. See [INSTALL.txt](INSTALL.txt) for setup and removal.
 
 ## Optional hunter import
 
-The [hunter import companion](MIGRATION.md) works with existing v0.1.1 installations. Run `.\release\build-migration.ps1 -Output C:\Dev\HunterImport -Test` from the Greatbow folder to build its standalone ZIP and checksum and run synthetic tests. Close the game first. The main build includes the same tool under `Greatbow-Setup\Hunter Import`. The original published v0.1.1 ZIP predates this companion.
+The [hunter import companion](MIGRATION.md) works with existing v0.1.1 installations. Run `.\release\build-migration.ps1 -Output C:\Dev\HunterImport -Test` from the Greatbow folder to build its standalone ZIP and checksum and run synthetic tests. Close the game first. The main build includes the same tool under `Greatbow-Setup\Hunter Import`. The original published v0.1.1 ZIP predates this companion. The revision 2 installer ZIP was renamed after testing and the checksum file lists its published name.
 
 ## Maintainer build
 

@@ -6,6 +6,6 @@ Mods and development tools for MHGURecomp. Each project has its own folder with 
 
 Plant a heavy bow, pivot in place and fire a single greatarrow. Includes a dedicated smithy category, 29 forge entries, six Hunter Styles and Hunter Arts.
 
-[Download the Windows prerelease](https://github.com/Xorbah/MHGU-Addons/releases/tag/greatbow-v0.1.1) · [Installation guide](Greatbow/release/INSTALL.txt) · [Controls and building from source](Greatbow/README.md)
+[Greatbow v0.1.1 installer revision 2](https://github.com/Xorbah/MHGU-Addons/releases/tag/greatbow-v0.1.1-r2) · [Hunter Import for existing v0.1.1 players](https://github.com/Xorbah/MHGU-Addons/releases/download/greatbow-v0.1.1-r2/Greatbow-v0.1.1-Hunter-Import-win64.zip) · [Installation guide](Greatbow/release/INSTALL.txt) · [Controls and building from source](Greatbow/README.md)
 
 The downloadable build is pinned to its release tag. Current development changes are in the project folder.
