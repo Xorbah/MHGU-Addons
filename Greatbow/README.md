@@ -55,6 +55,10 @@ Run `test_feedback.exe` on Windows from a scratch folder. It writes a synthesize
 
 The native builder in `tools/build_tonfa_native.py` also needs a local MS Test02 baseline with its build report, the matching GU main and Zig. Resource builders use local donor archives and the Python packages in `requirements.txt`. Native emulation checks additionally require Unicorn.
 
+## Existing hunters
+
+Use the optional [hunter import companion](release/MIGRATION.md) with a regular MHGURecomp or Greatbow v0.1.0 save. It creates a separate **Play Imported Hunters.exe** launcher, a working copy and an original snapshot inside v0.1.1. Back up these folders before uninstalling. The original v0.1.1 download requires the separate companion.
+
 ## Multiplayer status
 
 Use matching versions on all clients. [Three-player congestion testing](Greatbow%20Feedback/Multiplayer%20pivot.md) matched release angles and initial trajectories in 42 observer views. The [four-hunter test at 30 and 60 FPS](Greatbow%20Feedback/Multiplayer%20height.md) recorded all 78 remote flights and six matching hits on every client. The v0.1.1 installer includes these flight and impact fixes. The tests used four local clients with simulated congestion. Multiplayer remains experimental. See also the [solo planted aim checks](Greatbow%20Feedback/Planted%20aim.md).

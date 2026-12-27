@@ -11,7 +11,8 @@ using System.Text;
 using System.Windows.Forms;
 
 class Greatbow {
-    const string Version = "Greatbow-0.1.1";
+    internal const string Version = "Greatbow-0.1.1";
+    internal const string FeedbackHash = "5b9144edf0120802c4e0e15e554aef3e9c2b7e41ba1c44d95e1d92f725ff1405";
     const string DE = "MHGU Definitive Edition";
     const string Core = "core-3.1.1.zip";
     const string Spike = "Magnet-Spike-v0.1.0-beta.7.5.zip";
@@ -28,13 +29,13 @@ class Greatbow {
     static string Text(BinaryReader r) { return Encoding.ASCII.GetString(Read(r,r.ReadInt32())); }
     static string Hex(byte[] b) { return BitConverter.ToString(b).Replace("-","").ToLowerInvariant(); }
     static string Sum(byte[] data) { using(var hash=SHA256.Create()) return Hex(hash.ComputeHash(data)); }
-    static byte[] Require(string file, string hash) {
+    internal static byte[] Require(string file, string hash) {
         Check(File.Exists(file),"Missing file: "+file);
         byte[] data=File.ReadAllBytes(file);
         Check(Sum(data)==hash,"Unsupported or damaged file: "+file);
         return data;
     }
-    static void Verify(string root) {
+    internal static void Verify(string root) {
         Console.WriteLine("Checking MHGURecomp 0.20.5 and English MHGU 1.4.0...");
         Require(Path.Combine(root,"mhgurecomp.exe"),"4870d49c44e13779618207fd67993d04ce104b30b813cea3758a57a1f6e00941");
         Require(Path.Combine(root,"mhgugame.dll"),"44ccf0dfea931f9e24eb76b77e6c44a88593ea157b84e2202488812c70b9bfef");
@@ -166,30 +167,33 @@ class Greatbow {
         var files=new Dictionary<string,string> {
             {"feedback.frag","c12e9b859269d50aa7374ba9dcea84e4f10030ae33c2c9545015fbbc2b240d17"},
             {"feedback.vert","dc392963f6452e0cae55b3a3ec0391edcc1fefc438e1b85665a76e3453f40418"},
-            {"GreatbowFeedback.dll","5b9144edf0120802c4e0e15e554aef3e9c2b7e41ba1c44d95e1d92f725ff1405"}
+            {"GreatbowFeedback.dll",FeedbackHash}
         };
         foreach(var f in files) Save(Path.Combine(folder,"GreatbowFeedback",f.Key),
             Require(Path.Combine(here,"GreatbowFeedback",f.Key),f.Value));
         File.WriteAllText(Path.Combine(folder,"enabled.txt"),"GreatbowFeedback\r\n",utf8);
+        WriteProfile(stage,Path.Combine(root,Version));
+        File.Copy(self,Path.Combine(stage,"Play Greatbow.exe"));
+    }
+    internal static void WriteProfile(string stage, string final) {
         Directory.CreateDirectory(Path.Combine(stage,"save"));
         File.WriteAllText(Path.Combine(stage,"mhgurecomp.ini"),
             "[Display]\r\nMode = Windowed\r\nResolution = 1280x720\r\n[Application]\r\nLanguage = English\r\nSaveLocation = "+
-            Path.Combine(root,Version,"save")+"\r\n",utf8);
-        File.Copy(self,Path.Combine(stage,"Play Greatbow.exe"));
+            Path.Combine(final,"save")+"\r\n",utf8);
     }
-    static void Launch(string root) {
+    internal static void Launch(string root, string home, string content) {
         var info=new ProcessStartInfo(Path.Combine(root,"mhgurecomp.exe"));
-        info.WorkingDirectory=here;
+        info.WorkingDirectory=home;
         info.UseShellExecute=false;
         var env=info.EnvironmentVariables;
         foreach(string key in Environment.GetEnvironmentVariables().Keys)
             if(key.StartsWith("MHGU_",StringComparison.OrdinalIgnoreCase)) env.Remove(key);
-        env["MHGU_HOME"]=here;
-        env["MHGU_CONFIG"]=Path.Combine(here,"mhgurecomp.ini");
-        env["MHGU_SAVE_DIR"]=Path.Combine(here,"save");
+        env["MHGU_HOME"]=home;
+        env["MHGU_CONFIG"]=Path.Combine(home,"mhgurecomp.ini");
+        env["MHGU_SAVE_DIR"]=Path.Combine(home,"save");
         env["MHGU_DATA_DIR"]=Path.Combine(root,"data");
-        env["MHGU_MODS_DIR"]=Path.Combine(here,"mods");
-        env["MHGU_ENGINE_MODULES_DIR"]=Path.Combine(here,"engine_modules");
+        env["MHGU_MODS_DIR"]=Path.Combine(content,"mods");
+        env["MHGU_ENGINE_MODULES_DIR"]=Path.Combine(content,"engine_modules");
         Process.Start(info);
     }
     [STAThread]
@@ -200,7 +204,7 @@ class Greatbow {
             if(play) {
                 root=Directory.GetParent(here).FullName;
                 Verify(root);
-                Launch(root);
+                Launch(root,here,here);
                 return 0;
             }
             Console.WriteLine("Greatbow 0.1.1  |  Windows x64  |  Separate hunter profile");

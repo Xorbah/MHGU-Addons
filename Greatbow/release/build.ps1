@@ -20,6 +20,7 @@ $installer=Join-Path $setup 'Install Greatbow.exe'
 $csc="$env:windir\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 & $csc /nologo /optimize+ /platform:x64 /r:System.IO.Compression.dll /r:System.Windows.Forms.dll "/out:$installer" "$PSScriptRoot\Greatbow.cs"
 if($LASTEXITCODE -ne 0){throw 'Compiler failed.'}
+& "$PSScriptRoot\build-migration.ps1" -Output "$setup\Hunter Import" -SetupOnly
 $module=Join-Path $setup 'GreatbowFeedback'
 $null=New-Item -ItemType Directory -Path $module
 $code=Get-Content -LiteralPath "$PSScriptRoot\Greatbow.cs" -Raw

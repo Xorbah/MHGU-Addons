@@ -24,9 +24,12 @@ https://github.com/403JT/MHGURecomp-Magnet-Spike/releases/download/Magnet-Spike-
 PROFILE AND SAVES
 Setup builds the resources locally from your game data. The launcher
 uses the new profile's own mods, engine modules, settings and saves.
-Your Greatbow-0.1.0 profile can stay beside the new one.
-Start a new hunter. No saves are imported. Personal save migration has
-not been tested for this release. Keep the folder beside the game.
+Your Greatbow-0.1.0 profile can stay beside the new one. Setup never
+imports saves automatically. To bring existing hunters over, close the
+game and run Hunter Import\Import Hunters.exe. Select Play Greatbow.exe,
+then the source save_0\system file. Check the names before confirming.
+Use Play Imported Hunters.exe in the new Hunters folder for these saves.
+See Hunter Import\MIGRATION.md for backup and recovery instructions.
 Do not load a hunter carrying Greatbow equipment in the unmodified game.
 Use the normal game launcher for your original setup.
 
@@ -48,7 +51,7 @@ height and impact placement across clients. Four local clients at 30 and
 congestion. Playback can still arrive late. Multiplayer remains experimental.
 
 REMOVAL AND TROUBLESHOOTING
-Back up Greatbow-0.1.1\save before removing the Greatbow-0.1.1 folder.
+Back up Greatbow-0.1.1\save and every Hunters-* folder before removal.
 If setup finds an existing profile it stops without replacing it.
 An interrupted setup can leave a Greatbow-0.1.1.install-* staging folder.
 Keep your original installation intact and use the exact supported files
