@@ -26,3 +26,9 @@ check_shader circular.vert 8192
 check_shader circular.frag 24576
 check_shader textures.comp 8192
 echo 'Circular HUD module, exports and shader files passed.'
+
+tmp=$(mktemp -d)
+trap 'rm -f -- "$tmp/nameplate"; rmdir -- "$tmp"' EXIT
+"${CC:-cc}" -std=c11 -Wall -Wextra -Werror tests/nameplate.c -lm -o "$tmp/nameplate"
+"$tmp/nameplate"
+echo 'Hunter nameplate layout checks passed.'

@@ -6,14 +6,14 @@ Circular HUD replaces the player's health and stamina bars with rings around the
 
 ## Build
 
-Use Linux or WSL with Bash, the x86-64 MinGW-w64 GCC cross-compiler, its binutils and Vulkan headers. Run these commands from `CircularHUD/`.
+Use Linux or WSL with Bash, the x86-64 MinGW-w64 GCC cross-compiler, its binutils, a native C compiler for the layout tests and Vulkan headers. Run these commands from `CircularHUD/`.
 
 ~~~sh
 bash build.sh
 bash tests/check-build.sh
 ~~~
 
-The build writes `PartyModules/CircularHUD/CircularHUD.dll`. Set `VULKAN_HEADERS` to the include directory containing `vulkan/vulkan.h` and `vk_video/` if your headers are outside `/usr/include`. For a custom toolchain, set `MINGW_CC` and `MINGW_OBJDUMP`. The check reads the compiled file and shaders without loading the module or starting the game.
+The build writes `PartyModules/CircularHUD/CircularHUD.dll`. Set `VULKAN_HEADERS` to the include directory containing `vulkan/vulkan.h` and `vk_video/` if your headers are outside `/usr/include`. For a custom toolchain, set `MINGW_CC` and `MINGW_OBJDUMP`. The check reads the compiled file and shaders and runs the nameplate tests without loading the module or starting the game.
 
 ## Launch
 
@@ -34,8 +34,8 @@ The game uses the selected installation's normal profile, settings and saves. On
 
 | Display | How to read it |
 | --- | --- |
-| Player | The outer green ring shows health, red shows recoverable health and the inner yellow ring shows stamina. Both rings fill clockwise from the top. The weapon icon and alert eye sit in the center. |
-| Party | Up to three smaller rings show teammate and Palico health. Hunters have weapon symbols and Palicoes have cat faces. Teammate stamina is omitted because remote readings can be stale. |
+| Player | The outer green ring shows health, red shows recoverable health and the inner yellow ring shows stamina. Both rings fill clockwise from the top. The weapon icon and alert eye sit in the center. The name below the ring has no second weapon icon. |
+| Party | Up to three smaller rings show teammate and Palico health. A teammate’s weapon appears only inside their ring. Palicoes keep their cat faces. Teammate stamina is omitted because remote readings can be stale. |
 | Items | Hold the normal item selector to expand the column. The gold frame follows the selected item. The original item controls still apply. |
 | Damage | Gold marks your hits, orange marks Crag explosions and cyan marks teammates' hits. Palico hits and periodic poison damage are excluded. |
 | Status | The most recent large monster you hit gets a buildup bar and percentage. A pale flash shows an increase and a red tail shows decay. A diamond marks an active status. The percentage measures progress toward a threshold, not time remaining. |

@@ -8,6 +8,7 @@
 #include <string.h>
 #include "MinHook.h"
 #include "engine_module_api.h"
+#include "nameplate.h"
 
 MHGU_ENGINE_MODULE_EXPORT const uint32_t mhgu_engine_module_api=MHGU_ENGINE_MODULE_API;
 static const MhguHost *host;
@@ -156,7 +157,7 @@ static bool sample(void){
 static float x,y,z,dx,dy;
 static int suppress;
 static bool nearf(float a,float b){return fabsf(a-b)<.6f;}
-static void party_piece(void){
+static void party_piece(bool rings){
     int row=(int)floorf((y-150.f)/48.f);
     dy=32;
     if(row<0 || row>=3 || !other_count)return;
@@ -166,7 +167,9 @@ static void party_piece(void){
     if(row<0){dy+=32*other_count;return;}
     if(x<220 && v>=154 && v<=195)row_seen[row]=true;
     /* Keep the game's name and status effects beside their own circle. */
-    dx=68;dy=47+80*row-48*native;
+    NameplateEdit edit=hunter_nameplate(x,v,false,rings && row_seen[row] && other[row].icon!=PALICO);
+    dx=68+edit.shift;dy=47+80*row-48*native;
+    if(edit.hide)suppress=1;
     if(nearf(x,100)&&nearf(v,190))suppress=1;
     if(nearf(x,19)&&nearf(v,160)){other[row].eye=1;suppress=1;}
 }
@@ -214,8 +217,11 @@ static void on_piece(const float *m){
     }else if(x>=100 && x<760 && y>31 && y<105){dx=39;dy=60;}
     else if(x<760 && y>=105 && y<315){
         if(nearf(x,21)&&nearf(y,116)){suppress=1;pc.eye=1;}
-        else if(y<150){dy=32;dx=-4;}
-        else party_piece();
+        else if(y<150){
+            NameplateEdit edit=hunter_nameplate(x,y,true,bars);
+            dy=32;dx=-4+edit.shift;
+            if(edit.hide)suppress=1;
+        }else party_piece(bars);
     }else if(vertical && x>=935 && x<=1290 && y>300 && y<715){
         /* The port already opens the clip rectangle for non-16:9 item layouts. */
         if(fabsf(*aspect-16.f/9)<=.01f){
