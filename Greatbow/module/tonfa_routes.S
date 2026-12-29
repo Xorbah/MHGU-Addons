@@ -603,6 +603,27 @@ ff_art_resource:
 .Lart_bank:
     ff_resume 0x287950
 
+/* The Art detail panel derives a weapon from the retail Art ID range.
+ * Replace only its formatted weapon-name argument, preserving the original
+ * localized "Only" template and all other Art names. */
+.global ff_gb_art_label
+.hidden ff_gb_art_label
+ff_gb_art_label:
+    ldr r1,[r4,#0x50]
+    cmp r1,#IRONROOT
+    beq .Lgb_art_title
+    sub r1,r1,#71
+    cmp r1,#9
+    bhs .Lgb_art_store
+.Lgb_art_title:
+    adr r0,.Lgb_art_name
+.Lgb_art_store:
+    str r0,[sp]
+    ff_resume 0x639824
+.Lgb_art_name:
+    .asciz "Greatbow"
+.align 2
+
 .global ff_greatbow_action_entry
 .hidden ff_greatbow_action_entry
 ff_greatbow_action_entry:

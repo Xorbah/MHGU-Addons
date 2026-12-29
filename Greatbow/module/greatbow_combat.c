@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "greatbow.h"
+#include "greatbow_balance.h"
 #include <stdint.h>
 extern uintptr_t ff_main_base;
 #define FIELD(t,p,o) (*(t *)((uintptr_t)(p)+(o)))
@@ -28,7 +29,8 @@ typedef struct {
     uintptr_t victim, record, sky;
     float delay, flight, rise, impact[3];
     float link_left;
-    unsigned follow_move; /* 1 + close attack selected at the A press */
+    /* Keep the existing four-byte slot and network/feedback offsets. */
+    uint8_t follow_move, perfect_brace, replant, draw_guard_used;
     unsigned sounded_slots; /* One impact sound per live shell slot. */
 } BowState;
 enum { NONE, STEADY, VALOR_STANCE, SUPPORT, COUNTER, ART_CHARGE };
@@ -193,7 +195,7 @@ static void face_stick(BowState *s, uintptr_t hunter, int landing) {
 /* GU's Castle Walls timer is set by the Art animation, after the meter
    is spent. Use that timer for expiry and cart cleanup. Both Arts have
    the same effect family, so the native menu permits only one at a time. */
-static int ironroot_active(uintptr_t hunter) {
+static __attribute__((noinline)) int ironroot_active(uintptr_t hunter) {
     if (!(FIELD(float,hunter,0x27d0)>0)) return 0;
     uintptr_t info=FIELD(uintptr_t,hunter,0x13c4);
     for (unsigned i=0;i<3;i++)
@@ -201,7 +203,11 @@ static int ironroot_active(uintptr_t hunter) {
     return 0;
 }
 
-static int exhausted(const BowState *s) {
+static __attribute__((noinline)) unsigned weapon_family(uintptr_t hunter) {
+    return gb_family(FIELD(uint16_t,FIELD(uintptr_t,hunter,0x13c4),30));
+}
+
+static __attribute__((noinline)) int exhausted(const BowState *s) {
     return gb_exhausted(s->cycle.ticks,FIELD(float,s->hunter,0x13e0),
                         FIELD(float,s->hunter,0x13e4));
 }
@@ -227,16 +233,24 @@ static void close_attack(uintptr_t h,unsigned move) {
 /* The engine can request an impact before this frame's weapon tick.
    Both paths consume the same button edge and the same once-per-plant flag. */
 enum { BRACE_UNUSED, BRACE_ARMED, BRACE_FOLLOW, BRACE_SPENT };
-enum { BRACE_FRAMES=90, PERFECT_FRAMES=15, FOLLOW_FRAMES=36 };
+enum { BRACE_FRAMES=120, PERFECT_FRAMES=15, FOLLOW_FRAMES=36,
+       REPLANT_TICKS=12, PERFECT_CREDIT=8, MIN_RECOVERY=12 };
 static void start_brace(BowState *s,uintptr_t h) {
     if (s->braced || s->cycle.phase<GB_PLANT || s->cycle.phase>GB_READY ||
         FIELD(uint8_t,h,0x2505)==2 || !FIELD(uint16_t,h,0x13d6) ||
         !(FIELD(uint16_t,h,0x13f8)&0x80) || FIELD(float,h,0x13e0)<120.f) return;
     FIELD(float,h,0x13e0)-=120.f;
     s->braced=BRACE_ARMED;
-    s->brace_left=BRACE_FRAMES; /* one reaction in 1.5 seconds */
+    s->brace_left=BRACE_FRAMES; /* one reaction in two seconds */
     ++gb_moves[6];
     ground_effect(h,2801,s->anchor);
+}
+
+/* Shared by melee cancels and shot recovery. A, B and coating inputs
+   must always take priority over buffered R. */
+static int can_replant(uintptr_t h) {
+    return FIELD(uint16_t,h,0x13d6) && FIELD(uint8_t,h,0x2505)!=2 &&
+        FIELD(unsigned,h,0x114c) && !((FIELD(uint16_t,h,0x13f4)|FIELD(uint16_t,h,0x13f8))&0x1a0);
 }
 
 static int close_moves(BowState *s,uintptr_t h,unsigned group,unsigned action,float dt) {
@@ -261,8 +275,7 @@ static int close_moves(BowState *s,uintptr_t h,unsigned group,unsigned action,fl
         s->melee=s->riposte=s->follow_move=0;
         if (s->link_left>0 && s->cycle.phase==GB_FREE &&
             ((group==16 && action==12) || ((group==1 || group==2) && action==0)) &&
-            FIELD(uint16_t,h,0x13d6) && FIELD(uint8_t,h,0x2505)!=2 &&
-            FIELD(unsigned,h,0x114c) && !(FIELD(uint16_t,h,0x13f4)&0x1a0)) {
+            can_replant(h)) {
             s->link_left=0;
             ++gb_moves[10];
             ((void (*)(uintptr_t,unsigned,unsigned,unsigned))(ff_main_base+0x2831e0))(h,16,2,0);
@@ -427,6 +440,7 @@ void ff_greatbow_tick(uintptr_t hunter) {
         s->step=s->follow_move=s->vault_after_shot=s->pending_release=0;
         s->link_left=0;
         s->brace_left=0;
+        s->replant=s->perfect_brace=0;
         gb_step(&s->cycle,0,1,1);
         return;
     }
@@ -438,7 +452,7 @@ void ff_greatbow_tick(uintptr_t hunter) {
         for (unsigned i=0;i<3;i++) FIELD(float,hunter,0x40+4*i)=s->anchor[i];
         for (unsigned i=0;i<4;i++) FIELD(float,hunter,0x50+4*i)=s->rotation[i];
         /* GU packs the bank in the high byte of the active motion. */
-        int fast_draw=(s->landing_draw || gb_fast_draw(gb_family(FIELD(uint16_t,FIELD(uintptr_t,hunter,0x13c4),30)))) && s->cycle.phase==GB_DRAW;
+        int fast_draw=(s->landing_draw || gb_fast_draw(weapon_family(hunter))) && s->cycle.phase==GB_DRAW;
         unsigned motion=s->art ? 247+(s->art-HEAVENFALL)/3 : 254;
         if (fast_draw || FIELD(uint16_t,hunter,0x4b4) != ((5u<<8)|motion)) {
             typedef void (*SetMotion)(uintptr_t,unsigned,float,float);
@@ -447,6 +461,16 @@ void ff_greatbow_tick(uintptr_t hunter) {
                 s->cycle.phase==GB_DRAW ? 2*(GB_PLANT_TICKS+s->cycle.ticks) : 2*(GB_PLANT_TICKS+GB_DRAW_TICKS);
             play(hunter,5000+motion,fast_draw ? 0.0f : 4.0f,(float)frame);
         }
+    }
+    /* Buffer a fresh R press late in a fired shot. Allow the native R transition (16:5) into aimed idle.
+       A/B, coating controls, sheathing, reactions and vaults win priority. */
+    if (s->cycle.phase==GB_RECOVER) {
+        unsigned edge=FIELD(uint16_t,hunter,0x13f8);
+        int ready=(group==16 && (action<=1 || action==5 || action==12)) || (group==1 && action==0);
+        if (!ready || !s->arrow_launched || s->step || s->vault_after_shot || s->art ||
+            s->release.motion==GB_EXHAUSTED_MOTION || !can_replant(hunter)) s->replant=0;
+        else if ((edge&0x40) && s->cycle.ticks+REPLANT_TICKS>=s->cycle.recovery_ticks)
+            s->replant=1;
     }
     if (!(dt>0 && dt<=8)) return;
     s->remainder+=dt;
@@ -470,7 +494,7 @@ void ff_greatbow_tick(uintptr_t hunter) {
         if (before==GB_DRAW) {
             if (s->cycle.ticks==GB_DRAW_TICKS/2) bow_sound(hunter,CUE_DRAW,0);
             if (s->landing_draw) s->cycle.ticks+=2;
-            else if (gb_fast_draw(gb_family(FIELD(uint16_t,FIELD(uintptr_t,hunter,0x13c4),30))) &&
+            else if (gb_fast_draw(weapon_family(hunter)) &&
                      s->cycle.ticks%5==3) ++s->cycle.ticks; /* 120 frames in 96 ticks */
         }
         gb_step(&s->cycle,s->cycle.phase!=GB_RECOVER,1,0);
@@ -495,6 +519,12 @@ void ff_greatbow_tick(uintptr_t hunter) {
             if (before==GB_DRAW || s->cycle.ticks==GB_OVERDRAW_TICKS)
                 bow_sound(hunter,before==GB_DRAW ? CUE_FULL : CUE_OVER,0);
         }
+    }
+    if (s->replant && s->cycle.phase==GB_FREE) {
+        s->replant=0;
+        /* Use the same native action as a manual plant. New footing, full draw. */
+        ((void (*)(uintptr_t,unsigned,unsigned,unsigned))(ff_main_base+0x2831e0))(hunter,16,2,0);
+        return;
     }
     /* Commit follow-through only after the projectile has left the hunter. */
     if (s->arrow_launched && group==16 && action<=1) {
@@ -600,6 +630,17 @@ unsigned ff_greatbow_action(uintptr_t hunter,unsigned group,unsigned action) {
     int first=s->braced==BRACE_ARMED && (impact || pressure) &&
         (s->brace_left>0 || (pressure && s->cycle.phase!=GB_READY));
     int follow=s->braced==BRACE_FOLLOW && s->brace_left>0 && impact;
+#ifdef GB_TEST_GUARD
+    /* Guild trial. The paid Brace resolves first. Only veto the action,
+       never alter damage, stamina, charge timing or a lethal reaction.
+       A perfect Brace already supplies its own follow-up protection. */
+    if (!first && !follow && style==GB_GUILD && s->cycle.phase==GB_DRAW && impact && !s->art &&
+        !s->draw_guard_used && !s->perfect_brace && FIELD(uint16_t,hunter,0x13d6)) {
+        s->draw_guard_used=1;
+        ++gb_armored_hits;
+        goto resist;
+    }
+#endif
     if (planted && (first || follow) && FIELD(uint16_t,hunter,0x13d6)) {
         if (pressure) {
             ++gb_moves[action==12 ? 13 : 14];
@@ -613,6 +654,7 @@ unsigned ff_greatbow_action(uintptr_t hunter,unsigned group,unsigned action) {
             gb_perfect[4]=*st>0 ? (unsigned)*st : 0;
             gb_perfect[5]=action;
             ++gb_perfect[0];
+            s->perfect_brace=1; /* survives spending the bonus block */
             s->braced=BRACE_FOLLOW;
             s->brace_left=FOLLOW_FRAMES;
             const float *tip=s->grip_set ? s->contact : s->anchor;
@@ -623,9 +665,15 @@ unsigned ff_greatbow_action(uintptr_t hunter,unsigned group,unsigned action) {
             s->braced=BRACE_SPENT;
             s->brace_left=0;
         }
+#ifdef GB_TEST_GUARD
+        ++gb_moves[7];
+resist:
+#endif
         FIELD(uint16_t,hunter,0xfec)=s->plant_yaw;
         FIELD(unsigned,hunter,0x14a0)=s->plant_yaw;
+#ifndef GB_TEST_GUARD
         ++gb_moves[7];
+#endif
         return ~0u;
     }
     if (group>=64) s->rebound_window=s->opportunity=0;
@@ -635,9 +683,7 @@ unsigned ff_greatbow_action(uintptr_t hunter,unsigned group,unsigned action) {
        for a standard plant, including taps released before the next tick. */
     if (action==6 && s->melee && s->cycle.phase==GB_FREE &&
         (s->link_left>0 || (FIELD(uint16_t,hunter,0x13f8)&0x40)) &&
-        !(FIELD(uint16_t,hunter,0x13f4)&0x1a0) &&
-        FIELD(uint16_t,hunter,0x13d6) && FIELD(uint8_t,hunter,0x2505)!=2 &&
-        FIELD(unsigned,hunter,0x114c)) {
+        can_replant(hunter)) {
         action=2;
         ++gb_moves[10];
     }
@@ -647,6 +693,10 @@ unsigned ff_greatbow_action(uintptr_t hunter,unsigned group,unsigned action) {
             if (FIELD(uint8_t,hunter,0x2505)==2) return ~0u;
             s->art=art;
             s->braced=BRACE_UNUSED; s->step=0;
+            s->replant=s->perfect_brace=0;
+#ifdef GB_TEST_GUARD
+            s->draw_guard_used=0;
+#endif
             s->brace_left=0;
             s->vault_after_shot=s->arrow_launched=0;
             s->landing_draw=s->rebound_window>0 &&
@@ -678,12 +728,16 @@ unsigned ff_greatbow_action(uintptr_t hunter,unsigned group,unsigned action) {
             typedef int (*FlagTest)(uintptr_t,uint64_t);
             int valor=style==GB_VALOR &&
                 ((FlagTest *)FIELD(uintptr_t,hunter,0))[0x1b0/4](hunter,UINT64_C(0x40000)<<32);
-            unsigned family=gb_family(FIELD(uint16_t,FIELD(uintptr_t,hunter,0x13c4),30));
+            unsigned family=weapon_family(hunter);
             int tired=exhausted(s);
             unsigned hold=s->cycle.ticks;
             if (s->technique==STEADY && hold>GB_STRAIN_TICKS) hold=GB_STRAIN_TICKS;
             s->release=gb_timed_release(family,style,hold,s->pending_release,
                                         aerial && s->landing_draw,valor,tired);
+#if defined(GB_TEST_DAMAGE) || defined(GB_TEST_RECOVERY) || defined(GB_TEST_PRECISION)
+            if (style==GB_GUILD && !tired && !s->art && s->technique==NONE)
+                s->release=gb_trial_release(s->release,hold,s->pending_release);
+#endif
             if (tired) s->technique=NONE;
             if (s->technique==COUNTER) {
                 if (hold<=GB_STRAIN_TICKS) s->release.motion+=15;
@@ -696,6 +750,13 @@ unsigned ff_greatbow_action(uintptr_t hunter,unsigned group,unsigned action) {
                 s->release.motion=s->art<SIEGEBREAKER ? 245+35*rank :
                     s->art<DRAGONSTAKE ? 100+15*rank : 145+15*rank;
                 s->technique=s->art;
+            }
+            /* Apply once to the shot that earned it. Preserve faster styles,
+               and keep the full penalty on a forced exhausted release. */
+            if (s->perfect_brace && !tired && !s->art) {
+                unsigned ticks=s->release.recovery;
+                s->release.recovery=ticks>MIN_RECOVERY+PERFECT_CREDIT ?
+                    ticks-PERFECT_CREDIT : MIN_RECOVERY;
             }
             s->cycle.recovery_ticks=s->release.recovery;
             s->vault_after_shot=!tired && !s->art && style==GB_AERIAL && s->pending_release;
@@ -893,9 +954,14 @@ void ff_greatbow_arrow(uintptr_t shell) {
     uintptr_t hunter=FIELD(uintptr_t,shot,0xc);
     BowState *s=equipped(hunter);
     if (!s) return;
-    unsigned family=gb_family(FIELD(uint16_t,FIELD(uintptr_t,hunter,0x13c4),30));
+    unsigned family=weapon_family(hunter);
     float speed=family==GB_VALSTRAX ? 2.f : family==GB_KIRIN ? 1.5f :
                 family==GB_VESPERSTING ? 1.25f : 1.f;
+#ifdef GB_TEST_VELOCITY
+    if (s->cycle.phase==GB_RECOVER && !s->arrow_launched && !s->art &&
+        style_of(hunter)==GB_GUILD && s->technique==NONE && s->release.motion!=GB_EXHAUSTED_MOTION)
+        speed=gb_trial_velocity(speed);
+#endif
     if (speed!=1.f)
         for (unsigned k=0;k<3;k++) FIELD(float,shell,0x1010+4*k)*=speed;
     unsigned slot=s->shot_index++ & 3;

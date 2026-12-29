@@ -139,8 +139,8 @@ static void update_stub(Cpu *c,uint32_t addr){
 static void effect_stub(Cpu *c,uint32_t addr){
     assert(c->r[0]==0x8100000);
     assert(!memcmp((void*)(uintptr_t)(0x10000000000ull+c->r[2]),contact_point,12));
-    if(addr==DIRT){assert(c->r[1]==2801);dust_calls++;}
-    else {assert(addr==SOUND && c->r[1]==6);sound_calls++;}
+    if(addr==GB_BASE+native_map->dirt){assert(c->r[1]==2801);dust_calls++;}
+    else {assert(addr==GB_BASE+native_map->sound && c->r[1]==6);sound_calls++;}
     memset(c,0xcc,sizeof *c); // Presentations must restore the caller's context.
 }
 static unsigned commits;
@@ -923,6 +923,25 @@ static void test_speed(void){
     puts("Greatarrow launch speed tiers and exceptional trajectories passed");
 }
 int main(void){
+    assert(!map_for(135728,images[0].sha) && !map_for(135360,images[1].sha));
+    assert(!map_for(135728,"unknown") && !map_for(135729,images[1].sha));
+    native_map=map_for(135360,images[0].sha);
+    assert(native_map && native_map->dirt==0x5264 && native_map->sound==0x5368);
+    native_map=map_for(135728,images[1].sha);
+    assert(native_map && native_map->dirt==0x53d4 && native_map->sound==0x54d8);
+    assert(!map_for(135988,images[1].sha) && !map_for(135728,images[2].sha));
+#ifdef GB_GUILD_TRIALS
+    assert(sizeof images/sizeof images[0]==8);
+    for(int i=3;i<8;i++){
+        assert(map_for(images[i].size,images[i].sha)==&images[i]);
+        assert(!map_for(images[i].size,images[2].sha));
+        assert(images[i].dirt==0x5118 && images[i].sound==0x5460);
+    }
+#else
+    assert(sizeof images/sizeof images[0]==3);
+#endif
+    native_map=map_for(135988,images[2].sha);
+    assert(native_map && native_map->dirt==0x54ec && native_map->sound==0x55f0);
     test_height();
     test_speed();
     test_pivot();
@@ -938,7 +957,7 @@ int main(void){
         assert(sample() && pc.meter[0]==0 && pc.meter[2]==AVAILABLE);
         local.phase=DRAW;local.tick=48;local.queued=1;
         assert(sample() && pc.meter[0]==.5f && pc.letters[0]==font['Q'-'A']);
-        local.brace=ARMED;local.remaining=90;
+        local.brace=ARMED;local.remaining=120;
         assert(sample() && pc.meter[2]==ARMED);
         local.remaining=0;
         assert(sample() && pc.meter[2]==PRESSURE);

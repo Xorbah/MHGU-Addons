@@ -114,7 +114,7 @@ static const BowCost bow_upgrades[] = {
     {{714,711,458},{3,2,2}}, /* Nightwatch */
     {{1128,1121,1133},{2,4,1}}, /* Nightspike */
     {{1151,1145,467},{2,4,2}}, /* Frosttusk */
-    {{1359,1356,1362},{2,4,2}}, /* Cinderedge */
+    {{1358,1356,1362},{1,4,2}}, /* Cinderedge Lv 2 introduces the G Rank Tailedge */
     {{1254,1246,1243},{3,2,4}}, /* Stormhowl */
     {{1430,1434,1425},{3,2,6}}, /* Dreadhorn */
     {{1331,1325,1336},{3,4,3}}, /* Silktide */
@@ -172,7 +172,7 @@ static const BowCost bow_materials[] = {
     {{713,718,457},{2,2,2}},    /* Malfestio Wingtalon, Tailfeather, Sleep Sac */
     {{1127,1125,1120},{2,3,3}}, /* Nargacuga Cutwing, Tailspike, Blackfur */
     {{1150,1144,466},{2,4,2}},  /* Amber Fang+, Barioth Carapace, Freezer Sac */
-    {{1358,1355,1349},{1,3,4}}, /* Glavenus Tailedge, Pyroshell+, Carapace */
+    {{1359,1355,1349},{1,3,4}}, /* Glavenus Tailpiece, Pyroshell+, Carapace */
     {{1253,1245,1242},{2,2,4}}, /* Zinogre Shocker+, Horn+, Electrofur */
     {{1430,1427,1433},{2,4,2}}, /* Diablos Hardhorn, Chine, Tailcase+ */
     {{1330,1324,1335},{3,4,3}}, /* Mizutsune Fin+, Purplefur+, Bubblefoam+ */

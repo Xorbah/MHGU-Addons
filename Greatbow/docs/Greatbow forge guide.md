@@ -1,5 +1,7 @@
 # Greatbow forge guide
 
+The v0.2.0 test build uses Glavenus Tailpiece ×1 to forge Cinderedge and Glavenus Tailedge ×1 for Lv 2. The published v0.1.1 build still needs Tailedge ×1 at the forge and Tailpiece ×2 at Lv 2. See the [complete price and recipe list](Greatbow%20progression%20matrix.md) for the test build.
+
 Launch the Greatbow profile and choose **Forge Weapons → Greatbow** at the smithy. There are 29 forge entries. Vespersting has two direct upgrades followed by a named final form. Chitinweave has a separate branching tree. The starter Petrified Greatbow uses the base Bow recipe.
 
 ## Attack progression
@@ -54,7 +56,7 @@ Draw the weapon and line up the shot first. Once an Art is full, use its normal 
 
 ## Hunter Styles
 
-All six styles keep the plant and facing lock. A normal opening takes 0.8 seconds to plant and 4 seconds to draw. An earned fast shot still needs a grounded plant, then draws in 1.33 seconds. Tap **A alone** for the style inputs below. **X+A** still manages coatings and **B** still braces during the draw.
+All six styles keep your feet and the bow tip planted. You can still pivot up to 35 degrees to either side. A normal opening takes 0.8 seconds to plant and 4 seconds to draw. An earned fast shot still needs a grounded plant, then draws in 1.33 seconds. Tap **A alone** for the style inputs below. **X+A** still manages coatings and **B** still braces during the draw.
 
 | Style | How to use it | What you earn |
 |---|---|---|
@@ -99,8 +101,9 @@ With the Greatbow unsheathed and your feet on the ground, use the first melee sw
 | Bow Bash | A with the stick centered | Strike with the bow arm. This short blunt hit deals 22 motion value and carries 18 KO and 12 exhaust. Aim for the head to build stun. |
 | Greatarrow Thrust | Stick + A | Drive the greatarrow forward for a longer cutting hit with 32 motion value. |
 | Ground Stake | Start a grounded draw | The tip strikes once as the plant finishes, about 0.8 seconds in. It deals 12 motion value at your feet. You have to finish planting for the hit to come out. |
-| Defensive Brace | Tap B during the plant, draw or full hold | Spend 20 stamina once per draw to resist one reaction. For 1.5 seconds you can resist a stagger, roar or wind pressure. If unused, protection against roars and wind lasts through the rest of the pull. Holding at full draw adds no extra time. You still take damage. Pins, status effects and major knockdowns can interrupt you. |
-| Perfect Brace | Tap B less than 0.25 seconds before a stagger, roar or gust | The first block refunds up to 10 stamina and kicks up dirt at the planted bow. For the next 0.6 seconds, you can shrug off one more ordinary stagger or gust. This extra block cannot stop another roar or earn another refund. |
+| Defensive Brace | Tap B during the plant, draw or full hold | Spend 20 stamina once per draw to resist one reaction. In the revised v0.2.0 build, the guard lasts 2 seconds for an ordinary stagger, roar or wind pressure (1.5 seconds in v0.1.1). If unused, protection against roars and wind lasts through the rest of the pull. Holding at full draw adds no extra time. You still take damage. Pins, status effects and major knockdowns can interrupt you. |
+| Perfect Brace | Tap B less than 0.25 seconds before a stagger, roar or gust | The first block refunds up to 10 stamina and kicks up dirt at the planted bow. For the next 0.6 seconds, you can shrug off one more ordinary stagger or gust. This extra block cannot stop another roar or earn another refund. In the revised v0.2.0 build the shot also recovers up to 0.27 seconds sooner. |
+| Replant (revised v0.2.0) | Tap R again during the final 0.4 seconds of shot recovery | Your next plant starts as soon as recovery ends. Hold R if you want to time the next release yourself. A melee follow-up, recoil step, vault or interruption takes priority. This requires an ordinary, non-exhausted shot. |
 | Recoil Step | Tap B just after the arrow leaves | Spend the usual backstep stamina to retreat while recovering. Press within the first 0.6 seconds of recovery. You can step as early as 0.1 seconds after launch. The first valid A or B command you queue wins. A queued Aerial vault takes priority. |
 
 **From a shot into melee.** Tap A within the first 0.6 seconds after launch. Center the stick for Bow Bash or point it for Greatarrow Thrust. Striker keeps Recoil Bash and Aerial keeps its vault. X+A still handles coatings.
@@ -110,6 +113,8 @@ With the Greatbow unsheathed and your feet on the ground, use the first melee sw
 **Stamina.** A successful launch restores up to 10 stamina during follow-through, even on a miss. Exhausted shots and interrupted draws give none. You need 20 stamina to start a Brace. Perfect timing returns 10 immediately, separately from the shot recovery. Damage, pins, status effects and major knockdowns remain threats.
 
 **Listen for the shot.** The stake, midpoint of the pull and release have separate sound cues. Hold at full draw to hear the charge cues. Perfect Brace adds a burst of dirt at the bow tip. A piercing arrow plays its impact cue on its first contact.
+
+**Perfect recovery.** A standard Guild shot recovers in 0.80 seconds after a Perfect Brace, down from 1.07 seconds. Spending the second block keeps that benefit. Faster recoveries have a 0.40-second minimum. The bonus and the replant buffer exclude Hunter Arts and exhausted releases. Each replant still requires the normal planted draw unless you separately earned a style or weapon bonus.
 
 **Timing tip.** Brace early for a reliable response to a roar, or wait until just before it hits for Perfect Brace. Tap B once. Pressing it again during the same draw cannot refresh either window. Damage still applies on both blocks.
 
@@ -247,7 +252,7 @@ Choose **Upgrade Equipment** and select an existing Greatbow. The following 21 b
 | Nightwatch | 62 → 80 | — | 8,400z | Malfestio Wingtalon+ ×3, Malfestio Wing ×2, Coma Sac ×2 |
 | Nightspike | 64 → 83 | — | 10,800z | Narga Razor ×2, Nargacuga Pelt+ ×4, Nargacuga Marrow ×1 |
 | Frosttusk | 78 → 101 | Ice 16 → 24 | 24,000z | Amber Hardfang ×2, Barioth Cortex ×4, Cryo Sac ×2 |
-| Cinderedge | 91 → 118 | Fire 24 → 32 | 37,000z | Glavenus Tailpiece ×2, Glavenus Hellshell ×4, Molten Bursa ×2 |
+| Cinderedge | 91 → 118 | Fire 24 → 32 | 37,000z | Glavenus Tailedge ×1, Glavenus Hellshell ×4, Molten Bursa ×2 |
 | Stormhowl | 86 → 112 | Thunder 26 → 36 | 35,000z | Zinogre D-Shocker ×3, Zinogre Hardhorn ×2, Zinogre Electrofur+ ×4 |
 | Dreadhorn | 160 → 179 | — | 76,000z | Diablos Hardhorn ×3, Blos Medulla ×2, Diablos Cortex ×6 |
 | Silktide | 78 → 97 | Water 22 → 31 | 33,000z | Mizutsune Silkfin ×3, Mizutsune Purplefell ×4, Distilled Bubblefoam ×3 |
@@ -264,7 +269,7 @@ Choose **Upgrade Equipment** and select an existing Greatbow. The following 21 b
 | Skyneedle | 82 → 101 | Thunder 40 → 48 | 53,000z | Kirin Azure Peak ×2, Platinum Mane ×3, Kirin Thunderlash ×2 |
 | Abyssal Coil | 94 → 115 | Thunder 22 → 32 | 39,000z | Deathly Shocker ×3, Lagia Hardhorn ×2, Lagiacrus Shard ×5 |
 
-The smithy charged 1,700z for Petrified Greatbow and 41,000z for Kingspyre in test purchases. Other Lv 2 costs are estimated from the same pricing rule.
+The smithy charged 1,700z for Petrified Greatbow and 41,000z for Kingspyre. The full set of upgrades matched the expected total in the v0.2.0 test.
 
 ## Lv 3 and final forms
 
@@ -318,31 +323,31 @@ Great Thunderbugs in G rank can drop Shocking Jelly, Monster Essence and Shockin
 
 | Weapon | Monster | Raw | Affinity | Element | Cost | Materials |
 |---|---|---:|---:|---|---:|---|
-| Kingspyre | Rathalos | 96 | +25% | Fire 32 | 20,500z | Rathalos Wing ×2, Rathalos Carapace ×4, Rathalos Ruby ×1 |
-| Gilt Razor | Seregios | 100 | +40% | — | 23,500z | Seregios Airblade ×2, Seregios Slavescale ×5, Seregios Wingtalon ×2 |
-| Siegefall | Lao-Shan Lung | 136 | -10% | Dragon 18 | 48,000z | Lao-Shan Hardhorn ×2, Lao-Shan Cortex ×5, Lao-Shan Megaclaw ×3 |
-| Emberbill | Yian Kut-Ku | 60 | +10% | Fire 14 | 2,600z | Giant Beak ×1, Kut-Ku Ear ×2, Flame Sac ×2 |
-| Thornshriek | Yian Garuga | 83 | +30% | Fire 18 | 13,500z | Sharpened Beak ×1, Garuga Wing ×3, Garuga Tail ×2 |
-| Blue Streak | Velocidrome | 63 | +30% | — | 1,800z | Velocidrome Claw ×3, Velocidrome Hide ×2, Velociprey Scale ×4 |
-| Fanglock | Gendrome | 65 | +10% | — | 2,800z | Gendrome Fang ×3, Gendrome Hide ×3, Paralysis Sac ×2 |
-| Skyneedle | Kirin | 82 | +45% | Thunder 40 | 26,500z | Kirin Azure Horn ×2, Kirin Mane ×4, Kirin Hide+ ×3 |
-| Abyssal Coil | Lagiacrus | 94 | +10% | Thunder 22 | 19,500z | Shell Shocker+ ×3, Lagiacrus Horn+ ×2, Lagiacrus Scale+ ×5 |
+| Kingspyre | Rathalos | 96 | +25% | Fire 32 | 30,750z | Rathalos Wing ×2, Rathalos Carapace ×4, Rathalos Ruby ×1 |
+| Gilt Razor | Seregios | 100 | +40% | — | 35,250z | Seregios Airblade ×2, Seregios Slavescale ×5, Seregios Wingtalon ×2 |
+| Siegefall | Lao-Shan Lung | 136 | -10% | Dragon 18 | 72,000z | Lao-Shan Hardhorn ×2, Lao-Shan Cortex ×5, Lao-Shan Megaclaw ×3 |
+| Emberbill | Yian Kut-Ku | 60 | +10% | Fire 14 | 3,900z | Giant Beak ×1, Kut-Ku Ear ×2, Flame Sac ×2 |
+| Thornshriek | Yian Garuga | 83 | +30% | Fire 18 | 20,250z | Sharpened Beak ×1, Garuga Wing ×3, Garuga Tail ×2 |
+| Blue Streak | Velocidrome | 63 | +30% | — | 2,700z | Velocidrome Claw ×3, Velocidrome Hide ×2, Velociprey Scale ×4 |
+| Fanglock | Gendrome | 65 | +10% | — | 4,200z | Gendrome Fang ×3, Gendrome Hide ×3, Paralysis Sac ×2 |
+| Skyneedle | Kirin | 82 | +45% | Thunder 40 | 39,750z | Kirin Azure Horn ×2, Kirin Mane ×4, Kirin Hide+ ×3 |
+| Abyssal Coil | Lagiacrus | 94 | +10% | Thunder 22 | 29,250z | Shell Shocker+ ×3, Lagiacrus Horn+ ×2, Lagiacrus Scale+ ×5 |
 
 ## Earlier monster forges
 
 | Weapon | Monster | Raw | Affinity | Element | Cost | Materials |
 |---|---|---:|---:|---|---:|---|
-| Hornstake | Diablos | 108 | +0% | — | 15,000z | Majestic Horn ×1, Diablos Fang ×4, Diablos Carapace ×3 |
-| Nightwatch | Malfestio | 62 | +55% | — | 4,200z | Malfestio Wingtalon ×2, Malfestio Tailfeather ×2, Sleep Sac ×2 |
-| Nightspike | Nargacuga | 64 | +80% | — | 5,400z | Nargacuga Cutwing ×2, Narga Tailspike ×3, Nargacuga Blackfur ×3 |
-| Frosttusk | Barioth | 78 | +25% | Ice 16 | 12,000z | Amber Fang+ ×2, Barioth Carapace ×4, Freezer Sac ×2 |
-| Cinderedge | Glavenus | 91 | +10% | Fire 24 | 18,500z | Glavenus Tailedge ×1, Glavenus Pyroshell+ ×3, Glavenus Carapace ×4 |
-| Stormhowl | Zinogre | 86 | +20% | Thunder 26 | 17,500z | Zinogre Shocker+ ×2, Zinogre Horn+ ×2, Zinogre Electrofur ×4 |
-| Dreadhorn | Diablos | 160 | -30% | — | 38,000z | Diablos Hardhorn ×2, Diablos Chine ×4, Diablos Tailcase+ ×2 |
-| Silktide | Mizutsune | 78 | +20% | Water 22 | 16,500z | Mizutsune Fin+ ×3, Mizutsune Purplefur+ ×4, Bubblefoam+ ×3 |
-| Eclipse | Gore Magala | 87 | +65% | Dragon 20 | 21,500z | Gore Magala Feeler+ ×2, Gore Magala Wing+ ×4, Gore Magala Nyctgem ×1 |
-| Comet Lance | Valstrax | 108 | +10% | — | 44,000z | Valstrax Lancewing+ ×3, Valstrax Spineshell+ ×4, Valstrax Helixtail ×1 |
-| Black Ruin | Fatalis | 149 | +5% | Dragon 42 | 65,000z | Fatalis Evil Eye ×1, Fatalis Hardhorn ×3, Fatalis Fellwing ×4 |
+| Hornstake | Diablos | 108 | +0% | — | 22,500z | Majestic Horn ×1, Diablos Fang ×4, Diablos Carapace ×3 |
+| Nightwatch | Malfestio | 62 | +55% | — | 6,300z | Malfestio Wingtalon ×2, Malfestio Tailfeather ×2, Sleep Sac ×2 |
+| Nightspike | Nargacuga | 64 | +80% | — | 8,100z | Nargacuga Cutwing ×2, Narga Tailspike ×3, Nargacuga Blackfur ×3 |
+| Frosttusk | Barioth | 78 | +25% | Ice 16 | 18,000z | Amber Fang+ ×2, Barioth Carapace ×4, Freezer Sac ×2 |
+| Cinderedge | Glavenus | 91 | +10% | Fire 24 | 27,750z | Glavenus Tailpiece ×1, Glavenus Pyroshell+ ×3, Glavenus Carapace ×4 |
+| Stormhowl | Zinogre | 86 | +20% | Thunder 26 | 26,250z | Zinogre Shocker+ ×2, Zinogre Horn+ ×2, Zinogre Electrofur ×4 |
+| Dreadhorn | Diablos | 160 | -30% | — | 57,000z | Diablos Hardhorn ×2, Diablos Chine ×4, Diablos Tailcase+ ×2 |
+| Silktide | Mizutsune | 78 | +20% | Water 22 | 24,750z | Mizutsune Fin+ ×3, Mizutsune Purplefur+ ×4, Bubblefoam+ ×3 |
+| Eclipse | Gore Magala | 87 | +65% | Dragon 20 | 32,250z | Gore Magala Feeler+ ×2, Gore Magala Wing+ ×4, Gore Magala Nyctgem ×1 |
+| Comet Lance | Valstrax | 108 | +10% | — | 66,000z | Valstrax Lancewing+ ×3, Valstrax Spineshell+ ×4, Valstrax Helixtail ×1 |
+| Black Ruin | Fatalis | 149 | +5% | Dragon 42 | 97,500z | Fatalis Evil Eye ×1, Fatalis Hardhorn ×3, Fatalis Fellwing ×4 |
 
 ## Choosing a shot
 

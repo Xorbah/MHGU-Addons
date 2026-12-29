@@ -26,10 +26,19 @@ def main_relocate(raw,base):
         else:ignored[str(info&255)]=ignored.get(str(info&255),0)+1
     return b,count,ignored
 
-def validate(build,baseline,main,resident,report):
+def validate(build,baseline,main,resident,report,generated=None):
+    generated=generated or ROOT/'generated'
     r=json.loads((build/'build_report.json').read_text());br=json.loads((baseline/'build_report.json').read_text())
     moddir=baseline/br['mod_folder'];raw=main.read_bytes();require(sha(raw)==MAIN_SHA,'Wrong main')
-    tf=NSO((build/'subsdk3.integration-only').read_bytes());ms=NSO((build/'subsdk2.integration-only').read_bytes())
+    native=(build/'subsdk3.integration-only').read_bytes()
+    # The shipped Greatbow build predates Gauntlets and Switch Blade. Only
+    # select its original icon contract for the exact released binary.
+    profile = r.get("greatbow_balance", "control")
+    require(profile in ("control", "damage", "velocity", "recovery", "guard", "precision"), "Unknown trial")
+    require(profile == "control" or sha(native) == r["nso_sha256"], "Trial image mismatch")
+    standard_mv = 180 if profile in ("damage","precision") else 165
+    released=sha(native)=='f94bca3825a3678eb6a9c2af5b79212f1e474cc7f1fed2d6dbff9deab0fd03d2'
+    tf=NSO(native);ms=NSO((build/'subsdk2.integration-only').read_bytes())
     de=NSO((moddir/'exefs/subsdk1').read_bytes())
     tables={n:d for n,t,d in read_arc(resident.read_bytes())}
     b=read_table(tables['table\\weapon11BaseData'],34)[1]
@@ -83,6 +92,25 @@ def validate(build,baseline,main,resident,report):
         # Distinct resource and row storage per native shop table detects
         # aliasing between original weapon categories or the MS provider.
         shop=0x20010000
+        if not released:
+            # The Art panel uses a different lookup from the eligibility check.
+            # Inspect the argument handed to the original localized formatter.
+            panel=shop+0x100
+            for art in range(192):
+                uc.mem_write(panel+0x50,struct.pack('<I',art))
+                uc.reg_write(UC_ARM_REG_R4,panel)
+                uc.reg_write(UC_ARM_REG_R0,0xdead1000)
+                uc.reg_write(UC_ARM_REG_SP,stack)
+                uc.mem_write(stack,bytes(4))
+                uc.emu_start(slide+0x639820,slide+0x639824,count=64)
+                require(uc.reg_read(UC_ARM_REG_PC)==slide+0x639824 and
+                        uc.reg_read(UC_ARM_REG_SP)==stack,'Art label continuation')
+                name=u32(uc.mem_read(stack,4),0)
+                if 71<=art<=79 or art==191:
+                    require(uc.mem_read(name,9)==b'Greatbow\0','Greatbow Art panel title')
+                else:
+                    require(name==0xdead1000,'Original Art panel title changed')
+            checks.append(f'{slide:x}: Greatbow restriction label and passthrough across all 192 Art IDs')
         # GU uses unsigned HI for the packed-type range checks, and signed
         # GT for the icon dispatch. Execute the actual patched transitions.
         for site, reg, offset, bound in ((0x57f1b4,UC_ARM_REG_R1,7,14),
@@ -101,10 +129,12 @@ def validate(build,baseline,main,resident,report):
                     above = not (flags & (1<<30)) and ((flags>>31)&1) == ((flags>>28)&1)
                 else:
                     above = bool(flags & (1<<29)) and not (flags & (1<<30))
-                extra = (25,26,28,29) if site == 0x56eb88 else (25,26)
+                extra = (25,26,28,29) if not released and site == 0x56eb88 else (25,26)
                 require(above == (value>bound and kind not in extra), 'Wrong equipment page range')
                 require(uc.reg_read(reg)==value,'Range route changed equipment identity')
-        icon_by_type = {25:122, 26:123, 28:125, 29:126}
+        icon_by_type = {25:122, 26:123}
+        if not released:
+            icon_by_type.update({28:125,29:126})
         for kind in range(32):
             icon = icon_by_type.get(kind,patched[0x162e7dc+kind])
             require(call(slide+0x560c5c,[0,kind]) == icon,'Wrong equipment icon')
@@ -124,10 +154,13 @@ def validate(build,baseline,main,resident,report):
                            (125,((288,976,320,1008),(400,976,448,1024))),
                            (126,((320,976,352,1008),(448,976,496,1024))),
                            (121,((368,96,400,128),(416,64,464,112)))):
+            if released and icon in (125,126):
+                continue
             for size,expected in enumerate(rects):
                 call(slide+0x560918,[0,size,icon,shop])
                 require(struct.unpack('<4f',uc.mem_read(shop,16))==expected,'Wrong weapon icon rectangle')
-        checks.append(f'{slide:x}: page filters and icon lookup for all 32 packed types including Gauntlets and Switch Blade')
+        checks.append(f'{slide:x}: page filters and icon lookup for all 32 packed types' +
+                      (' (Greatbow release)' if released else ' including Gauntlets and Switch Blade'))
         # Exercise the counter the smithy calls before drawing its page arrows.
         record = 0x2000b000
         for flags in (0x308, 0x8308, 0x310, 0x8048):
@@ -192,9 +225,9 @@ def validate(build,baseline,main,resident,report):
             uc.ctl_remove_cache(msbase+site,msbase+site+4)
             require([call(slide+getter,[shop,t,0]) for t in range(25)]==original,'Original smithy route changed')
             require(all(donor) and [call(slide+getter,[shop,25,i]) for i in range(limit)]==donor,'Wrong Tonfa recipes')
-            recipes=json.loads((ROOT/'generated/frontier_tonfa_recipes.json').read_text(encoding='utf8'))
+            recipes=json.loads((generated/'frontier_tonfa_recipes.json').read_text(encoding='utf8'))
             from build_frontier_tonfa_catalog import FORGES
-            roster=json.loads((ROOT/'generated/frontier_tonfa_roster.json').read_text(encoding='utf8'))
+            roster=json.loads((generated/'frontier_tonfa_roster.json').read_text(encoding='utf8'))
             next_ids={r['id']:[k for k in r['next'] if recipes[k]['upgrade']['verified']] for r in roster}
             starts={}
             end=8
@@ -226,8 +259,8 @@ def validate(build,baseline,main,resident,report):
         # the compiled replacement functions at both module relocation addresses.
         for offset,resource in ((0x50,bres),(0x88,lres)):
             uc.mem_write(manager+offset,struct.pack('<I',resource))
-        bindings=json.loads((ROOT/'generated/frontier_magspike_bindings.json').read_text())
-        roster=json.loads((ROOT/'generated/frontier_magspike_roster.json').read_text(encoding='utf8'))
+        bindings=json.loads((generated/'frontier_magspike_bindings.json').read_text())
+        roster=json.loads((generated/'frontier_magspike_roster.json').read_text(encoding='utf8'))
         for weapon in roster:
             family,lv,index,slot=bindings[weapon['id']]
             base=call(slide+0x13c208,[manager,12,family])
@@ -276,8 +309,8 @@ def validate(build,baseline,main,resident,report):
         require(supplemental(12,151+768,4)>0,'Rank 100 Dragon + Poison lost elemental damage')
         uc.mem_write(slide+0x1885b58,bytes(4))
         checks.append(f'{slide:x}: Light, Darkness and Evolution secondary-ailment elemental hit; original equipment bypass')
-        tf_bindings=json.loads((ROOT/'generated/frontier_tonfa_dual_bindings.json').read_text(encoding='utf8'))
-        tf_attrs=json.loads((ROOT/'generated/frontier_tonfa_attributes.json').read_text())
+        tf_bindings=json.loads((generated/'frontier_tonfa_dual_bindings.json').read_text(encoding='utf8'))
+        tf_attrs=json.loads((generated/'frontier_tonfa_attributes.json').read_text())
         for k,t in tf_bindings.items():
             ident=t['id']
             row=call(slide+0x13c208,[manager,25,ident])
@@ -514,7 +547,7 @@ def validate(build,baseline,main,resident,report):
             ('Nightwatch',62,55,24,[713,718,457],[2,2,2],4200),
             ('Nightspike',64,80,25,[1127,1125,1120],[2,3,3],5400),
             ('Frosttusk',78,25,27,[1150,1144,466],[2,4,2],12000),
-            ('Cinderedge',91,10,33,[1358,1355,1349],[1,3,4],18500),
+            ('Cinderedge',91,10,33,[1358 if released else 1359,1355,1349],[1,3,4],18500),
             ('Stormhowl',86,20,36,[1253,1245,1242],[2,2,4],17500),
             ('Dreadhorn',160,-30,40,[1430,1427,1433],[2,4,2],38000),
             ('Silktide',78,20,43,[1330,1324,1335],[3,4,3],16500),
@@ -578,7 +611,8 @@ def validate(build,baseline,main,resident,report):
             (80, 0, [714, 711, 458], [3, 2, 2]),
             (83, 0, [1128, 1121, 1133], [2, 4, 1]),
             (101, 24, [1151, 1145, 467], [2, 4, 2]),
-            (118, 32, [1359, 1356, 1362], [2, 4, 2]),
+            (118, 32, [1359, 1356, 1362], [2, 4, 2]) if released else
+            (118, 32, [1358, 1356, 1362], [1, 4, 2]),
             (112, 36, [1254, 1246, 1243], [3, 2, 4]),
             (179, 0, [1430, 1434, 1425], [3, 2, 6]),
             (97, 31, [1331, 1325, 1336], [3, 4, 3]),
@@ -808,6 +842,9 @@ def validate(build,baseline,main,resident,report):
             at_listed_attack=n>=len(fixtures)
             evolved=len(cases)<=n<2*len(cases) or at_listed_attack
             test_raw={8:160,9:84,11:106,12:148}.get(family,100)
+            if style == 0 and profile in ("damage","precision"):
+                if motion == 165: motion = standard_mv
+                elif motion == 175: motion = 185 if profile == "precision" else 195
             if at_listed_attack:
                 test_raw=evolutions[family-1][4]
                 motion=(motion*test_raw+50)//100
@@ -899,7 +936,12 @@ def validate(build,baseline,main,resident,report):
             require(combat('action',hunter,16,0)==0,'charged shot refused')
             uc.mem_write(shell+0x1010,struct.pack('<3f',2,-1,6))
             half(hunter+0x250a,0); combat('arrow',shell)
-            require(struct.unpack('<3f',uc.mem_read(shell+0x1010,12))==((4,-2,12) if family==11 else (3,-1.5,9) if family==20 else (2.5,-1.25,7.5) if family in (53,54) else (2,-1,6)), 'launch velocity')
+            speed = (2 if family == 11 else 1.5 if family == 20 else
+                     1.25 if family in (53,54) else
+                     1.15 if profile == "velocity" and style == 0 else 1)
+            velocity = struct.unpack('<3f',uc.mem_read(shell+0x1010,12))
+            require(all(abs(v-speed*x)<0.00001 for v,x in zip(velocity,(2,-1,6))),
+                    f'launch velocity {family} {style} {velocity}')
             word(attack+0x48,2); combat('contact',attack)
             require(struct.unpack('<H',uc.mem_read(attack+0x38,2))[0]==motion,f'wrong style contact {family} {style} {hold} {motion} got {int.from_bytes(uc.mem_read(attack+0x38,2),"little")}')
             if at_listed_attack:
@@ -922,7 +964,7 @@ def validate(build,baseline,main,resident,report):
                 # dispatch must not compound power or apply an extra rank bonus.
                 for bonus in (-10, 6, 15, 30):
                     half(info+0x320,test_raw+bonus)
-                    expected=(165*(test_raw+bonus)+50)//100
+                    expected=(standard_mv*(test_raw+bonus)+50)//100
                     if family in (11,21): expected=(expected+1)//3
                     for _ in range(2):
                         combat('contact',attack)
@@ -955,7 +997,7 @@ def validate(build,baseline,main,resident,report):
         half(info+30,27)
         uc.mem_write(info+0x4d9,b'\x00')
         half(hunter+0x13d6,75)
-        for stamina, delay in ((600,4),(600,15),(600,23),(85,0)):
+        for stamina, delay in ((600,4),(600,15),(600,23),(600,29),(600,30),(85,0)):
             uc.mem_write(hunter+0x13e0,struct.pack('<ff',stamina,600))
             half(hunter+0x2506,16); half(hunter+0x250a,2)
             half(hunter+0xfec,0x4000)
@@ -968,12 +1010,12 @@ def validate(build,baseline,main,resident,report):
             require(combat('action',hunter,1,56)==0xffffffff,'premature recoil')
             require(combat('action',hunter,128,0)==0,'brace blocked pin')
             half(hunter+0xfec,0x32af); word(hunter+0x14a0,0x32af)
-            result=0xffffffff if stamina>=120 and delay<23 else 4
+            result=0xffffffff if (stamina>=120 and delay<30) or (profile=="guard" and delay>=11) else 4
             require(combat('action',hunter,64,4)==result,'wrong brace window')
             half(hunter+0x13f8,128); combat('tick',hunter); half(hunter+0x13f8,0)
             require(uc.mem_read(hunter+0xfec,2)==struct.pack('<H',0x4000) and
                     u32(uc.mem_read(hunter+0x14a0,4),0)==0x4000,'brace changed aim')
-            wind=0xffffffff if stamina>=120 and delay>=23 else 17
+            wind=0xffffffff if stamina>=120 and (delay>=30 or (profile=='guard' and delay>=10)) else 17
             require(combat('action',hunter,64,17)==wind,'pressure window or charge reuse')
             require(combat('action',hunter,64,12)==12,'second brace in one draw')
             cost=120 if stamina>=120 else 0
@@ -1005,6 +1047,38 @@ def validate(build,baseline,main,resident,report):
             half(hunter+0x13f8,0)
         def requested():
             return struct.unpack('<II',uc.mem_read(hunter+0xa0,8))
+        if profile == "guard":
+            # No Brace button. Check both edges of the pull, spent protection,
+            # and GU reactions that must always win. Each plant gets a fresh use.
+            for style,frames,reaction,block in (
+                    (0,11,4,False), (0,12,4,True), (0,71,17,True), (0,72,4,False),
+                    (0,32,6,False), (0,32,12,False), (0,32,25,False),
+                    (0,32,1,True), (0,32,5,True), (1,32,4,False), (2,32,17,False),
+                    (3,32,2,False), (4,32,3,False), (5,32,4,False)):
+                uc.mem_write(info+0x4d9,bytes([style]))
+                half(hunter+0x13d6,75)
+                half(hunter+0x13f8,0)
+                handling_action(16,2)
+                uc.mem_write(hunter+0x13e0,struct.pack('<ff',600,600))
+                require(combat('action',hunter,16,2)==2,'guard plant refused')
+                for _ in range(frames): combat('tick',hunter)
+                require(combat('action',hunter,128,0)==0,'guard blocked pin')
+                half(hunter+0x13d6,0)
+                require(combat('action',hunter,64,4)==4,'guard blocked lethal reaction')
+                half(hunter+0x13d6,39)
+                stamina=handling_stamina()
+                expected=0xffffffff if block else reaction
+                require(combat('action',hunter,64,reaction)==expected,
+                        f'guard mismatch {style} {frames} {reaction}')
+                require(combat('action',hunter,64,reaction)==reaction,'passive guard repeated')
+                require(handling_stamina()==stamina and uc.mem_read(hunter+0x13d6,2)==b"\x27\x00",
+                        'passive guard changed HP or stamina')
+                require(combat('root_locked',hunter)==1,'guard lost root')
+                handling_action(64,25)
+                combat('tick',hunter)
+            uc.mem_write(info+0x4d9,bytes([0]))
+            half(hunter+0x13d6,75)
+            checks.append(f'{slide:x}: Guild pull-only guard, all styles, single use, heavy and lethal exclusions')
         for reaction,delay in ((12,5),(12,62),(17,64),(12,74),(17,74)):
             handling_action(16,2)
             uc.mem_write(hunter+0x13e0,struct.pack('<ff',600,600))
@@ -1017,7 +1091,8 @@ def validate(build,baseline,main,resident,report):
             require(combat('action',hunter,128,0)==0,'brace stopped pin')
             result=0xffffffff if delay<72 else reaction
             require(combat('action',hunter,64,reaction)==result,'wrong pressure expiry')
-            require(combat('action',hunter,64,4)==4,'pressure left a second block')
+            after_pressure = 0xffffffff if profile=="guard" and 12<=delay<72 else 4
+            require(combat('action',hunter,64,4)==after_pressure,'pressure follow-up mismatch')
             require(combat('action',hunter,64,17)==17,'repeated wind block')
             half(hunter+0x13f8,0)
             require(handling_stamina()==480 and combat('root_locked',hunter)==1,'brace cost or lock')
@@ -1048,6 +1123,47 @@ def validate(build,baseline,main,resident,report):
             handling_action(64,25); combat('tick',hunter)
         uc.mem_write(hunter+0x1c,struct.pack('<f',4))
         checks.append(f'{slide:x}: Greatbow perfect brace 15-frame boundary, 36-frame expiry, single refund and extra stagger')
+        # Two simulation ticks per fixture tick. Tap R on either side of
+        # the 12-tick gate. Verify real action requests, including cancellation.
+        word(hunter+0x114c,1)
+        half(hunter+0x13f4,0)
+        for perfect, mode in ((False,'queue'),(True,'queue'),(True,'early'),(True,'none'),
+                              (True,'interrupt'),(False,'conflict'),(True,'no_arrow'),
+                              (True,'aim'),(False,'aim'),(True,'sheath')):
+            handling_action(16,2)
+            uc.mem_write(hunter+0x13e0,struct.pack('<ff',600,600))
+            require(combat('action',hunter,16,2)==2,'replant test start')
+            if perfect:
+                half(hunter+0x13f8,128)
+                require(combat('action',hunter,64,4)==0xffffffff,'perfect denied')
+                require(combat('action',hunter,64,2)==0xffffffff,'perfect bonus denied')
+                half(hunter+0x13f8,0)
+            for _ in range(72): combat('tick',hunter)
+            require(combat('action',hunter,16,0)==0,'replant test launch')
+            handling_action(16,0)
+            if mode!='no_arrow': combat('arrow',shell)
+            word(hunter+0xa0,0); word(hunter+0xa4,0)
+            recovery=(26 if profile == "recovery" else 32) - (8 if perfect else 0)
+            for tick in range(0,recovery,2):
+                require(requested()==(0,0),'replant skipped recovery')
+                edge=0
+                if tick==recovery-(14 if mode=='early' else 12) and mode!='none':
+                    edge=0x60 if mode=='conflict' else 0x40
+                if tick==recovery-8:
+                    if mode=='interrupt': handling_action(64,4)
+                    if mode=='aim': handling_action(16,5)
+                    if mode=='sheath': word(hunter+0x114c,0)
+                handling_edge(edge)
+            want=(16,2) if mode in ('queue','aim') else (16,12) if recovery<32 and mode!='interrupt' else (0,0)
+            if mode=='no_arrow': want=(0,0)
+            word(hunter+0x114c,1)
+            require(requested()==want,f'queued R {mode} perfect {perfect}: {requested()} expected {want}')
+            handling_action(1,0)
+            word(hunter+0xa0,0); word(hunter+0xa4,0)
+            combat('tick',hunter)
+            require(requested()==(0,0),'repeated R buffer')
+        word(hunter+0x114c,0)
+        checks.append(f'{slide:x}: Greatbow 120-frame Brace, perfect recovery, late R replant and cancellation')
         for facing,target,strength,expected in ((0,4096,40,2560),(0,-4096,40,-2560),
                 (64512,3072,40,1536),(0,4096,80,4096),(0,8192,40,8192),(0,4096,39,0)):
             handling_action(16,2)
@@ -1181,15 +1297,17 @@ def validate(build,baseline,main,resident,report):
             combat('contact',attack)
             require(int.from_bytes(uc.mem_read(attack+0x50,2),'little')==expected,
                     f'coating amount {family}/{coat}')
-            ammo_power=72 if family in (11,21,49) else 241 if coat==0 else 215
+            base_power = (130*standard_mv+50)//100
+            ammo_power = ((base_power+1)//3 if family in (11,21,49) else
+                          (base_power*112+50)//100 if coat==0 else base_power)
             require(int.from_bytes(uc.mem_read(attack+0x38,2),'little')==ammo_power,
                     f'coating power {family}/{coat}')
             if coat==4:
-                require(int.from_bytes(uc.mem_read(attack+0x9c,2),'little')==290,'close range')
+                require(int.from_bytes(uc.mem_read(attack+0x9c,2),'little')==(base_power*135+50)//100,'close range')
                 x=struct.unpack('<f',uc.mem_read(hunter+0x40,4))[0]
                 uc.mem_write(shell+0x40,struct.pack('<f',x+601))
                 combat('contact',attack)
-                require(int.from_bytes(uc.mem_read(attack+0x9c,2),'little')==215,'distant range')
+                require(int.from_bytes(uc.mem_read(attack+0x9c,2),'little')==base_power,'distant range')
             if family in (11,21,49):
                 for _ in range(3):
                     word(attack+0x48,flags); half(attack+0x50,strength)
@@ -1383,6 +1501,7 @@ def validate(build,baseline,main,resident,report):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('build','baseline','main','resident','report'):p.add_argument('--'+name,type=Path,required=True)
-    a=p.parse_args();validate(a.build,a.baseline,a.main,a.resident,a.report)
+    p.add_argument('--generated',type=Path,help='Directory containing the shared integration catalog JSON files')
+    a=p.parse_args();validate(a.build,a.baseline,a.main,a.resident,a.report,a.generated)
 
 

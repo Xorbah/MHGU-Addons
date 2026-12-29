@@ -17,6 +17,8 @@ This module requires a compatible Greatbow installation. The meter appears above
 | Perfect | The jade pulse and two-note chime confirm the perfect block. One short follow-up guard is available until spent or expired. |
 | Used | A crossed shield means this plant has no Brace left. |
 
+In the revised v0.2.0 development build, Armed lasts two seconds. Perfect also shortens recovery on the resulting ordinary shot, even if the second block is spent. A fresh R press in the final 0.4 seconds of recovery queues the next plant. The meter's Queued label refers to releasing the current arrow early.
+
 The extra chime uses Windows playback on the default output at the game's startup volume. Live changes of audio device or volume in the game aren't mirrored by this additional sound. The normal combat sounds remain in the game mix.
 
 ## Planted aim

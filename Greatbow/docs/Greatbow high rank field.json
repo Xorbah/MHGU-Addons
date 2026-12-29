@@ -1,0 +1,7630 @@
+{
+  "build": "624294445110040d108b3e915f3649ae3508f4eaff8503e778f9fe465fd785be",
+  "groups": {
+    "counter_trial": {
+      "hunts": 3,
+      "clears": 0,
+      "seconds": 794.92,
+      "net_hp": 221,
+      "gross_hp": 317,
+      "net_per_min": 16.7,
+      "gross_per_min": 23.9,
+      "median_duration": 248.92,
+      "faints": 9,
+      "low_hp_s": 65.84,
+      "drinks": 7,
+      "starts": 8,
+      "releases": 5,
+      "hits": 4,
+      "art_starts": 0,
+      "art_releases": 0,
+      "art_contacts": 0
+    },
+    "peers": {
+      "hunts": 48,
+      "clears": 0,
+      "seconds": 15391.17,
+      "net_hp": 7053,
+      "gross_hp": 8669,
+      "net_per_min": 27.5,
+      "gross_per_min": 33.8,
+      "median_duration": 325.06,
+      "faints": 144,
+      "low_hp_s": 2047.95,
+      "drinks": 151,
+      "starts": 0,
+      "releases": 52,
+      "hits": 35,
+      "art_starts": 0,
+      "art_releases": 0,
+      "art_contacts": 0
+    },
+    "other_ranged": {
+      "hunts": 9,
+      "clears": 0,
+      "seconds": 2197.2,
+      "net_hp": 580,
+      "gross_hp": 708,
+      "net_per_min": 15.8,
+      "gross_per_min": 19.3,
+      "median_duration": 234.11,
+      "faints": 27,
+      "low_hp_s": 224.33,
+      "drinks": 11,
+      "starts": 0,
+      "releases": 52,
+      "hits": 35,
+      "art_starts": 0,
+      "art_releases": 0,
+      "art_contacts": 0
+    },
+    "previous": {
+      "hunts": 9,
+      "clears": 0,
+      "seconds": 2253.69,
+      "net_hp": 490,
+      "gross_hp": 877,
+      "net_per_min": 13.0,
+      "gross_per_min": 23.3,
+      "median_duration": 249.28,
+      "faints": 27,
+      "low_hp_s": 238.61,
+      "drinks": 0,
+      "starts": 16,
+      "releases": 13,
+      "hits": 6,
+      "art_starts": 0,
+      "art_releases": 0,
+      "art_contacts": 0
+    },
+    "matched": {
+      "hunts": 9,
+      "clears": 0,
+      "seconds": 2530.89,
+      "net_hp": 1373,
+      "gross_hp": 1570,
+      "net_per_min": 32.5,
+      "gross_per_min": 37.2,
+      "median_duration": 288.64,
+      "faints": 27,
+      "low_hp_s": 316.19,
+      "drinks": 25,
+      "starts": 33,
+      "releases": 22,
+      "hits": 13,
+      "art_starts": 2,
+      "art_releases": 2,
+      "art_contacts": 5
+    },
+    "all_styles": {
+      "hunts": 18,
+      "clears": 0,
+      "seconds": 4916.91,
+      "net_hp": 2219,
+      "gross_hp": 2605,
+      "net_per_min": 27.1,
+      "gross_per_min": 31.8,
+      "median_duration": 269.62,
+      "faints": 54,
+      "low_hp_s": 489.44,
+      "drinks": 35,
+      "starts": 68,
+      "releases": 41,
+      "hits": 21,
+      "art_starts": 2,
+      "art_releases": 2,
+      "art_contacts": 5
+    },
+    "Guild": {
+      "hunts": 3,
+      "clears": 0,
+      "seconds": 799.75,
+      "net_hp": 494,
+      "gross_hp": 624,
+      "net_per_min": 37.1,
+      "gross_per_min": 46.8,
+      "median_duration": 249.69,
+      "faints": 9,
+      "low_hp_s": 101.46,
+      "drinks": 7,
+      "starts": 10,
+      "releases": 5,
+      "hits": 5,
+      "art_starts": 1,
+      "art_releases": 1,
+      "art_contacts": 5
+    },
+    "Striker": {
+      "hunts": 3,
+      "clears": 0,
+      "seconds": 845.47,
+      "net_hp": 332,
+      "gross_hp": 332,
+      "net_per_min": 23.6,
+      "gross_per_min": 23.6,
+      "median_duration": 288.64,
+      "faints": 9,
+      "low_hp_s": 71.01,
+      "drinks": 5,
+      "starts": 12,
+      "releases": 8,
+      "hits": 4,
+      "art_starts": 1,
+      "art_releases": 1,
+      "art_contacts": 0
+    },
+    "Aerial": {
+      "hunts": 3,
+      "clears": 0,
+      "seconds": 671.31,
+      "net_hp": 421,
+      "gross_hp": 421,
+      "net_per_min": 37.6,
+      "gross_per_min": 37.6,
+      "median_duration": 230.89,
+      "faints": 9,
+      "low_hp_s": 45.88,
+      "drinks": 2,
+      "starts": 7,
+      "releases": 2,
+      "hits": 2,
+      "art_starts": 0,
+      "art_releases": 0,
+      "art_contacts": 0
+    },
+    "Adept": {
+      "hunts": 3,
+      "clears": 0,
+      "seconds": 885.67,
+      "net_hp": 547,
+      "gross_hp": 614,
+      "net_per_min": 37.1,
+      "gross_per_min": 41.6,
+      "median_duration": 306.16,
+      "faints": 9,
+      "low_hp_s": 143.72,
+      "drinks": 13,
+      "starts": 11,
+      "releases": 9,
+      "hits": 4,
+      "art_starts": 0,
+      "art_releases": 0,
+      "art_contacts": 0
+    },
+    "Alchemy": {
+      "hunts": 3,
+      "clears": 0,
+      "seconds": 746.52,
+      "net_hp": 34,
+      "gross_hp": 34,
+      "net_per_min": 2.7,
+      "gross_per_min": 2.7,
+      "median_duration": 273.03,
+      "faints": 9,
+      "low_hp_s": 59.97,
+      "drinks": 0,
+      "starts": 10,
+      "releases": 6,
+      "hits": 1,
+      "art_starts": 0,
+      "art_releases": 0,
+      "art_contacts": 0
+    },
+    "Valor": {
+      "hunts": 3,
+      "clears": 0,
+      "seconds": 968.19,
+      "net_hp": 391,
+      "gross_hp": 580,
+      "net_per_min": 24.2,
+      "gross_per_min": 35.9,
+      "median_duration": 277.86,
+      "faints": 9,
+      "low_hp_s": 67.4,
+      "drinks": 8,
+      "starts": 18,
+      "releases": 11,
+      "hits": 5,
+      "art_starts": 0,
+      "art_releases": 0,
+      "art_contacts": 0
+    },
+    "Great Sword": {
+      "hunts": 3,
+      "clears": 0,
+      "seconds": 939.08,
+      "net_hp": 533,
+      "gross_hp": 841,
+      "net_per_min": 34.1,
+      "gross_per_min": 53.7,
+      "median_duration": 315.61,
+      "faints": 9,
+      "low_hp_s": 142.16,
+      "drinks": 10,
+      "starts": 0,
+      "releases": 0,
+      "hits": 0,
+      "art_starts": 0,
+      "art_releases": 0,
+      "art_contacts": 0
+    },
+    "Sword and Shield": {
+      "hunts": 3,
+      "clears": 0,
+      "seconds": 943.74,
+      "net_hp": 490,
+      "gross_hp": 609,
+      "net_per_min": 31.2,
+      "gross_per_min": 38.7,
+      "median_duration": 312.74,
+      "faints": 9,
+      "low_hp_s": 102.18,
+      "drinks": 9,
+      "starts": 0,
+      "releases": 0,
+      "hits": 0,
+      "art_starts": 0,
+      "art_releases": 0,
+      "art_contacts": 0
+    },
+    "Hammer": {
+      "hunts": 3,
+      "clears": 0,
+      "seconds": 923.42,
+      "net_hp": 1000,
+      "gross_hp": 1000,
+      "net_per_min": 65.0,
+      "gross_per_min": 65.0,
+      "median_duration": 332.06,
+      "faints": 9,
+      "low_hp_s": 143.78,
+      "drinks": 10,
+      "starts": 0,
+      "releases": 0,
+      "hits": 0,
+      "art_starts": 0,
+      "art_releases": 0,
+      "art_contacts": 0
+    },
+    "Lance": {
+      "hunts": 3,
+      "clears": 0,
+      "seconds": 961.59,
+      "net_hp": 398,
+      "gross_hp": 508,
+      "net_per_min": 24.8,
+      "gross_per_min": 31.7,
+      "median_duration": 324.03,
+      "faints": 9,
+      "low_hp_s": 162.37,
+      "drinks": 6,
+      "starts": 0,
+      "releases": 0,
+      "hits": 0,
+      "art_starts": 0,
+      "art_releases": 0,
+      "art_contacts": 0
+    },
+    "Heavy Bowgun": {
+      "hunts": 3,
+      "clears": 0,
+      "seconds": 679.05,
+      "net_hp": 104,
+      "gross_hp": 104,
+      "net_per_min": 9.2,
+      "gross_per_min": 9.2,
+      "median_duration": 235.64,
+      "faints": 9,
+      "low_hp_s": 61.28,
+      "drinks": 3,
+      "starts": 0,
+      "releases": 8,
+      "hits": 5,
+      "art_starts": 0,
+      "art_releases": 0,
+      "art_contacts": 0
+    },
+    "Magnet Spike": {
+      "hunts": 3,
+      "clears": 0,
+      "seconds": 1024.95,
+      "net_hp": 763,
+      "gross_hp": 763,
+      "net_per_min": 44.7,
+      "gross_per_min": 44.7,
+      "median_duration": 342.0,
+      "faints": 9,
+      "low_hp_s": 133.65,
+      "drinks": 7,
+      "starts": 0,
+      "releases": 0,
+      "hits": 0,
+      "art_starts": 0,
+      "art_releases": 0,
+      "art_contacts": 0
+    },
+    "Light Bowgun": {
+      "hunts": 3,
+      "clears": 0,
+      "seconds": 735.48,
+      "net_hp": 373,
+      "gross_hp": 445,
+      "net_per_min": 30.4,
+      "gross_per_min": 36.3,
+      "median_duration": 234.11,
+      "faints": 9,
+      "low_hp_s": 80.84,
+      "drinks": 3,
+      "starts": 0,
+      "releases": 31,
+      "hits": 21,
+      "art_starts": 0,
+      "art_releases": 0,
+      "art_contacts": 0
+    },
+    "Long Sword": {
+      "hunts": 3,
+      "clears": 0,
+      "seconds": 1065.81,
+      "net_hp": 968,
+      "gross_hp": 1163,
+      "net_per_min": 54.5,
+      "gross_per_min": 65.5,
+      "median_duration": 365.44,
+      "faints": 9,
+      "low_hp_s": 109.92,
+      "drinks": 10,
+      "starts": 0,
+      "releases": 0,
+      "hits": 0,
+      "art_starts": 0,
+      "art_releases": 0,
+      "art_contacts": 0
+    },
+    "Switch Axe": {
+      "hunts": 3,
+      "clears": 0,
+      "seconds": 1022.73,
+      "net_hp": 612,
+      "gross_hp": 807,
+      "net_per_min": 35.9,
+      "gross_per_min": 47.3,
+      "median_duration": 342.06,
+      "faints": 9,
+      "low_hp_s": 113.0,
+      "drinks": 13,
+      "starts": 0,
+      "releases": 0,
+      "hits": 0,
+      "art_starts": 0,
+      "art_releases": 0,
+      "art_contacts": 0
+    },
+    "Gunlance": {
+      "hunts": 3,
+      "clears": 0,
+      "seconds": 1017.91,
+      "net_hp": 217,
+      "gross_hp": 279,
+      "net_per_min": 12.8,
+      "gross_per_min": 16.4,
+      "median_duration": 340.39,
+      "faints": 9,
+      "low_hp_s": 142.43,
+      "drinks": 11,
+      "starts": 0,
+      "releases": 0,
+      "hits": 0,
+      "art_starts": 0,
+      "art_releases": 0,
+      "art_contacts": 0
+    },
+    "Bow": {
+      "hunts": 3,
+      "clears": 0,
+      "seconds": 782.67,
+      "net_hp": 103,
+      "gross_hp": 159,
+      "net_per_min": 7.9,
+      "gross_per_min": 12.2,
+      "median_duration": 229.72,
+      "faints": 9,
+      "low_hp_s": 82.21,
+      "drinks": 5,
+      "starts": 0,
+      "releases": 13,
+      "hits": 9,
+      "art_starts": 0,
+      "art_releases": 0,
+      "art_contacts": 0
+    },
+    "Dual Blades": {
+      "hunts": 3,
+      "clears": 0,
+      "seconds": 1136.33,
+      "net_hp": 108,
+      "gross_hp": 241,
+      "net_per_min": 5.7,
+      "gross_per_min": 12.7,
+      "median_duration": 388.98,
+      "faints": 9,
+      "low_hp_s": 164.6,
+      "drinks": 20,
+      "starts": 0,
+      "releases": 0,
+      "hits": 0,
+      "art_starts": 0,
+      "art_releases": 0,
+      "art_contacts": 0
+    },
+    "Hunting Horn": {
+      "hunts": 3,
+      "clears": 0,
+      "seconds": 974.02,
+      "net_hp": 475,
+      "gross_hp": 475,
+      "net_per_min": 29.3,
+      "gross_per_min": 29.3,
+      "median_duration": 312.44,
+      "faints": 9,
+      "low_hp_s": 99.71,
+      "drinks": 8,
+      "starts": 0,
+      "releases": 0,
+      "hits": 0,
+      "art_starts": 0,
+      "art_releases": 0,
+      "art_contacts": 0
+    },
+    "Insect Glaive": {
+      "hunts": 3,
+      "clears": 0,
+      "seconds": 1063.44,
+      "net_hp": 374,
+      "gross_hp": 522,
+      "net_per_min": 21.1,
+      "gross_per_min": 29.5,
+      "median_duration": 354.38,
+      "faints": 9,
+      "low_hp_s": 175.45,
+      "drinks": 13,
+      "starts": 0,
+      "releases": 0,
+      "hits": 0,
+      "art_starts": 0,
+      "art_releases": 0,
+      "art_contacts": 0
+    },
+    "Charge Blade": {
+      "hunts": 3,
+      "clears": 0,
+      "seconds": 1055.3,
+      "net_hp": 378,
+      "gross_hp": 558,
+      "net_per_min": 21.5,
+      "gross_per_min": 31.7,
+      "median_duration": 335.2,
+      "faints": 9,
+      "low_hp_s": 113.04,
+      "drinks": 7,
+      "starts": 0,
+      "releases": 0,
+      "hits": 0,
+      "art_starts": 0,
+      "art_releases": 0,
+      "art_contacts": 0
+    },
+    "Tonfa": {
+      "hunts": 3,
+      "clears": 0,
+      "seconds": 1065.66,
+      "net_hp": 157,
+      "gross_hp": 195,
+      "net_per_min": 8.8,
+      "gross_per_min": 11.0,
+      "median_duration": 332.75,
+      "faints": 9,
+      "low_hp_s": 221.33,
+      "drinks": 16,
+      "starts": 0,
+      "releases": 0,
+      "hits": 0,
+      "art_starts": 0,
+      "art_releases": 0,
+      "art_contacts": 0
+    },
+    "Rathian": {
+      "hunts": 6,
+      "clears": 0,
+      "seconds": 1444.58,
+      "net_hp": 1570,
+      "gross_hp": 1956,
+      "net_per_min": 65.2,
+      "gross_per_min": 81.2,
+      "median_duration": 250.77,
+      "faints": 18,
+      "low_hp_s": 168.88,
+      "drinks": 9,
+      "starts": 33,
+      "releases": 23,
+      "hits": 15,
+      "art_starts": 2,
+      "art_releases": 2,
+      "art_contacts": 5
+    },
+    "Diablos": {
+      "hunts": 6,
+      "clears": 0,
+      "seconds": 1813.41,
+      "net_hp": 49,
+      "gross_hp": 49,
+      "net_per_min": 1.6,
+      "gross_per_min": 1.6,
+      "median_duration": 281.83,
+      "faints": 18,
+      "low_hp_s": 174.32,
+      "drinks": 10,
+      "starts": 16,
+      "releases": 6,
+      "hits": 1,
+      "art_starts": 0,
+      "art_releases": 0,
+      "art_contacts": 0
+    },
+    "Rajang": {
+      "hunts": 6,
+      "clears": 0,
+      "seconds": 1658.92,
+      "net_hp": 600,
+      "gross_hp": 600,
+      "net_per_min": 21.7,
+      "gross_per_min": 21.7,
+      "median_duration": 269.16,
+      "faints": 18,
+      "low_hp_s": 146.24,
+      "drinks": 16,
+      "starts": 19,
+      "releases": 12,
+      "hits": 5,
+      "art_starts": 0,
+      "art_releases": 0,
+      "art_contacts": 0
+    }
+  },
+  "trials": [
+    {
+      "tag": "great_26_3_NewControl1-807-1",
+      "quest": 807,
+      "monster": "Rathian",
+      "policy": "control-1",
+      "style": 1,
+      "style_name": "Striker",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 266.813,
+        "hp_start": 4365,
+        "hp_end": 4277,
+        "damage": 341,
+        "recovery": 253,
+        "hp_per_minute": 76.7,
+        "hunter_lost": 334,
+        "hunter_loss_per_minute": 75.1,
+        "faints": 3,
+        "large_heals": 0,
+        "apart_seconds": 80.69,
+        "simultaneous_ko": false
+      },
+      "net_hp": 88,
+      "low_hp_in_area_s": 59.95,
+      "confirmed_drinks": 0,
+      "ammo": {
+        "releases": 5,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 1,
+        "hit_releases": 3,
+        "contacts": 3,
+        "unmatched": 0,
+        "sampled_slots": {
+          "74": 1,
+          "0": 4
+        },
+        "preferred_samples": 4,
+        "sampled_releases": 5
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": null,
+      "recorder": "8659dcb1d97c5193bbf31755cea0fc2f6ef1b86576236d10a50c3427e8a248e2",
+      "max_sample_gap": 0.391,
+      "style_events": {
+        "art_charge": 3,
+        "follow_up": 0,
+        "follow_up_contacts": 0
+      },
+      "technique_inputs": {},
+      "lead_samples": 0,
+      "draws": {
+        "starts": 5,
+        "releases": 5,
+        "contact_window_drops": [
+          134,
+          54,
+          152
+        ],
+        "sampled_draws": 5,
+        "reaction_interruptions": 0,
+        "unresolved": 0,
+        "timed_releases": 5,
+        "median_draw_s": 4.797,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 4,
+      "pose_count": 5,
+      "boot_cm": 0,
+      "tip_cm": 0.00035
+    },
+    {
+      "tag": "great_26_3_NewControl1-1002-1",
+      "quest": 1002,
+      "monster": "Diablos",
+      "policy": "control-1",
+      "style": 1,
+      "style_name": "Striker",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 305.89,
+        "hp_start": 5445,
+        "hp_end": 5444,
+        "damage": 1,
+        "recovery": 0,
+        "hp_per_minute": 0.2,
+        "hunter_lost": 339,
+        "hunter_loss_per_minute": 66.5,
+        "faints": 3,
+        "large_heals": 0,
+        "apart_seconds": 157.19,
+        "simultaneous_ko": false
+      },
+      "net_hp": 1,
+      "low_hp_in_area_s": 47.94,
+      "confirmed_drinks": 0,
+      "ammo": {
+        "releases": 0,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 0,
+        "contacts": 0,
+        "unmatched": 0,
+        "sampled_slots": {},
+        "preferred_samples": 0,
+        "sampled_releases": 0
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": null,
+      "recorder": "8659dcb1d97c5193bbf31755cea0fc2f6ef1b86576236d10a50c3427e8a248e2",
+      "max_sample_gap": 0.344,
+      "style_events": {
+        "art_charge": 0,
+        "follow_up": 0,
+        "follow_up_contacts": 0
+      },
+      "technique_inputs": {},
+      "lead_samples": 0,
+      "draws": {
+        "starts": 0,
+        "releases": 0,
+        "contact_window_drops": [],
+        "sampled_draws": 0,
+        "reaction_interruptions": 0,
+        "unresolved": 0,
+        "timed_releases": 0,
+        "median_draw_s": null,
+        "max_planted_drift_cm": null
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 0,
+      "pose_count": 0,
+      "boot_cm": null,
+      "tip_cm": null
+    },
+    {
+      "tag": "great_26_3_NewControl1-1006-1",
+      "quest": 1006,
+      "monster": "Rajang",
+      "policy": "control-1",
+      "style": 1,
+      "style_name": "Striker",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 210.375,
+        "hp_start": 5445,
+        "hp_end": 5445,
+        "damage": 0,
+        "recovery": 0,
+        "hp_per_minute": 0.0,
+        "hunter_lost": 319,
+        "hunter_loss_per_minute": 91.0,
+        "faints": 3,
+        "large_heals": 0,
+        "apart_seconds": 129.09,
+        "simultaneous_ko": false
+      },
+      "net_hp": 0,
+      "low_hp_in_area_s": 24.94,
+      "confirmed_drinks": 0,
+      "ammo": {
+        "releases": 1,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 0,
+        "contacts": 0,
+        "unmatched": 0,
+        "sampled_slots": {
+          "0": 1
+        },
+        "preferred_samples": 1,
+        "sampled_releases": 1
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": null,
+      "recorder": "8659dcb1d97c5193bbf31755cea0fc2f6ef1b86576236d10a50c3427e8a248e2",
+      "max_sample_gap": 0.375,
+      "style_events": {
+        "art_charge": 0,
+        "follow_up": 0,
+        "follow_up_contacts": 0
+      },
+      "technique_inputs": {},
+      "lead_samples": 0,
+      "draws": {
+        "starts": 1,
+        "releases": 1,
+        "contact_window_drops": [],
+        "sampled_draws": 1,
+        "reaction_interruptions": 0,
+        "unresolved": 0,
+        "timed_releases": 1,
+        "median_draw_s": 5.812,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 1,
+      "pose_count": 1,
+      "boot_cm": 0,
+      "tip_cm": 0.00098
+    },
+    {
+      "tag": "great_26_3_NewFieldLive1-807-1",
+      "quest": 807,
+      "monster": "Rathian",
+      "policy": "field-1",
+      "style": 1,
+      "style_name": "Striker",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 266.203,
+        "hp_start": 4365,
+        "hp_end": 4124,
+        "damage": 241,
+        "recovery": 0,
+        "hp_per_minute": 54.3,
+        "hunter_lost": 322,
+        "hunter_loss_per_minute": 72.6,
+        "faints": 3,
+        "large_heals": 0,
+        "apart_seconds": 76.86,
+        "simultaneous_ko": false
+      },
+      "net_hp": 241,
+      "low_hp_in_area_s": 24.52,
+      "confirmed_drinks": 0,
+      "ammo": {
+        "releases": 5,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 3,
+        "contacts": 3,
+        "unmatched": 0,
+        "sampled_slots": {
+          "0": 5
+        },
+        "preferred_samples": 5,
+        "sampled_releases": 5
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        76,
+        79,
+        73
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        850,
+        750,
+        800
+      ],
+      "peak_meters": [
+        850,
+        750,
+        800
+      ],
+      "last_meters": [
+        62,
+        750,
+        800,
+        850,
+        750,
+        800
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "8ac44e1f3d8eef6efc3dab0b6df12e784428ee67b848e26a03427a2cc43918f8",
+      "max_sample_gap": 0.391,
+      "style_events": {
+        "art_charge": 3,
+        "follow_up": 0,
+        "follow_up_contacts": 0
+      },
+      "technique_inputs": {
+        "riposte input": 3,
+        "art input": 1
+      },
+      "lead_samples": 1,
+      "draws": {
+        "starts": 6,
+        "releases": 5,
+        "contact_window_drops": [
+          54,
+          69,
+          96
+        ],
+        "sampled_draws": 6,
+        "reaction_interruptions": 1,
+        "unresolved": 0,
+        "timed_releases": 5,
+        "median_draw_s": 4.797,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        1,
+        0
+      ],
+      "counter_windows": [],
+      "art_inputs": [
+        [
+          219.36,
+          "art input",
+          "UP"
+        ]
+      ],
+      "ability_events": [
+        [
+          220.11,
+          "art",
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          4124,
+          [
+            0,
+            750,
+            800
+          ]
+        ],
+        [
+          224.875,
+          "art",
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          4124,
+          [
+            0,
+            750,
+            800
+          ]
+        ]
+      ],
+      "art_released": [
+        0,
+        1,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 2,
+      "pose_count": 5,
+      "boot_cm": 0,
+      "tip_cm": 0.0005
+    },
+    {
+      "tag": "great_26_3_NewFieldLive1-1002-1",
+      "quest": 1002,
+      "monster": "Diablos",
+      "policy": "field-1",
+      "style": 1,
+      "style_name": "Striker",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 290.625,
+        "hp_start": 5445,
+        "hp_end": 5442,
+        "damage": 3,
+        "recovery": 0,
+        "hp_per_minute": 0.6,
+        "hunter_lost": 385,
+        "hunter_loss_per_minute": 79.5,
+        "faints": 3,
+        "large_heals": 1,
+        "apart_seconds": 149.69,
+        "simultaneous_ko": false
+      },
+      "net_hp": 3,
+      "low_hp_in_area_s": 22.83,
+      "confirmed_drinks": 1,
+      "ammo": {
+        "releases": 1,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 0,
+        "contacts": 0,
+        "unmatched": 0,
+        "sampled_slots": {
+          "0": 1
+        },
+        "preferred_samples": 1,
+        "sampled_releases": 1
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        76,
+        79,
+        73
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        850,
+        750,
+        800
+      ],
+      "peak_meters": [
+        303,
+        303,
+        303
+      ],
+      "last_meters": [
+        303,
+        303,
+        303,
+        850,
+        750,
+        800
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "8ac44e1f3d8eef6efc3dab0b6df12e784428ee67b848e26a03427a2cc43918f8",
+      "max_sample_gap": 0.516,
+      "style_events": {
+        "art_charge": 0,
+        "follow_up": 0,
+        "follow_up_contacts": 0
+      },
+      "technique_inputs": {
+        "riposte input": 1,
+        "approach": 1
+      },
+      "lead_samples": 0,
+      "draws": {
+        "starts": 2,
+        "releases": 1,
+        "contact_window_drops": [],
+        "sampled_draws": 2,
+        "reaction_interruptions": 1,
+        "unresolved": 0,
+        "timed_releases": 1,
+        "median_draw_s": 4.765,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 0,
+      "pose_count": 1,
+      "boot_cm": 0,
+      "tip_cm": 0.00035
+    },
+    {
+      "tag": "great_26_3_NewFieldFix1-1006-1",
+      "quest": 1006,
+      "monster": "Rajang",
+      "policy": "field-1",
+      "style": 1,
+      "style_name": "Striker",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 288.641,
+        "hp_start": 5445,
+        "hp_end": 5357,
+        "damage": 88,
+        "recovery": 0,
+        "hp_per_minute": 18.3,
+        "hunter_lost": 520,
+        "hunter_loss_per_minute": 108.1,
+        "faints": 3,
+        "large_heals": 4,
+        "apart_seconds": 141.88,
+        "simultaneous_ko": false
+      },
+      "net_hp": 88,
+      "low_hp_in_area_s": 23.66,
+      "confirmed_drinks": 4,
+      "ammo": {
+        "releases": 2,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 2,
+        "hit_releases": 1,
+        "contacts": 1,
+        "unmatched": 0,
+        "sampled_slots": {
+          "74": 2
+        },
+        "preferred_samples": 0,
+        "sampled_releases": 2
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        76,
+        79,
+        73
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        850,
+        750,
+        800
+      ],
+      "peak_meters": [
+        619,
+        619,
+        619
+      ],
+      "last_meters": [
+        619,
+        619,
+        619,
+        850,
+        750,
+        800
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "8ac44e1f3d8eef6efc3dab0b6df12e784428ee67b848e26a03427a2cc43918f8",
+      "max_sample_gap": 0.625,
+      "style_events": {
+        "art_charge": 1,
+        "follow_up": 1,
+        "follow_up_contacts": 1
+      },
+      "technique_inputs": {
+        "approach": 3,
+        "riposte input": 1
+      },
+      "lead_samples": 0,
+      "draws": {
+        "starts": 4,
+        "releases": 2,
+        "contact_window_drops": [
+          61
+        ],
+        "sampled_draws": 4,
+        "reaction_interruptions": 2,
+        "unresolved": 0,
+        "timed_releases": 2,
+        "median_draw_s": 4.812,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 1,
+      "pose_count": 2,
+      "boot_cm": 0,
+      "tip_cm": 0.00055
+    },
+    {
+      "tag": "great_26_3_NewControl3-807-1",
+      "quest": 807,
+      "monster": "Rathian",
+      "policy": "control-1",
+      "style": 3,
+      "style_name": "Adept",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 181.813,
+        "hp_start": 4500,
+        "hp_end": 4500,
+        "damage": 134,
+        "recovery": 134,
+        "hp_per_minute": 44.2,
+        "hunter_lost": 302,
+        "hunter_loss_per_minute": 99.7,
+        "faints": 3,
+        "large_heals": 0,
+        "apart_seconds": 70.49,
+        "simultaneous_ko": false
+      },
+      "net_hp": 0,
+      "low_hp_in_area_s": 20.55,
+      "confirmed_drinks": 0,
+      "ammo": {
+        "releases": 1,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 1,
+        "hit_releases": 1,
+        "contacts": 1,
+        "unmatched": 0,
+        "sampled_slots": {
+          "74": 1
+        },
+        "preferred_samples": 0,
+        "sampled_releases": 1
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": null,
+      "recorder": "57855043a6206b8dcf3f29b602abb88d9e7127606a44b084ace660b2d2be62df",
+      "max_sample_gap": 0.39,
+      "style_events": {
+        "evade_samples": 0,
+        "counter_shot": 0
+      },
+      "technique_inputs": {},
+      "lead_samples": 0,
+      "draws": {
+        "starts": 1,
+        "releases": 1,
+        "contact_window_drops": [
+          134
+        ],
+        "sampled_draws": 1,
+        "reaction_interruptions": 0,
+        "unresolved": 0,
+        "timed_releases": 1,
+        "median_draw_s": 4.875,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 1,
+      "pose_count": 1,
+      "boot_cm": 0,
+      "tip_cm": 0.00025
+    },
+    {
+      "tag": "great_26_3_NewControl3-1002-1",
+      "quest": 1002,
+      "monster": "Diablos",
+      "policy": "control-1",
+      "style": 3,
+      "style_name": "Adept",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 249.281,
+        "hp_start": 5445,
+        "hp_end": 5445,
+        "damage": 0,
+        "recovery": 0,
+        "hp_per_minute": 0.0,
+        "hunter_lost": 318,
+        "hunter_loss_per_minute": 76.5,
+        "faints": 3,
+        "large_heals": 0,
+        "apart_seconds": 130.59,
+        "simultaneous_ko": false
+      },
+      "net_hp": 0,
+      "low_hp_in_area_s": 19.7,
+      "confirmed_drinks": 0,
+      "ammo": {
+        "releases": 0,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 0,
+        "contacts": 0,
+        "unmatched": 0,
+        "sampled_slots": {},
+        "preferred_samples": 0,
+        "sampled_releases": 0
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": null,
+      "recorder": "57855043a6206b8dcf3f29b602abb88d9e7127606a44b084ace660b2d2be62df",
+      "max_sample_gap": 2.829,
+      "style_events": {
+        "evade_samples": 0,
+        "counter_shot": 0
+      },
+      "technique_inputs": {},
+      "lead_samples": 0,
+      "draws": {
+        "starts": 0,
+        "releases": 0,
+        "contact_window_drops": [],
+        "sampled_draws": 0,
+        "reaction_interruptions": 0,
+        "unresolved": 0,
+        "timed_releases": 0,
+        "median_draw_s": null,
+        "max_planted_drift_cm": null
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 0,
+      "pose_count": 0,
+      "boot_cm": null,
+      "tip_cm": null
+    },
+    {
+      "tag": "great_26_3_NewControl3-1006-1",
+      "quest": 1006,
+      "monster": "Rajang",
+      "policy": "control-1",
+      "style": 3,
+      "style_name": "Adept",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 316.125,
+        "hp_start": 5310,
+        "hp_end": 5310,
+        "damage": 0,
+        "recovery": 0,
+        "hp_per_minute": 0.0,
+        "hunter_lost": 316,
+        "hunter_loss_per_minute": 60.0,
+        "faints": 3,
+        "large_heals": 0,
+        "apart_seconds": 165.69,
+        "simultaneous_ko": false
+      },
+      "net_hp": 0,
+      "low_hp_in_area_s": 3.92,
+      "confirmed_drinks": 0,
+      "ammo": {
+        "releases": 1,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 0,
+        "contacts": 0,
+        "unmatched": 0,
+        "sampled_slots": {
+          "0": 1
+        },
+        "preferred_samples": 1,
+        "sampled_releases": 1
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": null,
+      "recorder": "57855043a6206b8dcf3f29b602abb88d9e7127606a44b084ace660b2d2be62df",
+      "max_sample_gap": 3.188,
+      "style_events": {
+        "evade_samples": 2,
+        "counter_shot": 0
+      },
+      "technique_inputs": {},
+      "lead_samples": 0,
+      "draws": {
+        "starts": 1,
+        "releases": 1,
+        "contact_window_drops": [],
+        "sampled_draws": 1,
+        "reaction_interruptions": 0,
+        "unresolved": 0,
+        "timed_releases": 1,
+        "median_draw_s": 4.797,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 0,
+      "pose_count": 1,
+      "boot_cm": 0,
+      "tip_cm": 0.00049
+    },
+    {
+      "tag": "great_26_3_NewField3-807-1",
+      "quest": 807,
+      "monster": "Rathian",
+      "policy": "field-1",
+      "style": 3,
+      "style_name": "Adept",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 235.328,
+        "hp_start": 4500,
+        "hp_end": 4093,
+        "damage": 474,
+        "recovery": 67,
+        "hp_per_minute": 120.9,
+        "hunter_lost": 371,
+        "hunter_loss_per_minute": 94.6,
+        "faints": 3,
+        "large_heals": 1,
+        "apart_seconds": 67.94,
+        "simultaneous_ko": false
+      },
+      "net_hp": 407,
+      "low_hp_in_area_s": 31.64,
+      "confirmed_drinks": 1,
+      "ammo": {
+        "releases": 6,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 3,
+        "contacts": 3,
+        "unmatched": 0,
+        "sampled_slots": {
+          "0": 6
+        },
+        "preferred_samples": 6,
+        "sampled_releases": 6
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        76,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        850,
+        0,
+        0
+      ],
+      "peak_meters": [
+        633,
+        0,
+        0
+      ],
+      "last_meters": [
+        633,
+        0,
+        0,
+        850,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "8ac44e1f3d8eef6efc3dab0b6df12e784428ee67b848e26a03427a2cc43918f8",
+      "max_sample_gap": 0.328,
+      "style_events": {
+        "evade_samples": 1,
+        "counter_shot": 0
+      },
+      "technique_inputs": {
+        "opportunity": 1
+      },
+      "lead_samples": 5,
+      "draws": {
+        "starts": 8,
+        "releases": 6,
+        "contact_window_drops": [
+          152,
+          152,
+          152
+        ],
+        "sampled_draws": 8,
+        "reaction_interruptions": 2,
+        "unresolved": 0,
+        "timed_releases": 6,
+        "median_draw_s": 4.797,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [
+        [
+          194.0,
+          "opportunity",
+          1
+        ]
+      ],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 4,
+      "pose_count": 6,
+      "boot_cm": 0,
+      "tip_cm": 0.0005
+    },
+    {
+      "tag": "great_26_3_NewField3-1002-1",
+      "quest": 1002,
+      "monster": "Diablos",
+      "policy": "field-1",
+      "style": 3,
+      "style_name": "Adept",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 306.156,
+        "hp_start": 5445,
+        "hp_end": 5445,
+        "damage": 0,
+        "recovery": 0,
+        "hp_per_minute": 0.0,
+        "hunter_lost": 477,
+        "hunter_loss_per_minute": 93.5,
+        "faints": 3,
+        "large_heals": 3,
+        "apart_seconds": 156.5,
+        "simultaneous_ko": false
+      },
+      "net_hp": 0,
+      "low_hp_in_area_s": 51.72,
+      "confirmed_drinks": 3,
+      "ammo": {
+        "releases": 0,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 0,
+        "contacts": 0,
+        "unmatched": 0,
+        "sampled_slots": {},
+        "preferred_samples": 0,
+        "sampled_releases": 0
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        76,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        850,
+        0,
+        0
+      ],
+      "peak_meters": [
+        65,
+        0,
+        0
+      ],
+      "last_meters": [
+        65,
+        0,
+        0,
+        850,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "8ac44e1f3d8eef6efc3dab0b6df12e784428ee67b848e26a03427a2cc43918f8",
+      "max_sample_gap": 0.343,
+      "style_events": {
+        "evade_samples": 1,
+        "counter_shot": 0
+      },
+      "technique_inputs": {
+        "opportunity": 1
+      },
+      "lead_samples": 0,
+      "draws": {
+        "starts": 0,
+        "releases": 0,
+        "contact_window_drops": [],
+        "sampled_draws": 0,
+        "reaction_interruptions": 0,
+        "unresolved": 0,
+        "timed_releases": 0,
+        "median_draw_s": null,
+        "max_planted_drift_cm": null
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [
+        [
+          134.11,
+          "opportunity",
+          1
+        ]
+      ],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 0,
+      "pose_count": 0,
+      "boot_cm": null,
+      "tip_cm": null
+    },
+    {
+      "tag": "great_26_3_NewField3-1006-1",
+      "quest": 1006,
+      "monster": "Rajang",
+      "policy": "field-1",
+      "style": 3,
+      "style_name": "Adept",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 344.187,
+        "hp_start": 5445,
+        "hp_end": 5305,
+        "damage": 140,
+        "recovery": 0,
+        "hp_per_minute": 24.4,
+        "hunter_lost": 790,
+        "hunter_loss_per_minute": 137.7,
+        "faints": 3,
+        "large_heals": 9,
+        "apart_seconds": 141.3,
+        "simultaneous_ko": false
+      },
+      "net_hp": 140,
+      "low_hp_in_area_s": 60.36,
+      "confirmed_drinks": 9,
+      "ammo": {
+        "releases": 3,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 1,
+        "contacts": 1,
+        "unmatched": 0,
+        "sampled_slots": {
+          "0": 3
+        },
+        "preferred_samples": 3,
+        "sampled_releases": 3
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        76,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        850,
+        0,
+        0
+      ],
+      "peak_meters": [
+        260,
+        0,
+        0
+      ],
+      "last_meters": [
+        260,
+        0,
+        0,
+        850,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "8ac44e1f3d8eef6efc3dab0b6df12e784428ee67b848e26a03427a2cc43918f8",
+      "max_sample_gap": 0.343,
+      "style_events": {
+        "evade_samples": 1,
+        "counter_shot": 0
+      },
+      "technique_inputs": {
+        "opportunity": 1,
+        "low health opening": 1,
+        "approach": 2
+      },
+      "lead_samples": 2,
+      "draws": {
+        "starts": 3,
+        "releases": 3,
+        "contact_window_drops": [],
+        "sampled_draws": 3,
+        "reaction_interruptions": 0,
+        "unresolved": 0,
+        "timed_releases": 3,
+        "median_draw_s": 4.829,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [
+        [
+          152.74,
+          "opportunity",
+          1
+        ]
+      ],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 2,
+      "pose_count": 3,
+      "boot_cm": 0,
+      "tip_cm": 0.00109
+    },
+    {
+      "tag": "great_26_3_NewControl0-807-1",
+      "quest": 807,
+      "monster": "Rathian",
+      "policy": "control-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 268.235,
+        "hp_start": 4500,
+        "hp_end": 4099,
+        "damage": 401,
+        "recovery": 0,
+        "hp_per_minute": 89.7,
+        "hunter_lost": 348,
+        "hunter_loss_per_minute": 77.8,
+        "faints": 3,
+        "large_heals": 0,
+        "apart_seconds": 75.97,
+        "simultaneous_ko": false
+      },
+      "net_hp": 401,
+      "low_hp_in_area_s": 31.47,
+      "confirmed_drinks": 0,
+      "ammo": {
+        "releases": 5,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 2,
+        "hit_releases": 2,
+        "contacts": 2,
+        "unmatched": 1,
+        "sampled_slots": {
+          "74": 2,
+          "0": 4
+        },
+        "preferred_samples": 4,
+        "sampled_releases": 6
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": null,
+      "recorder": "8ac44e1f3d8eef6efc3dab0b6df12e784428ee67b848e26a03427a2cc43918f8",
+      "max_sample_gap": 0.281,
+      "style_events": {
+        "steady": 4
+      },
+      "technique_inputs": {},
+      "lead_samples": 0,
+      "draws": {
+        "starts": 7,
+        "releases": 5,
+        "contact_window_drops": [
+          155,
+          134,
+          112
+        ],
+        "sampled_draws": 7,
+        "reaction_interruptions": 2,
+        "unresolved": 0,
+        "timed_releases": 5,
+        "median_draw_s": 5.875,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 3,
+      "pose_count": 5,
+      "boot_cm": 0,
+      "tip_cm": 0.00025
+    },
+    {
+      "tag": "great_26_3_NewControl0-1002-1",
+      "quest": 1002,
+      "monster": "Diablos",
+      "policy": "control-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 214.125,
+        "hp_start": 5310,
+        "hp_end": 5310,
+        "damage": 0,
+        "recovery": 0,
+        "hp_per_minute": 0.0,
+        "hunter_lost": 319,
+        "hunter_loss_per_minute": 89.4,
+        "faints": 3,
+        "large_heals": 0,
+        "apart_seconds": 127.05,
+        "simultaneous_ko": false
+      },
+      "net_hp": 0,
+      "low_hp_in_area_s": 0,
+      "confirmed_drinks": 0,
+      "ammo": {
+        "releases": 0,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 0,
+        "contacts": 0,
+        "unmatched": 0,
+        "sampled_slots": {},
+        "preferred_samples": 0,
+        "sampled_releases": 0
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": null,
+      "recorder": "8ac44e1f3d8eef6efc3dab0b6df12e784428ee67b848e26a03427a2cc43918f8",
+      "max_sample_gap": 0.188,
+      "style_events": {
+        "steady": 0
+      },
+      "technique_inputs": {},
+      "lead_samples": 0,
+      "draws": {
+        "starts": 0,
+        "releases": 0,
+        "contact_window_drops": [],
+        "sampled_draws": 0,
+        "reaction_interruptions": 0,
+        "unresolved": 0,
+        "timed_releases": 0,
+        "median_draw_s": null,
+        "max_planted_drift_cm": null
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 0,
+      "pose_count": 0,
+      "boot_cm": null,
+      "tip_cm": null
+    },
+    {
+      "tag": "great_26_3_NewControl0-1006-1",
+      "quest": 1006,
+      "monster": "Rajang",
+      "policy": "control-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 241.032,
+        "hp_start": 5445,
+        "hp_end": 5445,
+        "damage": 0,
+        "recovery": 0,
+        "hp_per_minute": 0.0,
+        "hunter_lost": 322,
+        "hunter_loss_per_minute": 80.2,
+        "faints": 3,
+        "large_heals": 0,
+        "apart_seconds": 126.45,
+        "simultaneous_ko": false
+      },
+      "net_hp": 0,
+      "low_hp_in_area_s": 30.14,
+      "confirmed_drinks": 0,
+      "ammo": {
+        "releases": 0,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 0,
+        "contacts": 0,
+        "unmatched": 0,
+        "sampled_slots": {},
+        "preferred_samples": 0,
+        "sampled_releases": 0
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": null,
+      "recorder": "8ac44e1f3d8eef6efc3dab0b6df12e784428ee67b848e26a03427a2cc43918f8",
+      "max_sample_gap": 0.281,
+      "style_events": {
+        "steady": 1
+      },
+      "technique_inputs": {},
+      "lead_samples": 0,
+      "draws": {
+        "starts": 1,
+        "releases": 0,
+        "contact_window_drops": [],
+        "sampled_draws": 1,
+        "reaction_interruptions": 1,
+        "unresolved": 0,
+        "timed_releases": 0,
+        "median_draw_s": null,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 0,
+      "pose_count": 0,
+      "boot_cm": null,
+      "tip_cm": null
+    },
+    {
+      "tag": "great_26_3_NewField0-807-1",
+      "quest": 807,
+      "monster": "Rathian",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 307.281,
+        "hp_start": 4365,
+        "hp_end": 3871,
+        "damage": 624,
+        "recovery": 130,
+        "hp_per_minute": 121.8,
+        "hunter_lost": 541,
+        "hunter_loss_per_minute": 105.6,
+        "faints": 3,
+        "large_heals": 4,
+        "apart_seconds": 86.53,
+        "simultaneous_ko": false
+      },
+      "net_hp": 494,
+      "low_hp_in_area_s": 61.31,
+      "confirmed_drinks": 4,
+      "ammo": {
+        "releases": 5,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 5,
+        "contacts": 11,
+        "unmatched": 0,
+        "sampled_slots": {
+          "0": 7
+        },
+        "preferred_samples": 7,
+        "sampled_releases": 7
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        76,
+        79,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        850,
+        750,
+        0
+      ],
+      "peak_meters": [
+        850,
+        750,
+        0
+      ],
+      "last_meters": [
+        12,
+        750,
+        0,
+        850,
+        750,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "07e21da35f05c0599b92f1772c0fae9c2f253ed897189028a2bc0d7697e4d99e",
+      "max_sample_gap": 0.25,
+      "style_events": {
+        "steady": 3
+      },
+      "technique_inputs": {
+        "art input": 1
+      },
+      "lead_samples": 0,
+      "draws": {
+        "starts": 7,
+        "releases": 5,
+        "contact_window_drops": [
+          112,
+          61,
+          54,
+          54,
+          61,
+          54,
+          68,
+          22,
+          36,
+          36,
+          36
+        ],
+        "sampled_draws": 7,
+        "reaction_interruptions": 2,
+        "unresolved": 0,
+        "timed_releases": 5,
+        "median_draw_s": 5.703,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        1,
+        0
+      ],
+      "counter_windows": [],
+      "art_inputs": [
+        [
+          268.14,
+          "art input",
+          "UP"
+        ]
+      ],
+      "ability_events": [
+        [
+          268.469,
+          "art",
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          3954,
+          [
+            0,
+            750,
+            0
+          ]
+        ],
+        [
+          273.282,
+          "art",
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          3871,
+          [
+            12,
+            750,
+            0
+          ]
+        ],
+        [
+          273.282,
+          "nearby HP drop",
+          68,
+          130
+        ],
+        [
+          273.344,
+          "art",
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            2,
+            0
+          ],
+          3849,
+          [
+            12,
+            750,
+            0
+          ]
+        ],
+        [
+          273.344,
+          "nearby HP drop",
+          22,
+          70
+        ],
+        [
+          273.422,
+          "art",
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            3,
+            0
+          ],
+          3813,
+          [
+            12,
+            750,
+            0
+          ]
+        ],
+        [
+          273.422,
+          "nearby HP drop",
+          36,
+          70
+        ],
+        [
+          273.485,
+          "art",
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            4,
+            0
+          ],
+          3777,
+          [
+            12,
+            750,
+            0
+          ]
+        ],
+        [
+          273.485,
+          "nearby HP drop",
+          36,
+          70
+        ],
+        [
+          273.547,
+          "art",
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            5,
+            0
+          ],
+          3741,
+          [
+            12,
+            750,
+            0
+          ]
+        ],
+        [
+          273.547,
+          "nearby HP drop",
+          36,
+          70
+        ]
+      ],
+      "art_released": [
+        0,
+        1,
+        0
+      ],
+      "art_contacts": [
+        0,
+        5,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 1,
+      "pose_count": 5,
+      "boot_cm": 0,
+      "tip_cm": 0.00027
+    },
+    {
+      "tag": "great_26_3_NewField0-1002-1",
+      "quest": 1002,
+      "monster": "Diablos",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 242.782,
+        "hp_start": 5445,
+        "hp_end": 5445,
+        "damage": 0,
+        "recovery": 0,
+        "hp_per_minute": 0.0,
+        "hunter_lost": 372,
+        "hunter_loss_per_minute": 91.9,
+        "faints": 3,
+        "large_heals": 1,
+        "apart_seconds": 127.41,
+        "simultaneous_ko": false
+      },
+      "net_hp": 0,
+      "low_hp_in_area_s": 22.34,
+      "confirmed_drinks": 1,
+      "ammo": {
+        "releases": 0,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 0,
+        "contacts": 0,
+        "unmatched": 0,
+        "sampled_slots": {},
+        "preferred_samples": 0,
+        "sampled_releases": 0
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        76,
+        79,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        850,
+        750,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        850,
+        750,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "07e21da35f05c0599b92f1772c0fae9c2f253ed897189028a2bc0d7697e4d99e",
+      "max_sample_gap": 0.25,
+      "style_events": {
+        "steady": 0
+      },
+      "technique_inputs": {
+        "approach": 3
+      },
+      "lead_samples": 0,
+      "draws": {
+        "starts": 2,
+        "releases": 0,
+        "contact_window_drops": [],
+        "sampled_draws": 2,
+        "reaction_interruptions": 1,
+        "unresolved": 1,
+        "timed_releases": 0,
+        "median_draw_s": null,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 0,
+      "pose_count": 0,
+      "boot_cm": null,
+      "tip_cm": null
+    },
+    {
+      "tag": "great_26_3_NewField0-1006-1",
+      "quest": 1006,
+      "monster": "Rajang",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 249.688,
+        "hp_start": 5310,
+        "hp_end": 5310,
+        "damage": 0,
+        "recovery": 0,
+        "hp_per_minute": 0.0,
+        "hunter_lost": 418,
+        "hunter_loss_per_minute": 100.4,
+        "faints": 3,
+        "large_heals": 2,
+        "apart_seconds": 127.95,
+        "simultaneous_ko": false
+      },
+      "net_hp": 0,
+      "low_hp_in_area_s": 17.81,
+      "confirmed_drinks": 2,
+      "ammo": {
+        "releases": 0,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 0,
+        "contacts": 0,
+        "unmatched": 0,
+        "sampled_slots": {},
+        "preferred_samples": 0,
+        "sampled_releases": 0
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        76,
+        79,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        850,
+        750,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        850,
+        750,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "07e21da35f05c0599b92f1772c0fae9c2f253ed897189028a2bc0d7697e4d99e",
+      "max_sample_gap": 0.188,
+      "style_events": {
+        "steady": 0
+      },
+      "technique_inputs": {
+        "approach": 1
+      },
+      "lead_samples": 0,
+      "draws": {
+        "starts": 1,
+        "releases": 0,
+        "contact_window_drops": [],
+        "sampled_draws": 1,
+        "reaction_interruptions": 1,
+        "unresolved": 0,
+        "timed_releases": 0,
+        "median_draw_s": null,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 0,
+      "pose_count": 0,
+      "boot_cm": null,
+      "tip_cm": null
+    },
+    {
+      "tag": "great_26_3_NewField2-807-1",
+      "quest": 807,
+      "monster": "Rathian",
+      "policy": "field-1",
+      "style": 2,
+      "style_name": "Aerial",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 195.047,
+        "hp_start": 4365,
+        "hp_end": 3968,
+        "damage": 397,
+        "recovery": 0,
+        "hp_per_minute": 122.1,
+        "hunter_lost": 321,
+        "hunter_loss_per_minute": 98.7,
+        "faints": 3,
+        "large_heals": 0,
+        "apart_seconds": 66.5,
+        "simultaneous_ko": false
+      },
+      "net_hp": 397,
+      "low_hp_in_area_s": 23.69,
+      "confirmed_drinks": 0,
+      "ammo": {
+        "releases": 2,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 2,
+        "contacts": 2,
+        "unmatched": 0,
+        "sampled_slots": {
+          "0": 2
+        },
+        "preferred_samples": 2,
+        "sampled_releases": 2
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        76,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        850,
+        0,
+        0
+      ],
+      "peak_meters": [
+        497,
+        0,
+        0
+      ],
+      "last_meters": [
+        497,
+        0,
+        0,
+        850,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "07e21da35f05c0599b92f1772c0fae9c2f253ed897189028a2bc0d7697e4d99e",
+      "max_sample_gap": 0.156,
+      "style_events": {
+        "manual_vault_requests": 0,
+        "air_strikes": 2,
+        "jump_contacts": 0
+      },
+      "technique_inputs": {
+        "opportunity": 2,
+        "counter input": 1,
+        "replant": 1,
+        "low health opening": 1
+      },
+      "lead_samples": 0,
+      "draws": {
+        "starts": 5,
+        "releases": 2,
+        "contact_window_drops": [
+          152,
+          184
+        ],
+        "sampled_draws": 5,
+        "reaction_interruptions": 3,
+        "unresolved": 0,
+        "timed_releases": 2,
+        "median_draw_s": 3.461,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [
+        [
+          39.64,
+          "opportunity",
+          1
+        ],
+        [
+          42.22,
+          "counter input",
+          1
+        ],
+        [
+          42.45,
+          "replant",
+          3
+        ],
+        [
+          45.36,
+          "opportunity",
+          2
+        ]
+      ],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 2,
+      "pose_count": 2,
+      "boot_cm": 0,
+      "tip_cm": 0.00018
+    },
+    {
+      "tag": "great_26_3_NewField4-1002-1",
+      "quest": 1002,
+      "monster": "Diablos",
+      "policy": "field-1",
+      "style": 4,
+      "style_name": "Alchemy",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 273.032,
+        "hp_start": 5310,
+        "hp_end": 5290,
+        "damage": 20,
+        "recovery": 0,
+        "hp_per_minute": 4.4,
+        "hunter_lost": 344,
+        "hunter_loss_per_minute": 75.6,
+        "faints": 3,
+        "large_heals": 0,
+        "apart_seconds": 134.84,
+        "simultaneous_ko": false
+      },
+      "net_hp": 20,
+      "low_hp_in_area_s": 40.89,
+      "confirmed_drinks": 0,
+      "ammo": {
+        "releases": 2,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 1,
+        "contacts": 1,
+        "unmatched": 0,
+        "sampled_slots": {
+          "0": 2
+        },
+        "preferred_samples": 2,
+        "sampled_releases": 2
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        76,
+        79,
+        73
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        850,
+        750,
+        800
+      ],
+      "peak_meters": [
+        195,
+        195,
+        195
+      ],
+      "last_meters": [
+        195,
+        195,
+        195,
+        850,
+        750,
+        800
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "07e21da35f05c0599b92f1772c0fae9c2f253ed897189028a2bc0d7697e4d99e",
+      "max_sample_gap": 0.359,
+      "style_events": {
+        "brewed": 0,
+        "loaded": 0,
+        "support_activations": 0,
+        "refunds": 0
+      },
+      "technique_inputs": {
+        "approach": 2,
+        "low health opening": 1
+      },
+      "lead_samples": 4,
+      "draws": {
+        "starts": 4,
+        "releases": 2,
+        "contact_window_drops": [
+          17
+        ],
+        "sampled_draws": 4,
+        "reaction_interruptions": 2,
+        "unresolved": 0,
+        "timed_releases": 2,
+        "median_draw_s": 4.789,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 0,
+      "pose_count": 2,
+      "boot_cm": 0,
+      "tip_cm": 0.00055
+    },
+    {
+      "tag": "great_26_3_NewField5-1006-1",
+      "quest": 1006,
+      "monster": "Rajang",
+      "policy": "field-1",
+      "style": 5,
+      "style_name": "Valor",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 234.891,
+        "hp_start": 5445,
+        "hp_end": 5080,
+        "damage": 365,
+        "recovery": 0,
+        "hp_per_minute": 93.2,
+        "hunter_lost": 323,
+        "hunter_loss_per_minute": 82.5,
+        "faints": 3,
+        "large_heals": 0,
+        "apart_seconds": 127.2,
+        "simultaneous_ko": false
+      },
+      "net_hp": 365,
+      "low_hp_in_area_s": 27.58,
+      "confirmed_drinks": 0,
+      "ammo": {
+        "releases": 4,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 3,
+        "contacts": 3,
+        "unmatched": 0,
+        "sampled_slots": {
+          "0": 4
+        },
+        "preferred_samples": 4,
+        "sampled_releases": 4
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        76,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        850,
+        0,
+        0
+      ],
+      "peak_meters": [
+        565,
+        0,
+        0
+      ],
+      "last_meters": [
+        565,
+        0,
+        0,
+        850,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "07e21da35f05c0599b92f1772c0fae9c2f253ed897189028a2bc0d7697e4d99e",
+      "max_sample_gap": 0.219,
+      "style_events": {
+        "stance": 3,
+        "primed": 1,
+        "counter_shot": 1
+      },
+      "technique_inputs": {
+        "low health opening": 1,
+        "opportunity": 1,
+        "counter input": 1,
+        "replant": 1,
+        "approach": 1
+      },
+      "lead_samples": 1,
+      "draws": {
+        "starts": 5,
+        "releases": 4,
+        "contact_window_drops": [
+          130,
+          105,
+          130
+        ],
+        "sampled_draws": 5,
+        "reaction_interruptions": 1,
+        "unresolved": 0,
+        "timed_releases": 4,
+        "median_draw_s": 4.79,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [
+        [
+          132.44,
+          "opportunity",
+          1
+        ],
+        [
+          133.17,
+          "counter input",
+          1
+        ],
+        [
+          133.42,
+          "replant",
+          3
+        ]
+      ],
+      "art_inputs": [],
+      "ability_events": [
+        [
+          135.531,
+          "counter",
+          2,
+          5315
+        ],
+        [
+          135.703,
+          "nearby HP drop",
+          105,
+          180
+        ]
+      ],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 2,
+      "pose_count": 4,
+      "boot_cm": 0,
+      "tip_cm": 0.00098
+    },
+    {
+      "tag": "bow_17_7_NewFieldPower0-807-1",
+      "quest": 807,
+      "monster": "Rathian",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 17,
+      "weapon": "Bow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 202.203,
+        "hp_start": 4365,
+        "hp_end": 4365,
+        "damage": 56,
+        "recovery": 56,
+        "hp_per_minute": 16.6,
+        "hunter_lost": 308,
+        "hunter_loss_per_minute": 91.4,
+        "faints": 3,
+        "large_heals": 0,
+        "apart_seconds": 75.72,
+        "simultaneous_ko": false
+      },
+      "net_hp": 0,
+      "low_hp_in_area_s": 28.0,
+      "confirmed_drinks": 0,
+      "ammo": {
+        "releases": 2,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 2,
+        "contacts": 4,
+        "unmatched": 0,
+        "sampled_slots": {
+          "1": 2
+        },
+        "preferred_samples": 2,
+        "sampled_releases": 2
+      },
+      "attack": [
+        195,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "902db6c5425aaccf56e2fab818ba8107072634039b96419ef1d85b198995c240",
+      "max_sample_gap": 0.141
+    },
+    {
+      "tag": "hbg_11_7_NewField0-1002-1",
+      "quest": 1002,
+      "monster": "Diablos",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 11,
+      "weapon": "Heavy Bowgun",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 235.641,
+        "hp_start": 5445,
+        "hp_end": 5445,
+        "damage": 0,
+        "recovery": 0,
+        "hp_per_minute": 0.0,
+        "hunter_lost": 316,
+        "hunter_loss_per_minute": 80.5,
+        "faints": 3,
+        "large_heals": 0,
+        "apart_seconds": 126.38,
+        "simultaneous_ko": false
+      },
+      "net_hp": 0,
+      "low_hp_in_area_s": 20.41,
+      "confirmed_drinks": 0,
+      "ammo": {
+        "releases": 1,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 0,
+        "contacts": 0,
+        "unmatched": 0,
+        "sampled_slots": {
+          "1": 1
+        },
+        "preferred_samples": 1,
+        "sampled_releases": 1
+      },
+      "attack": [
+        195,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "07e21da35f05c0599b92f1772c0fae9c2f253ed897189028a2bc0d7697e4d99e",
+      "max_sample_gap": 0.156
+    },
+    {
+      "tag": "lbg_13_7_NewField0-1006-1",
+      "quest": 1006,
+      "monster": "Rajang",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 13,
+      "weapon": "Light Bowgun",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 234.109,
+        "hp_start": 5310,
+        "hp_end": 5167,
+        "damage": 143,
+        "recovery": 0,
+        "hp_per_minute": 36.6,
+        "hunter_lost": 368,
+        "hunter_loss_per_minute": 94.3,
+        "faints": 3,
+        "large_heals": 1,
+        "apart_seconds": 125.88,
+        "simultaneous_ko": false
+      },
+      "net_hp": 143,
+      "low_hp_in_area_s": 14.13,
+      "confirmed_drinks": 1,
+      "ammo": {
+        "releases": 8,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 6,
+        "contacts": 6,
+        "unmatched": 0,
+        "sampled_slots": {
+          "1": 8
+        },
+        "preferred_samples": 8,
+        "sampled_releases": 8
+      },
+      "attack": [
+        205,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "07e21da35f05c0599b92f1772c0fae9c2f253ed897189028a2bc0d7697e4d99e",
+      "max_sample_gap": 0.156
+    },
+    {
+      "tag": "great_26_3_NewField2-1002-1",
+      "quest": 1002,
+      "monster": "Diablos",
+      "policy": "field-1",
+      "style": 2,
+      "style_name": "Aerial",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 245.375,
+        "hp_start": 5445,
+        "hp_end": 5421,
+        "damage": 24,
+        "recovery": 0,
+        "hp_per_minute": 5.9,
+        "hunter_lost": 370,
+        "hunter_loss_per_minute": 90.5,
+        "faints": 3,
+        "large_heals": 1,
+        "apart_seconds": 128.84,
+        "simultaneous_ko": false
+      },
+      "net_hp": 24,
+      "low_hp_in_area_s": 16.31,
+      "confirmed_drinks": 1,
+      "ammo": {
+        "releases": 0,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 0,
+        "contacts": 0,
+        "unmatched": 0,
+        "sampled_slots": {},
+        "preferred_samples": 0,
+        "sampled_releases": 0
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        76,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        850,
+        0,
+        0
+      ],
+      "peak_meters": [
+        78,
+        0,
+        0
+      ],
+      "last_meters": [
+        78,
+        0,
+        0,
+        850,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "902db6c5425aaccf56e2fab818ba8107072634039b96419ef1d85b198995c240",
+      "max_sample_gap": 0.171,
+      "style_events": {
+        "manual_vault_requests": 0,
+        "air_strikes": 2,
+        "jump_contacts": 0
+      },
+      "technique_inputs": {
+        "opportunity": 2,
+        "approach": 2
+      },
+      "lead_samples": 0,
+      "draws": {
+        "starts": 1,
+        "releases": 0,
+        "contact_window_drops": [],
+        "sampled_draws": 1,
+        "reaction_interruptions": 1,
+        "unresolved": 0,
+        "timed_releases": 0,
+        "median_draw_s": null,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [
+        [
+          16.7,
+          "opportunity",
+          1
+        ],
+        [
+          138.77,
+          "opportunity",
+          2
+        ]
+      ],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 0,
+      "pose_count": 0,
+      "boot_cm": null,
+      "tip_cm": null
+    },
+    {
+      "tag": "great_26_3_NewField4-1006-1",
+      "quest": 1006,
+      "monster": "Rajang",
+      "policy": "field-1",
+      "style": 4,
+      "style_name": "Alchemy",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 310.625,
+        "hp_start": 5445,
+        "hp_end": 5438,
+        "damage": 7,
+        "recovery": 0,
+        "hp_per_minute": 1.4,
+        "hunter_lost": 345,
+        "hunter_loss_per_minute": 66.6,
+        "faints": 3,
+        "large_heals": 0,
+        "apart_seconds": 158.92,
+        "simultaneous_ko": false
+      },
+      "net_hp": 7,
+      "low_hp_in_area_s": 10.95,
+      "confirmed_drinks": 0,
+      "ammo": {
+        "releases": 3,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 0,
+        "contacts": 0,
+        "unmatched": 0,
+        "sampled_slots": {
+          "0": 3
+        },
+        "preferred_samples": 3,
+        "sampled_releases": 3
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        76,
+        79,
+        73
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        850,
+        750,
+        800
+      ],
+      "peak_meters": [
+        12,
+        12,
+        12
+      ],
+      "last_meters": [
+        12,
+        12,
+        12,
+        850,
+        750,
+        800
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "902db6c5425aaccf56e2fab818ba8107072634039b96419ef1d85b198995c240",
+      "max_sample_gap": 0.141,
+      "style_events": {
+        "brewed": 0,
+        "loaded": 0,
+        "support_activations": 0,
+        "refunds": 0
+      },
+      "technique_inputs": {
+        "approach": 4
+      },
+      "lead_samples": 0,
+      "draws": {
+        "starts": 5,
+        "releases": 3,
+        "contact_window_drops": [],
+        "sampled_draws": 5,
+        "reaction_interruptions": 2,
+        "unresolved": 0,
+        "timed_releases": 3,
+        "median_draw_s": 4.813,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 0,
+      "pose_count": 3,
+      "boot_cm": 0,
+      "tip_cm": 0.00098
+    },
+    {
+      "tag": "great_26_3_NewField5-807-1",
+      "quest": 807,
+      "monster": "Rathian",
+      "policy": "field-1",
+      "style": 5,
+      "style_name": "Valor",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 277.86,
+        "hp_start": 4230,
+        "hp_end": 4206,
+        "damage": 213,
+        "recovery": 189,
+        "hp_per_minute": 46.0,
+        "hunter_lost": 515,
+        "hunter_loss_per_minute": 111.2,
+        "faints": 3,
+        "large_heals": 4,
+        "apart_seconds": 88.25,
+        "simultaneous_ko": false
+      },
+      "net_hp": 24,
+      "low_hp_in_area_s": 19.59,
+      "confirmed_drinks": 4,
+      "ammo": {
+        "releases": 4,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 2,
+        "contacts": 2,
+        "unmatched": 0,
+        "sampled_slots": {
+          "0": 4
+        },
+        "preferred_samples": 4,
+        "sampled_releases": 4
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        76,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        850,
+        0,
+        0
+      ],
+      "peak_meters": [
+        378,
+        0,
+        0
+      ],
+      "last_meters": [
+        378,
+        0,
+        0,
+        850,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "902db6c5425aaccf56e2fab818ba8107072634039b96419ef1d85b198995c240",
+      "max_sample_gap": 0.172,
+      "style_events": {
+        "stance": 4,
+        "primed": 2,
+        "counter_shot": 0
+      },
+      "technique_inputs": {
+        "low health opening": 1,
+        "opportunity": 2,
+        "counter input": 1,
+        "replant": 1
+      },
+      "lead_samples": 0,
+      "draws": {
+        "starts": 6,
+        "releases": 4,
+        "contact_window_drops": [
+          54,
+          152
+        ],
+        "sampled_draws": 6,
+        "reaction_interruptions": 2,
+        "unresolved": 0,
+        "timed_releases": 4,
+        "median_draw_s": 4.812,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [
+        [
+          93.92,
+          "opportunity",
+          1
+        ],
+        [
+          165.08,
+          "opportunity",
+          2
+        ],
+        [
+          165.69,
+          "counter input",
+          2
+        ],
+        [
+          165.91,
+          "replant",
+          6
+        ]
+      ],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 3,
+      "pose_count": 4,
+      "boot_cm": 0,
+      "tip_cm": 0.00028
+    },
+    {
+      "tag": "bow_17_7_NewField0-1002-1",
+      "quest": 1002,
+      "monster": "Diablos",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 17,
+      "weapon": "Bow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 350.75,
+        "hp_start": 5445,
+        "hp_end": 5391,
+        "damage": 54,
+        "recovery": 0,
+        "hp_per_minute": 9.2,
+        "hunter_lost": 576,
+        "hunter_loss_per_minute": 98.5,
+        "faints": 3,
+        "large_heals": 5,
+        "apart_seconds": 174.64,
+        "simultaneous_ko": false
+      },
+      "net_hp": 54,
+      "low_hp_in_area_s": 29.95,
+      "confirmed_drinks": 5,
+      "ammo": {
+        "releases": 8,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 4,
+        "contacts": 11,
+        "unmatched": 0,
+        "sampled_slots": {
+          "1": 8
+        },
+        "preferred_samples": 8,
+        "sampled_releases": 8
+      },
+      "attack": [
+        195,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "902db6c5425aaccf56e2fab818ba8107072634039b96419ef1d85b198995c240",
+      "max_sample_gap": 0.172
+    },
+    {
+      "tag": "hbg_11_7_NewField0-1006-1",
+      "quest": 1006,
+      "monster": "Rajang",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 11,
+      "weapon": "Heavy Bowgun",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 248.359,
+        "hp_start": 5445,
+        "hp_end": 5445,
+        "damage": 0,
+        "recovery": 0,
+        "hp_per_minute": 0.0,
+        "hunter_lost": 417,
+        "hunter_loss_per_minute": 100.7,
+        "faints": 3,
+        "large_heals": 2,
+        "apart_seconds": 126.06,
+        "simultaneous_ko": false
+      },
+      "net_hp": 0,
+      "low_hp_in_area_s": 28.09,
+      "confirmed_drinks": 2,
+      "ammo": {
+        "releases": 0,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 0,
+        "contacts": 0,
+        "unmatched": 0,
+        "sampled_slots": {},
+        "preferred_samples": 0,
+        "sampled_releases": 0
+      },
+      "attack": [
+        195,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "902db6c5425aaccf56e2fab818ba8107072634039b96419ef1d85b198995c240",
+      "max_sample_gap": 0.172
+    },
+    {
+      "tag": "lbg_13_7_NewField0-807-1",
+      "quest": 807,
+      "monster": "Rathian",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 13,
+      "weapon": "Light Bowgun",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 211.375,
+        "hp_start": 4500,
+        "hp_end": 4422,
+        "damage": 150,
+        "recovery": 72,
+        "hp_per_minute": 42.6,
+        "hunter_lost": 358,
+        "hunter_loss_per_minute": 101.6,
+        "faints": 3,
+        "large_heals": 1,
+        "apart_seconds": 68.92,
+        "simultaneous_ko": false
+      },
+      "net_hp": 78,
+      "low_hp_in_area_s": 34.24,
+      "confirmed_drinks": 1,
+      "ammo": {
+        "releases": 8,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 6,
+        "contacts": 6,
+        "unmatched": 0,
+        "sampled_slots": {
+          "1": 8
+        },
+        "preferred_samples": 8,
+        "sampled_releases": 8
+      },
+      "attack": [
+        205,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "902db6c5425aaccf56e2fab818ba8107072634039b96419ef1d85b198995c240",
+      "max_sample_gap": 0.187
+    },
+    {
+      "tag": "great_26_3_NewField2-1006-1",
+      "quest": 1006,
+      "monster": "Rajang",
+      "policy": "field-1",
+      "style": 2,
+      "style_name": "Aerial",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 230.89,
+        "hp_start": 5445,
+        "hp_end": 5445,
+        "damage": 0,
+        "recovery": 0,
+        "hp_per_minute": 0.0,
+        "hunter_lost": 367,
+        "hunter_loss_per_minute": 95.4,
+        "faints": 3,
+        "large_heals": 1,
+        "apart_seconds": 128.8,
+        "simultaneous_ko": false
+      },
+      "net_hp": 0,
+      "low_hp_in_area_s": 5.88,
+      "confirmed_drinks": 1,
+      "ammo": {
+        "releases": 0,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 0,
+        "contacts": 0,
+        "unmatched": 0,
+        "sampled_slots": {},
+        "preferred_samples": 0,
+        "sampled_releases": 0
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        76,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        850,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        850,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "902db6c5425aaccf56e2fab818ba8107072634039b96419ef1d85b198995c240",
+      "max_sample_gap": 0.172,
+      "style_events": {
+        "manual_vault_requests": 0,
+        "air_strikes": 0,
+        "jump_contacts": 0
+      },
+      "technique_inputs": {},
+      "lead_samples": 0,
+      "draws": {
+        "starts": 1,
+        "releases": 0,
+        "contact_window_drops": [],
+        "sampled_draws": 1,
+        "reaction_interruptions": 1,
+        "unresolved": 0,
+        "timed_releases": 0,
+        "median_draw_s": null,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 0,
+      "pose_count": 0,
+      "boot_cm": null,
+      "tip_cm": null
+    },
+    {
+      "tag": "great_26_3_NewField4-807-1",
+      "quest": 807,
+      "monster": "Rathian",
+      "policy": "field-1",
+      "style": 4,
+      "style_name": "Alchemy",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 162.86,
+        "hp_start": 4230,
+        "hp_end": 4223,
+        "damage": 7,
+        "recovery": 0,
+        "hp_per_minute": 2.6,
+        "hunter_lost": 307,
+        "hunter_loss_per_minute": 113.1,
+        "faints": 3,
+        "large_heals": 0,
+        "apart_seconds": 66.48,
+        "simultaneous_ko": false
+      },
+      "net_hp": 7,
+      "low_hp_in_area_s": 8.13,
+      "confirmed_drinks": 0,
+      "ammo": {
+        "releases": 1,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 0,
+        "contacts": 0,
+        "unmatched": 0,
+        "sampled_slots": {
+          "0": 1
+        },
+        "preferred_samples": 1,
+        "sampled_releases": 1
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        76,
+        79,
+        73
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        850,
+        750,
+        800
+      ],
+      "peak_meters": [
+        12,
+        12,
+        12
+      ],
+      "last_meters": [
+        12,
+        12,
+        12,
+        850,
+        750,
+        800
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "902db6c5425aaccf56e2fab818ba8107072634039b96419ef1d85b198995c240",
+      "max_sample_gap": 0.188,
+      "style_events": {
+        "brewed": 1,
+        "loaded": 0,
+        "support_activations": 0,
+        "refunds": 0
+      },
+      "technique_inputs": {},
+      "lead_samples": 1,
+      "draws": {
+        "starts": 1,
+        "releases": 1,
+        "contact_window_drops": [],
+        "sampled_draws": 1,
+        "reaction_interruptions": 0,
+        "unresolved": 0,
+        "timed_releases": 1,
+        "median_draw_s": 6.016,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 1,
+      "pose_count": 1,
+      "boot_cm": 0,
+      "tip_cm": 0.00028
+    },
+    {
+      "tag": "great_26_3_NewField5-1002-1",
+      "quest": 1002,
+      "monster": "Diablos",
+      "policy": "field-1",
+      "style": 5,
+      "style_name": "Valor",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 455.437,
+        "hp_start": 5445,
+        "hp_end": 5443,
+        "damage": 2,
+        "recovery": 0,
+        "hp_per_minute": 0.3,
+        "hunter_lost": 531,
+        "hunter_loss_per_minute": 70.0,
+        "faints": 3,
+        "large_heals": 4,
+        "apart_seconds": 283.22,
+        "simultaneous_ko": false
+      },
+      "net_hp": 2,
+      "low_hp_in_area_s": 20.23,
+      "confirmed_drinks": 4,
+      "ammo": {
+        "releases": 3,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 0,
+        "contacts": 0,
+        "unmatched": 0,
+        "sampled_slots": {
+          "0": 3
+        },
+        "preferred_samples": 3,
+        "sampled_releases": 3
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        76,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        850,
+        0,
+        0
+      ],
+      "peak_meters": [
+        24,
+        0,
+        0
+      ],
+      "last_meters": [
+        24,
+        0,
+        0,
+        850,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "902db6c5425aaccf56e2fab818ba8107072634039b96419ef1d85b198995c240",
+      "max_sample_gap": 0.219,
+      "style_events": {
+        "stance": 5,
+        "primed": 0,
+        "counter_shot": 0
+      },
+      "technique_inputs": {
+        "approach": 5
+      },
+      "lead_samples": 0,
+      "draws": {
+        "starts": 7,
+        "releases": 3,
+        "contact_window_drops": [],
+        "sampled_draws": 7,
+        "reaction_interruptions": 4,
+        "unresolved": 0,
+        "timed_releases": 3,
+        "median_draw_s": 4.797,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 2,
+      "pose_count": 3,
+      "boot_cm": 0,
+      "tip_cm": 0.00049
+    },
+    {
+      "tag": "bow_17_7_NewField0-1006-1",
+      "quest": 1006,
+      "monster": "Rajang",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 17,
+      "weapon": "Bow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 229.718,
+        "hp_start": 5310,
+        "hp_end": 5261,
+        "damage": 49,
+        "recovery": 0,
+        "hp_per_minute": 12.8,
+        "hunter_lost": 320,
+        "hunter_loss_per_minute": 83.6,
+        "faints": 3,
+        "large_heals": 0,
+        "apart_seconds": 126.81,
+        "simultaneous_ko": false
+      },
+      "net_hp": 49,
+      "low_hp_in_area_s": 24.26,
+      "confirmed_drinks": 0,
+      "ammo": {
+        "releases": 3,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 3,
+        "contacts": 6,
+        "unmatched": 0,
+        "sampled_slots": {
+          "1": 3
+        },
+        "preferred_samples": 3,
+        "sampled_releases": 3
+      },
+      "attack": [
+        195,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "902db6c5425aaccf56e2fab818ba8107072634039b96419ef1d85b198995c240",
+      "max_sample_gap": 0.157
+    },
+    {
+      "tag": "hbg_11_7_NewField0-807-1",
+      "quest": 807,
+      "monster": "Rathian",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 11,
+      "weapon": "Heavy Bowgun",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 195.047,
+        "hp_start": 4365,
+        "hp_end": 4261,
+        "damage": 104,
+        "recovery": 0,
+        "hp_per_minute": 32.0,
+        "hunter_lost": 373,
+        "hunter_loss_per_minute": 114.7,
+        "faints": 3,
+        "large_heals": 1,
+        "apart_seconds": 84.64,
+        "simultaneous_ko": false
+      },
+      "net_hp": 104,
+      "low_hp_in_area_s": 12.78,
+      "confirmed_drinks": 1,
+      "ammo": {
+        "releases": 7,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 5,
+        "contacts": 5,
+        "unmatched": 0,
+        "sampled_slots": {
+          "1": 7
+        },
+        "preferred_samples": 7,
+        "sampled_releases": 7
+      },
+      "attack": [
+        195,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "902db6c5425aaccf56e2fab818ba8107072634039b96419ef1d85b198995c240",
+      "max_sample_gap": 0.125
+    },
+    {
+      "tag": "lbg_13_7_NewField0-1002-1",
+      "quest": 1002,
+      "monster": "Diablos",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 13,
+      "weapon": "Light Bowgun",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 290.0,
+        "hp_start": 5445,
+        "hp_end": 5293,
+        "damage": 152,
+        "recovery": 0,
+        "hp_per_minute": 31.4,
+        "hunter_lost": 367,
+        "hunter_loss_per_minute": 75.9,
+        "faints": 3,
+        "large_heals": 1,
+        "apart_seconds": 139.92,
+        "simultaneous_ko": false
+      },
+      "net_hp": 152,
+      "low_hp_in_area_s": 32.47,
+      "confirmed_drinks": 1,
+      "ammo": {
+        "releases": 15,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 9,
+        "contacts": 9,
+        "unmatched": 0,
+        "sampled_slots": {
+          "1": 15
+        },
+        "preferred_samples": 15,
+        "sampled_releases": 15
+      },
+      "attack": [
+        205,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "902db6c5425aaccf56e2fab818ba8107072634039b96419ef1d85b198995c240",
+      "max_sample_gap": 0.141
+    },
+    {
+      "tag": "magnet_12_7_NewField0-807-1",
+      "quest": 807,
+      "monster": "Rathian",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 12,
+      "weapon": "Magnet Spike",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 325.141,
+        "hp_start": 4230,
+        "hp_end": 3797,
+        "damage": 433,
+        "recovery": 0,
+        "hp_per_minute": 79.9,
+        "hunter_lost": 408,
+        "hunter_loss_per_minute": 75.3,
+        "faints": 3,
+        "large_heals": 2,
+        "apart_seconds": 80.48,
+        "simultaneous_ko": false
+      },
+      "net_hp": 433,
+      "low_hp_in_area_s": 56.92,
+      "confirmed_drinks": 2,
+      "ammo": null,
+      "attack": [
+        187,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.187
+    },
+    {
+      "tag": "tonfa_25_3_NewField0-1002-1",
+      "quest": 1002,
+      "monster": "Diablos",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 25,
+      "weapon": "Tonfa",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 332.75,
+        "hp_start": 5445,
+        "hp_end": 5374,
+        "damage": 71,
+        "recovery": 0,
+        "hp_per_minute": 12.8,
+        "hunter_lost": 597,
+        "hunter_loss_per_minute": 107.6,
+        "faints": 3,
+        "large_heals": 5,
+        "apart_seconds": 111.91,
+        "simultaneous_ko": false
+      },
+      "net_hp": 71,
+      "low_hp_in_area_s": 79.05,
+      "confirmed_drinks": 5,
+      "ammo": null,
+      "attack": [
+        105,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.172
+    },
+    {
+      "tag": "gs_7_7_NewField0-1006-1",
+      "quest": 1006,
+      "monster": "Rajang",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 7,
+      "weapon": "Great Sword",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 319.234,
+        "hp_start": 5580,
+        "hp_end": 5471,
+        "damage": 109,
+        "recovery": 0,
+        "hp_per_minute": 20.5,
+        "hunter_lost": 631,
+        "hunter_loss_per_minute": 118.6,
+        "faints": 3,
+        "large_heals": 6,
+        "apart_seconds": 112.24,
+        "simultaneous_ko": false
+      },
+      "net_hp": 109,
+      "low_hp_in_area_s": 52.74,
+      "confirmed_drinks": 6,
+      "ammo": null,
+      "attack": [
+        185,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.172
+    },
+    {
+      "tag": "sns_8_7_NewField0-807-1",
+      "quest": 807,
+      "monster": "Rathian",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 8,
+      "weapon": "Sword and Shield",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 312.735,
+        "hp_start": 4500,
+        "hp_end": 4382,
+        "damage": 237,
+        "recovery": 119,
+        "hp_per_minute": 45.5,
+        "hunter_lost": 460,
+        "hunter_loss_per_minute": 88.3,
+        "faints": 3,
+        "large_heals": 3,
+        "apart_seconds": 77.89,
+        "simultaneous_ko": false
+      },
+      "net_hp": 118,
+      "low_hp_in_area_s": 39.31,
+      "confirmed_drinks": 3,
+      "ammo": null,
+      "attack": [
+        185,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.156
+    },
+    {
+      "tag": "hammer_9_7_NewField0-1002-1",
+      "quest": 1002,
+      "monster": "Diablos",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 9,
+      "weapon": "Hammer",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 332.062,
+        "hp_start": 5445,
+        "hp_end": 4767,
+        "damage": 678,
+        "recovery": 0,
+        "hp_per_minute": 122.5,
+        "hunter_lost": 395,
+        "hunter_loss_per_minute": 71.4,
+        "faints": 3,
+        "large_heals": 1,
+        "apart_seconds": 140.53,
+        "simultaneous_ko": false
+      },
+      "net_hp": 678,
+      "low_hp_in_area_s": 46.59,
+      "confirmed_drinks": 1,
+      "ammo": null,
+      "attack": [
+        185,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.156
+    },
+    {
+      "tag": "lance_10_7_NewField0-1006-1",
+      "quest": 1006,
+      "monster": "Rajang",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 10,
+      "weapon": "Lance",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 324.031,
+        "hp_start": 5445,
+        "hp_end": 5423,
+        "damage": 22,
+        "recovery": 0,
+        "hp_per_minute": 4.1,
+        "hunter_lost": 421,
+        "hunter_loss_per_minute": 78.0,
+        "faints": 3,
+        "large_heals": 2,
+        "apart_seconds": 157.66,
+        "simultaneous_ko": false
+      },
+      "net_hp": 22,
+      "low_hp_in_area_s": 53.95,
+      "confirmed_drinks": 2,
+      "ammo": null,
+      "attack": [
+        185,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.172
+    },
+    {
+      "tag": "ls_14_7_NewField0-807-1",
+      "quest": 807,
+      "monster": "Rathian",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 14,
+      "weapon": "Long Sword",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 287.5,
+        "hp_start": 4365,
+        "hp_end": 4157,
+        "damage": 403,
+        "recovery": 195,
+        "hp_per_minute": 84.1,
+        "hunter_lost": 404,
+        "hunter_loss_per_minute": 84.3,
+        "faints": 3,
+        "large_heals": 2,
+        "apart_seconds": 69.41,
+        "simultaneous_ko": false
+      },
+      "net_hp": 208,
+      "low_hp_in_area_s": 44.28,
+      "confirmed_drinks": 2,
+      "ammo": null,
+      "attack": [
+        185,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.156
+    },
+    {
+      "tag": "sa_15_7_NewField0-1002-1",
+      "quest": 1002,
+      "monster": "Diablos",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 15,
+      "weapon": "Switch Axe",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 379.984,
+        "hp_start": 5445,
+        "hp_end": 5053,
+        "damage": 392,
+        "recovery": 0,
+        "hp_per_minute": 61.9,
+        "hunter_lost": 580,
+        "hunter_loss_per_minute": 91.6,
+        "faints": 3,
+        "large_heals": 5,
+        "apart_seconds": 116.89,
+        "simultaneous_ko": false
+      },
+      "net_hp": 392,
+      "low_hp_in_area_s": 27.64,
+      "confirmed_drinks": 5,
+      "ammo": null,
+      "attack": [
+        185,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.281
+    },
+    {
+      "tag": "gl_16_7_NewField0-1006-1",
+      "quest": 1006,
+      "monster": "Rajang",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 16,
+      "weapon": "Gunlance",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 324.984,
+        "hp_start": 5580,
+        "hp_end": 5481,
+        "damage": 99,
+        "recovery": 0,
+        "hp_per_minute": 18.3,
+        "hunter_lost": 579,
+        "hunter_loss_per_minute": 106.9,
+        "faints": 3,
+        "large_heals": 5,
+        "apart_seconds": 111.78,
+        "simultaneous_ko": false
+      },
+      "net_hp": 99,
+      "low_hp_in_area_s": 43.17,
+      "confirmed_drinks": 5,
+      "ammo": null,
+      "attack": [
+        185,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.281
+    },
+    {
+      "tag": "db_18_7_NewField0-807-1",
+      "quest": 807,
+      "monster": "Rathian",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 18,
+      "weapon": "Dual Blades",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 388.984,
+        "hp_start": 4365,
+        "hp_end": 4365,
+        "damage": 133,
+        "recovery": 133,
+        "hp_per_minute": 20.5,
+        "hunter_lost": 611,
+        "hunter_loss_per_minute": 94.2,
+        "faints": 3,
+        "large_heals": 6,
+        "apart_seconds": 97.56,
+        "simultaneous_ko": false
+      },
+      "net_hp": 0,
+      "low_hp_in_area_s": 77.03,
+      "confirmed_drinks": 6,
+      "ammo": null,
+      "attack": [
+        185,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.219
+    },
+    {
+      "tag": "hh_19_7_NewField0-1002-1",
+      "quest": 1002,
+      "monster": "Diablos",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 19,
+      "weapon": "Hunting Horn",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 312.437,
+        "hp_start": 5310,
+        "hp_end": 5075,
+        "damage": 235,
+        "recovery": 0,
+        "hp_per_minute": 45.1,
+        "hunter_lost": 376,
+        "hunter_loss_per_minute": 72.2,
+        "faints": 3,
+        "large_heals": 1,
+        "apart_seconds": 158.0,
+        "simultaneous_ko": false
+      },
+      "net_hp": 235,
+      "low_hp_in_area_s": 19.97,
+      "confirmed_drinks": 1,
+      "ammo": null,
+      "attack": [
+        175,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.204
+    },
+    {
+      "tag": "ig_20_7_NewField0-1006-1",
+      "quest": 1006,
+      "monster": "Rajang",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 20,
+      "weapon": "Insect Glaive",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 387.469,
+        "hp_start": 5580,
+        "hp_end": 5550,
+        "damage": 30,
+        "recovery": 0,
+        "hp_per_minute": 4.6,
+        "hunter_lost": 746,
+        "hunter_loss_per_minute": 115.5,
+        "faints": 3,
+        "large_heals": 8,
+        "apart_seconds": 132.61,
+        "simultaneous_ko": false
+      },
+      "net_hp": 30,
+      "low_hp_in_area_s": 52.7,
+      "confirmed_drinks": 8,
+      "ammo": null,
+      "attack": [
+        185,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.172
+    },
+    {
+      "tag": "cb_21_7_NewField0-807-1",
+      "quest": 807,
+      "monster": "Rathian",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 21,
+      "weapon": "Charge Blade",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 335.204,
+        "hp_start": 4500,
+        "hp_end": 4494,
+        "damage": 186,
+        "recovery": 180,
+        "hp_per_minute": 33.3,
+        "hunter_lost": 415,
+        "hunter_loss_per_minute": 74.3,
+        "faints": 3,
+        "large_heals": 2,
+        "apart_seconds": 116.7,
+        "simultaneous_ko": false
+      },
+      "net_hp": 6,
+      "low_hp_in_area_s": 36.78,
+      "confirmed_drinks": 2,
+      "ammo": null,
+      "attack": [
+        185,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.156
+    },
+    {
+      "tag": "magnet_12_7_NewField0-1002-1",
+      "quest": 1002,
+      "monster": "Diablos",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 12,
+      "weapon": "Magnet Spike",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 357.812,
+        "hp_start": 5310,
+        "hp_end": 5166,
+        "damage": 144,
+        "recovery": 0,
+        "hp_per_minute": 24.1,
+        "hunter_lost": 471,
+        "hunter_loss_per_minute": 79.0,
+        "faints": 3,
+        "large_heals": 3,
+        "apart_seconds": 154.5,
+        "simultaneous_ko": false
+      },
+      "net_hp": 144,
+      "low_hp_in_area_s": 40.64,
+      "confirmed_drinks": 3,
+      "ammo": null,
+      "attack": [
+        187,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.188
+    },
+    {
+      "tag": "tonfa_25_3_NewField0-1006-1",
+      "quest": 1006,
+      "monster": "Rajang",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 25,
+      "weapon": "Tonfa",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 446.782,
+        "hp_start": 5310,
+        "hp_end": 5252,
+        "damage": 58,
+        "recovery": 0,
+        "hp_per_minute": 7.8,
+        "hunter_lost": 820,
+        "hunter_loss_per_minute": 110.1,
+        "faints": 3,
+        "large_heals": 10,
+        "apart_seconds": 166.61,
+        "simultaneous_ko": false
+      },
+      "net_hp": 58,
+      "low_hp_in_area_s": 66.42,
+      "confirmed_drinks": 10,
+      "ammo": null,
+      "attack": [
+        105,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.188
+    },
+    {
+      "tag": "gs_7_7_NewField0-807-1",
+      "quest": 807,
+      "monster": "Rathian",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 7,
+      "weapon": "Great Sword",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 315.609,
+        "hp_start": 4365,
+        "hp_end": 4205,
+        "damage": 468,
+        "recovery": 308,
+        "hp_per_minute": 89.0,
+        "hunter_lost": 370,
+        "hunter_loss_per_minute": 70.3,
+        "faints": 3,
+        "large_heals": 1,
+        "apart_seconds": 44.7,
+        "simultaneous_ko": false
+      },
+      "net_hp": 160,
+      "low_hp_in_area_s": 38.58,
+      "confirmed_drinks": 1,
+      "ammo": null,
+      "attack": [
+        185,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.156
+    },
+    {
+      "tag": "sns_8_7_NewField0-1002-1",
+      "quest": 1002,
+      "monster": "Diablos",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 8,
+      "weapon": "Sword and Shield",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 336.25,
+        "hp_start": 5445,
+        "hp_end": 5325,
+        "damage": 120,
+        "recovery": 0,
+        "hp_per_minute": 21.4,
+        "hunter_lost": 471,
+        "hunter_loss_per_minute": 84.0,
+        "faints": 3,
+        "large_heals": 3,
+        "apart_seconds": 155.19,
+        "simultaneous_ko": false
+      },
+      "net_hp": 120,
+      "low_hp_in_area_s": 45.03,
+      "confirmed_drinks": 3,
+      "ammo": null,
+      "attack": [
+        185,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.172
+    },
+    {
+      "tag": "hammer_9_7_NewField0-1006-1",
+      "quest": 1006,
+      "monster": "Rajang",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 9,
+      "weapon": "Hammer",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 353.672,
+        "hp_start": 5580,
+        "hp_end": 5473,
+        "damage": 107,
+        "recovery": 0,
+        "hp_per_minute": 18.2,
+        "hunter_lost": 720,
+        "hunter_loss_per_minute": 122.1,
+        "faints": 3,
+        "large_heals": 8,
+        "apart_seconds": 118.0,
+        "simultaneous_ko": false
+      },
+      "net_hp": 107,
+      "low_hp_in_area_s": 64.02,
+      "confirmed_drinks": 8,
+      "ammo": null,
+      "attack": [
+        185,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.297
+    },
+    {
+      "tag": "lance_10_7_NewField0-807-1",
+      "quest": 807,
+      "monster": "Rathian",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 10,
+      "weapon": "Lance",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 299.828,
+        "hp_start": 4230,
+        "hp_end": 4099,
+        "damage": 241,
+        "recovery": 110,
+        "hp_per_minute": 48.2,
+        "hunter_lost": 506,
+        "hunter_loss_per_minute": 101.3,
+        "faints": 3,
+        "large_heals": 4,
+        "apart_seconds": 48.0,
+        "simultaneous_ko": false
+      },
+      "net_hp": 131,
+      "low_hp_in_area_s": 65.42,
+      "confirmed_drinks": 4,
+      "ammo": null,
+      "attack": [
+        185,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.344
+    },
+    {
+      "tag": "ls_14_7_NewField0-1002-1",
+      "quest": 1002,
+      "monster": "Diablos",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 14,
+      "weapon": "Long Sword",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 365.438,
+        "hp_start": 5580,
+        "hp_end": 4966,
+        "damage": 614,
+        "recovery": 0,
+        "hp_per_minute": 100.8,
+        "hunter_lost": 420,
+        "hunter_loss_per_minute": 69.0,
+        "faints": 3,
+        "large_heals": 2,
+        "apart_seconds": 175.8,
+        "simultaneous_ko": false
+      },
+      "net_hp": 614,
+      "low_hp_in_area_s": 20.97,
+      "confirmed_drinks": 2,
+      "ammo": null,
+      "attack": [
+        185,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 2.515
+    },
+    {
+      "tag": "sa_15_7_NewField0-1006-1",
+      "quest": 1006,
+      "monster": "Rajang",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 15,
+      "weapon": "Switch Axe",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 342.063,
+        "hp_start": 5310,
+        "hp_end": 5204,
+        "damage": 106,
+        "recovery": 0,
+        "hp_per_minute": 18.6,
+        "hunter_lost": 732,
+        "hunter_loss_per_minute": 128.4,
+        "faints": 3,
+        "large_heals": 8,
+        "apart_seconds": 124.77,
+        "simultaneous_ko": false
+      },
+      "net_hp": 106,
+      "low_hp_in_area_s": 53.56,
+      "confirmed_drinks": 8,
+      "ammo": null,
+      "attack": [
+        185,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 2.437
+    },
+    {
+      "tag": "gl_16_7_NewField0-807-1",
+      "quest": 807,
+      "monster": "Rathian",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 16,
+      "weapon": "Gunlance",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 340.39,
+        "hp_start": 4365,
+        "hp_end": 4335,
+        "damage": 92,
+        "recovery": 62,
+        "hp_per_minute": 16.2,
+        "hunter_lost": 461,
+        "hunter_loss_per_minute": 81.3,
+        "faints": 3,
+        "large_heals": 3,
+        "apart_seconds": 124.19,
+        "simultaneous_ko": false
+      },
+      "net_hp": 30,
+      "low_hp_in_area_s": 39.13,
+      "confirmed_drinks": 3,
+      "ammo": null,
+      "attack": [
+        185,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 2.5
+    },
+    {
+      "tag": "db_18_7_NewField0-1002-1",
+      "quest": 1002,
+      "monster": "Diablos",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 18,
+      "weapon": "Dual Blades",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 313.828,
+        "hp_start": 5445,
+        "hp_end": 5398,
+        "damage": 47,
+        "recovery": 0,
+        "hp_per_minute": 9.0,
+        "hunter_lost": 534,
+        "hunter_loss_per_minute": 102.1,
+        "faints": 3,
+        "large_heals": 4,
+        "apart_seconds": 133.09,
+        "simultaneous_ko": false
+      },
+      "net_hp": 47,
+      "low_hp_in_area_s": 45.49,
+      "confirmed_drinks": 4,
+      "ammo": null,
+      "attack": [
+        185,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.235
+    },
+    {
+      "tag": "hh_19_7_NewField0-1006-1",
+      "quest": 1006,
+      "monster": "Rajang",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 19,
+      "weapon": "Hunting Horn",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 393.906,
+        "hp_start": 5445,
+        "hp_end": 5367,
+        "damage": 78,
+        "recovery": 0,
+        "hp_per_minute": 11.9,
+        "hunter_lost": 537,
+        "hunter_loss_per_minute": 81.8,
+        "faints": 3,
+        "large_heals": 4,
+        "apart_seconds": 172.36,
+        "simultaneous_ko": false
+      },
+      "net_hp": 78,
+      "low_hp_in_area_s": 49.27,
+      "confirmed_drinks": 4,
+      "ammo": null,
+      "attack": [
+        175,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.188
+    },
+    {
+      "tag": "ig_20_7_NewField0-807-1",
+      "quest": 807,
+      "monster": "Rathian",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 20,
+      "weapon": "Insect Glaive",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 321.594,
+        "hp_start": 4365,
+        "hp_end": 4331,
+        "damage": 182,
+        "recovery": 148,
+        "hp_per_minute": 34.0,
+        "hunter_lost": 403,
+        "hunter_loss_per_minute": 75.2,
+        "faints": 3,
+        "large_heals": 2,
+        "apart_seconds": 91.86,
+        "simultaneous_ko": false
+      },
+      "net_hp": 34,
+      "low_hp_in_area_s": 55.08,
+      "confirmed_drinks": 2,
+      "ammo": null,
+      "attack": [
+        185,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.172
+    },
+    {
+      "tag": "cb_21_7_NewField0-1002-1",
+      "quest": 1002,
+      "monster": "Diablos",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 21,
+      "weapon": "Charge Blade",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 334.328,
+        "hp_start": 5580,
+        "hp_end": 5365,
+        "damage": 215,
+        "recovery": 0,
+        "hp_per_minute": 38.6,
+        "hunter_lost": 371,
+        "hunter_loss_per_minute": 66.6,
+        "faints": 3,
+        "large_heals": 1,
+        "apart_seconds": 155.89,
+        "simultaneous_ko": false
+      },
+      "net_hp": 215,
+      "low_hp_in_area_s": 37.92,
+      "confirmed_drinks": 1,
+      "ammo": null,
+      "attack": [
+        185,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.157
+    },
+    {
+      "tag": "magnet_12_7_NewField0-1006-1",
+      "quest": 1006,
+      "monster": "Rajang",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 12,
+      "weapon": "Magnet Spike",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 342.0,
+        "hp_start": 5445,
+        "hp_end": 5259,
+        "damage": 186,
+        "recovery": 0,
+        "hp_per_minute": 32.6,
+        "hunter_lost": 423,
+        "hunter_loss_per_minute": 74.2,
+        "faints": 3,
+        "large_heals": 2,
+        "apart_seconds": 157.94,
+        "simultaneous_ko": false
+      },
+      "net_hp": 186,
+      "low_hp_in_area_s": 36.09,
+      "confirmed_drinks": 2,
+      "ammo": null,
+      "attack": [
+        187,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.203
+    },
+    {
+      "tag": "tonfa_25_3_NewField0-807-1",
+      "quest": 807,
+      "monster": "Rathian",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 25,
+      "weapon": "Tonfa",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 286.125,
+        "hp_start": 4230,
+        "hp_end": 4202,
+        "damage": 66,
+        "recovery": 38,
+        "hp_per_minute": 13.8,
+        "hunter_lost": 366,
+        "hunter_loss_per_minute": 76.7,
+        "faints": 3,
+        "large_heals": 1,
+        "apart_seconds": 78.22,
+        "simultaneous_ko": false
+      },
+      "net_hp": 28,
+      "low_hp_in_area_s": 75.86,
+      "confirmed_drinks": 1,
+      "ammo": null,
+      "attack": [
+        105,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.172
+    },
+    {
+      "tag": "gs_7_7_NewField0-1002-1",
+      "quest": 1002,
+      "monster": "Diablos",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 7,
+      "weapon": "Great Sword",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 304.234,
+        "hp_start": 5310,
+        "hp_end": 5046,
+        "damage": 264,
+        "recovery": 0,
+        "hp_per_minute": 52.1,
+        "hunter_lost": 478,
+        "hunter_loss_per_minute": 94.3,
+        "faints": 3,
+        "large_heals": 3,
+        "apart_seconds": 113.98,
+        "simultaneous_ko": false
+      },
+      "net_hp": 264,
+      "low_hp_in_area_s": 50.84,
+      "confirmed_drinks": 3,
+      "ammo": null,
+      "attack": [
+        185,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.157
+    },
+    {
+      "tag": "sns_8_7_NewField0-1006-1",
+      "quest": 1006,
+      "monster": "Rajang",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 8,
+      "weapon": "Sword and Shield",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 294.75,
+        "hp_start": 5580,
+        "hp_end": 5328,
+        "damage": 252,
+        "recovery": 0,
+        "hp_per_minute": 51.3,
+        "hunter_lost": 464,
+        "hunter_loss_per_minute": 94.5,
+        "faints": 3,
+        "large_heals": 3,
+        "apart_seconds": 111.99,
+        "simultaneous_ko": false
+      },
+      "net_hp": 252,
+      "low_hp_in_area_s": 17.84,
+      "confirmed_drinks": 3,
+      "ammo": null,
+      "attack": [
+        185,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.141
+    },
+    {
+      "tag": "hammer_9_7_NewField0-807-1",
+      "quest": 807,
+      "monster": "Rathian",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 9,
+      "weapon": "Hammer",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 237.687,
+        "hp_start": 4230,
+        "hp_end": 4015,
+        "damage": 215,
+        "recovery": 0,
+        "hp_per_minute": 54.3,
+        "hunter_lost": 353,
+        "hunter_loss_per_minute": 89.1,
+        "faints": 3,
+        "large_heals": 1,
+        "apart_seconds": 76.62,
+        "simultaneous_ko": false
+      },
+      "net_hp": 215,
+      "low_hp_in_area_s": 33.17,
+      "confirmed_drinks": 1,
+      "ammo": null,
+      "attack": [
+        185,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.14
+    },
+    {
+      "tag": "lance_10_7_NewField0-1002-1",
+      "quest": 1002,
+      "monster": "Diablos",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 10,
+      "weapon": "Lance",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 337.734,
+        "hp_start": 5310,
+        "hp_end": 5065,
+        "damage": 245,
+        "recovery": 0,
+        "hp_per_minute": 43.5,
+        "hunter_lost": 325,
+        "hunter_loss_per_minute": 57.7,
+        "faints": 3,
+        "large_heals": 0,
+        "apart_seconds": 165.8,
+        "simultaneous_ko": false
+      },
+      "net_hp": 245,
+      "low_hp_in_area_s": 43.0,
+      "confirmed_drinks": 0,
+      "ammo": null,
+      "attack": [
+        185,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.172
+    },
+    {
+      "tag": "ls_14_7_NewField0-1006-1",
+      "quest": 1006,
+      "monster": "Rajang",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 14,
+      "weapon": "Long Sword",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 412.875,
+        "hp_start": 5445,
+        "hp_end": 5299,
+        "damage": 146,
+        "recovery": 0,
+        "hp_per_minute": 21.2,
+        "hunter_lost": 612,
+        "hunter_loss_per_minute": 88.9,
+        "faints": 3,
+        "large_heals": 6,
+        "apart_seconds": 160.7,
+        "simultaneous_ko": false
+      },
+      "net_hp": 146,
+      "low_hp_in_area_s": 44.67,
+      "confirmed_drinks": 6,
+      "ammo": null,
+      "attack": [
+        185,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.25
+    },
+    {
+      "tag": "sa_15_7_NewField0-807-1",
+      "quest": 807,
+      "monster": "Rathian",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 15,
+      "weapon": "Switch Axe",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 300.687,
+        "hp_start": 4365,
+        "hp_end": 4251,
+        "damage": 309,
+        "recovery": 195,
+        "hp_per_minute": 61.7,
+        "hunter_lost": 328,
+        "hunter_loss_per_minute": 65.5,
+        "faints": 3,
+        "large_heals": 1,
+        "apart_seconds": 75.69,
+        "simultaneous_ko": false
+      },
+      "net_hp": 114,
+      "low_hp_in_area_s": 31.8,
+      "confirmed_drinks": 0,
+      "ammo": null,
+      "attack": [
+        185,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.188
+    },
+    {
+      "tag": "gl_16_7_NewField0-1002-1",
+      "quest": 1002,
+      "monster": "Diablos",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 16,
+      "weapon": "Gunlance",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 352.532,
+        "hp_start": 5580,
+        "hp_end": 5492,
+        "damage": 88,
+        "recovery": 0,
+        "hp_per_minute": 15.0,
+        "hunter_lost": 471,
+        "hunter_loss_per_minute": 80.2,
+        "faints": 3,
+        "large_heals": 3,
+        "apart_seconds": 156.16,
+        "simultaneous_ko": false
+      },
+      "net_hp": 88,
+      "low_hp_in_area_s": 60.13,
+      "confirmed_drinks": 3,
+      "ammo": null,
+      "attack": [
+        185,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.203
+    },
+    {
+      "tag": "db_18_7_NewField0-1006-1",
+      "quest": 1006,
+      "monster": "Rajang",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 18,
+      "weapon": "Dual Blades",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 433.516,
+        "hp_start": 5580,
+        "hp_end": 5519,
+        "damage": 61,
+        "recovery": 0,
+        "hp_per_minute": 8.4,
+        "hunter_lost": 808,
+        "hunter_loss_per_minute": 111.8,
+        "faints": 3,
+        "large_heals": 10,
+        "apart_seconds": 177.28,
+        "simultaneous_ko": false
+      },
+      "net_hp": 61,
+      "low_hp_in_area_s": 42.08,
+      "confirmed_drinks": 10,
+      "ammo": null,
+      "attack": [
+        185,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.532
+    },
+    {
+      "tag": "hh_19_7_NewField0-807-1",
+      "quest": 807,
+      "monster": "Rathian",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 19,
+      "weapon": "Hunting Horn",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 267.672,
+        "hp_start": 4365,
+        "hp_end": 4203,
+        "damage": 162,
+        "recovery": 0,
+        "hp_per_minute": 36.3,
+        "hunter_lost": 454,
+        "hunter_loss_per_minute": 101.8,
+        "faints": 3,
+        "large_heals": 3,
+        "apart_seconds": 74.92,
+        "simultaneous_ko": false
+      },
+      "net_hp": 162,
+      "low_hp_in_area_s": 30.47,
+      "confirmed_drinks": 3,
+      "ammo": null,
+      "attack": [
+        175,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.141
+    },
+    {
+      "tag": "ig_20_7_NewField0-1002-1",
+      "quest": 1002,
+      "monster": "Diablos",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 20,
+      "weapon": "Insect Glaive",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 354.375,
+        "hp_start": 5310,
+        "hp_end": 5000,
+        "damage": 310,
+        "recovery": 0,
+        "hp_per_minute": 52.5,
+        "hunter_lost": 495,
+        "hunter_loss_per_minute": 83.8,
+        "faints": 3,
+        "large_heals": 3,
+        "apart_seconds": 140.97,
+        "simultaneous_ko": false
+      },
+      "net_hp": 310,
+      "low_hp_in_area_s": 67.67,
+      "confirmed_drinks": 3,
+      "ammo": null,
+      "attack": [
+        185,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.313
+    },
+    {
+      "tag": "cb_21_7_NewField0-1006-1",
+      "quest": 1006,
+      "monster": "Rajang",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 21,
+      "weapon": "Charge Blade",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 385.766,
+        "hp_start": 5445,
+        "hp_end": 5288,
+        "damage": 157,
+        "recovery": 0,
+        "hp_per_minute": 24.4,
+        "hunter_lost": 502,
+        "hunter_loss_per_minute": 78.1,
+        "faints": 3,
+        "large_heals": 4,
+        "apart_seconds": 158.22,
+        "simultaneous_ko": false
+      },
+      "net_hp": 157,
+      "low_hp_in_area_s": 38.34,
+      "confirmed_drinks": 4,
+      "ammo": null,
+      "attack": [
+        185,
+        0
+      ],
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "7edb08a4593c4faa9ccf660ad05c7b83ae8e1f0fb9c0af1008d49035ab31e743",
+      "max_sample_gap": 0.266
+    }
+  ],
+  "counter_trial": [
+    {
+      "tag": "great_26_3_NewFieldCounter3-807-1",
+      "quest": 807,
+      "monster": "Rathian",
+      "policy": "field-1",
+      "style": 3,
+      "style_name": "Adept",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 229.312,
+        "hp_start": 4365,
+        "hp_end": 4365,
+        "damage": 96,
+        "recovery": 96,
+        "hp_per_minute": 25.1,
+        "hunter_lost": 368,
+        "hunter_loss_per_minute": 96.3,
+        "faints": 3,
+        "large_heals": 1,
+        "apart_seconds": 66.7,
+        "simultaneous_ko": false
+      },
+      "net_hp": 0,
+      "low_hp_in_area_s": 28.39,
+      "confirmed_drinks": 1,
+      "ammo": {
+        "releases": 1,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 1,
+        "contacts": 1,
+        "unmatched": 0,
+        "sampled_slots": {
+          "0": 1
+        },
+        "preferred_samples": 1,
+        "sampled_releases": 1
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        76,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        850,
+        0,
+        0
+      ],
+      "peak_meters": [
+        183,
+        0,
+        0
+      ],
+      "last_meters": [
+        183,
+        0,
+        0,
+        850,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "07e21da35f05c0599b92f1772c0fae9c2f253ed897189028a2bc0d7697e4d99e",
+      "max_sample_gap": 0.172,
+      "style_events": {
+        "evade_samples": 0,
+        "counter_shot": 0
+      },
+      "technique_inputs": {},
+      "lead_samples": 0,
+      "draws": {
+        "starts": 1,
+        "releases": 1,
+        "contact_window_drops": [
+          96
+        ],
+        "sampled_draws": 1,
+        "reaction_interruptions": 0,
+        "unresolved": 0,
+        "timed_releases": 1,
+        "median_draw_s": 4.812,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 0,
+      "pose_count": 1,
+      "boot_cm": 0,
+      "tip_cm": 0.00025,
+      "counter_sha256": "45a6f4979de8a88d7a290b7519e914cdd83307343153d1cc9d173e7c8677c1b7"
+    },
+    {
+      "tag": "great_26_3_NewFieldCounter3-1002-1",
+      "quest": 1002,
+      "monster": "Diablos",
+      "policy": "field-1",
+      "style": 3,
+      "style_name": "Adept",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 248.922,
+        "hp_start": 5310,
+        "hp_end": 5089,
+        "damage": 221,
+        "recovery": 0,
+        "hp_per_minute": 53.3,
+        "hunter_lost": 379,
+        "hunter_loss_per_minute": 91.4,
+        "faints": 3,
+        "large_heals": 1,
+        "apart_seconds": 126.17,
+        "simultaneous_ko": false
+      },
+      "net_hp": 221,
+      "low_hp_in_area_s": 6.28,
+      "confirmed_drinks": 1,
+      "ammo": {
+        "releases": 4,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 3,
+        "contacts": 3,
+        "unmatched": 0,
+        "sampled_slots": {
+          "0": 4
+        },
+        "preferred_samples": 4,
+        "sampled_releases": 4
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        76,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        850,
+        0,
+        0
+      ],
+      "peak_meters": [
+        718,
+        0,
+        0
+      ],
+      "last_meters": [
+        718,
+        0,
+        0,
+        850,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "07e21da35f05c0599b92f1772c0fae9c2f253ed897189028a2bc0d7697e4d99e",
+      "max_sample_gap": 0.187,
+      "style_events": {
+        "evade_samples": 2,
+        "counter_shot": 1
+      },
+      "technique_inputs": {
+        "opportunity": 2,
+        "approach": 2,
+        "evade counter": 1,
+        "replant": 1
+      },
+      "lead_samples": 7,
+      "draws": {
+        "starts": 4,
+        "releases": 4,
+        "contact_window_drops": [
+          130,
+          42,
+          46
+        ],
+        "sampled_draws": 4,
+        "reaction_interruptions": 0,
+        "unresolved": 0,
+        "timed_releases": 4,
+        "median_draw_s": 4.789,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [
+        [
+          123.41,
+          "opportunity",
+          1
+        ],
+        [
+          228.97,
+          "opportunity",
+          2
+        ],
+        [
+          231.75,
+          "evade counter",
+          1310
+        ],
+        [
+          231.92,
+          "replant",
+          3
+        ]
+      ],
+      "art_inputs": [],
+      "ability_events": [
+        [
+          234.062,
+          "counter",
+          3,
+          5135
+        ],
+        [
+          234.234,
+          "nearby HP drop",
+          46,
+          180
+        ]
+      ],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 2,
+      "pose_count": 4,
+      "boot_cm": 0,
+      "tip_cm": 0.00109,
+      "counter_sha256": "45a6f4979de8a88d7a290b7519e914cdd83307343153d1cc9d173e7c8677c1b7"
+    },
+    {
+      "tag": "great_26_3_NewFieldCounter3-1006-1",
+      "quest": 1006,
+      "monster": "Rajang",
+      "policy": "field-1",
+      "style": 3,
+      "style_name": "Adept",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 316.688,
+        "hp_start": 5580,
+        "hp_end": 5580,
+        "damage": 0,
+        "recovery": 0,
+        "hp_per_minute": 0.0,
+        "hunter_lost": 572,
+        "hunter_loss_per_minute": 108.4,
+        "faints": 3,
+        "large_heals": 5,
+        "apart_seconds": 158.97,
+        "simultaneous_ko": false
+      },
+      "net_hp": 0,
+      "low_hp_in_area_s": 31.17,
+      "confirmed_drinks": 5,
+      "ammo": {
+        "releases": 0,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 0,
+        "contacts": 0,
+        "unmatched": 0,
+        "sampled_slots": {},
+        "preferred_samples": 0,
+        "sampled_releases": 0
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        76,
+        0,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        850,
+        0,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        850,
+        0,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "07e21da35f05c0599b92f1772c0fae9c2f253ed897189028a2bc0d7697e4d99e",
+      "max_sample_gap": 0.188,
+      "style_events": {
+        "evade_samples": 0,
+        "counter_shot": 0
+      },
+      "technique_inputs": {},
+      "lead_samples": 0,
+      "draws": {
+        "starts": 3,
+        "releases": 0,
+        "contact_window_drops": [],
+        "sampled_draws": 3,
+        "reaction_interruptions": 3,
+        "unresolved": 0,
+        "timed_releases": 0,
+        "median_draw_s": null,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 0,
+      "pose_count": 0,
+      "boot_cm": null,
+      "tip_cm": null,
+      "counter_sha256": "45a6f4979de8a88d7a290b7519e914cdd83307343153d1cc9d173e7c8677c1b7"
+    }
+  ],
+  "excluded": [
+    {
+      "tag": "bow_17_7_NewField0-807-1",
+      "outcome": "third_faint",
+      "elapsed": 301.454,
+      "hp_start": 4365,
+      "hp_end": 4271
+    },
+    {
+      "tag": "great_26_3_NewField1-1002-1",
+      "outcome": "third_faint",
+      "elapsed": 230.875,
+      "hp_start": 5445,
+      "hp_end": 5444
+    },
+    {
+      "tag": "great_26_3_NewField1-1006-1",
+      "outcome": "error",
+      "elapsed": 126.703,
+      "hp_start": 5445,
+      "hp_end": 5445
+    },
+    {
+      "tag": "great_26_3_NewField1-807-1",
+      "outcome": "third_faint",
+      "elapsed": 197.937,
+      "hp_start": 4500,
+      "hp_end": 4348
+    },
+    {
+      "tag": "great_26_3_NewFieldFix1-1002-1",
+      "outcome": "error",
+      "elapsed": 14.0,
+      "hp_start": 5445,
+      "hp_end": 5445
+    },
+    {
+      "tag": "great_26_3_NewFieldFix1-807-1",
+      "outcome": "error",
+      "elapsed": 20.719,
+      "hp_start": 4230,
+      "hp_end": 4230
+    }
+  ]
+}

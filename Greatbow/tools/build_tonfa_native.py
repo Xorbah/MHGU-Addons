@@ -14,7 +14,11 @@ import struct
 import nso
 from weapon_icons import layout as icon_layout, reservations
 
-def build(baseline,main,zig,output):
+BALANCE_PROFILES = ("control", "damage", "velocity", "recovery", "guard", "precision")
+
+def build(baseline,main,zig,output,balance="control"):
+    if balance not in BALANCE_PROFILES:
+        raise ValueError("Unknown Greatbow balance profile")
     require(not output.exists(),'Use a fresh output folder')
     require(sha(main.read_bytes())==MAIN_SHA,'Wrong GU executable')
     r=json.loads((baseline/'build_report.json').read_text())
@@ -28,6 +32,7 @@ def build(baseline,main,zig,output):
             (0x277848,'ff_art_eligible',0xe3a000ff),
             (0x524040,'ff_art_unlocked',0xe1a022a1),
             (0x28794c,'ff_art_resource',0xe2871077),
+            (0x639820,'ff_gb_art_label',0xe58d0000),
             (0x29c374,'ff_greatbow_displacement',0xe3030274),
             (0x307858,'ff_greatbow_grip_entry',0xe30103d8),
             (0x308664,'ff_greatbow_joint_scale',0xe5841060),
@@ -111,6 +116,10 @@ def build(baseline,main,zig,output):
         obj=output/(source+'.o')
         # Keep the Greatbow code within the resident module's fixed page budget.
         opt=['-Oz'] if source.endswith('.c') else []
+        if source in ("greatbow.c", "greatbow_combat.c") and balance != "control":
+            opt.append("-flto")
+        if source == 'greatbow_combat.c' and balance != "control":
+            opt.append("-DGB_TEST_"+balance.upper()+"=1")
         subprocess.run(common+opt+['-c',str(ROOT/'module'/source),'-o',str(obj)],check=True)
         objects.append(str(obj))
     elf=output/'tonfa_native.elf'
@@ -215,13 +224,17 @@ def build(baseline,main,zig,output):
         'elf_sha256':sha(elf.read_bytes()),'nso_sha256':sha(raw),
         'limitations':['Smithy category and donor recipe require runtime verification','Actor class is mapped; custom actor resources are not bound',
                       'Combat and save modules not connected','Full game not launched']}
+    report["greatbow_balance"] = balance
+    report["sources"]["greatbow_balance.h"] = sha((ROOT/"module/greatbow_balance.h").read_bytes())
     (output/'build_report.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('baseline','main','zig','output'):p.add_argument('--'+name,type=Path,required=True)
-    a=p.parse_args();build(a.baseline,a.main,a.zig,a.output)
+    p.add_argument("--greatbow-balance", choices=BALANCE_PROFILES, default="control",
+                   help="Isolated test build only. Defaults to unchanged combat.")
+    a=p.parse_args();build(a.baseline,a.main,a.zig,a.output,a.greatbow_balance)
 
 
 

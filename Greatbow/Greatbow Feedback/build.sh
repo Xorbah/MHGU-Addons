@@ -12,9 +12,11 @@ fi
 # the linker, and a failed link must not leave a partial module in staging.
 tmp=$(mktemp -d)
 trap 'rm -f "$tmp/test_feedback.exe" "$tmp/GreatbowFeedback.dll"; rmdir "$tmp"' EXIT
+trial_flags=()
+if [[ ${GB_GUILD_TRIALS:-0} == 1 ]]; then trial_flags=(-DGB_GUILD_TRIALS); fi
 compile() {
   x86_64-w64-mingw32-gcc -std=c11 -O2 -Wall -Wextra -Wno-cast-function-type -static -s \
-    -idirafter "$headers" -I"$hud" -I"$hud/minhook/include" "$@" \
+    "${trial_flags[@]}" -idirafter "$headers" -I"$hud" -I"$hud/minhook/include" "$@" \
     "$hud"/minhook/src/{hook,buffer,trampoline}.c "$hud/minhook/src/hde/hde64.c" -lm -lwinmm -lbcrypt
 }
 if [[ ${2:-} == --test ]]; then

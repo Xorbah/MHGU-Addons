@@ -1,0 +1,1058 @@
+[
+  {
+    "tag": "great_26_1_LR1-206-1",
+    "quest": 206,
+    "species": 85,
+    "weapon": "Greatbow",
+    "attack": 50,
+    "affinity": 80,
+    "outcome": "third_faint",
+    "kill_s": null,
+    "approach_s": 0.0,
+    "start_hunter_hp": 100,
+    "meeting_hp": 100,
+    "engagement": {
+      "controller_range_cm": 955,
+      "in_range_s": 265.88,
+      "drawn_in_range_s": 165.86,
+      "reacting_in_range_s": 67.71
+    },
+    "total": {
+      "seconds": 471.984,
+      "hp_start": 920,
+      "hp_end": 674,
+      "damage": 246,
+      "recovery": 0,
+      "hp_per_minute": 31.3,
+      "hunter_lost": 790,
+      "hunter_loss_per_minute": 100.4,
+      "faints": 3,
+      "large_heals": 9,
+      "apart_seconds": 134.81
+    },
+    "projectiles": {
+      "release_actions": 16,
+      "hit_releases": 5,
+      "contacts": 5,
+      "unattributed_contacts": 0
+    },
+    "live_armor": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        1
+      ]
+    ],
+    "setup": {
+      "gear": [
+        26,
+        1,
+        1
+      ],
+      "armor": [
+        1,
+        1
+      ],
+      "quest": 206,
+      "stage": 1,
+      "area": 5,
+      "duration": 3100
+    },
+    "plants": {
+      "starts": 32,
+      "releases": 16,
+      "contact_window_drops": [
+        62,
+        62,
+        29,
+        36,
+        29
+      ],
+      "sampled_draws": 32,
+      "reaction_interruptions": 15,
+      "unresolved": 1,
+      "timed_releases": 16,
+      "median_draw_s": 4.813,
+      "max_planted_drift_cm": 0
+    },
+    "release_count_agrees": true,
+    "first_faint_s": 237.625,
+    "first_60s": {
+      "seconds": 59.968,
+      "hp_start": 920,
+      "hp_end": 858,
+      "damage": 62,
+      "recovery": 0,
+      "hp_per_minute": 62.0,
+      "hunter_lost": 110,
+      "hunter_loss_per_minute": 110.1,
+      "faints": 0,
+      "large_heals": 1,
+      "apart_seconds": 0
+    },
+    "first_180s": {
+      "seconds": 179.984,
+      "hp_start": 920,
+      "hp_end": 788,
+      "damage": 132,
+      "recovery": 0,
+      "hp_per_minute": 44.0,
+      "hunter_lost": 436,
+      "hunter_loss_per_minute": 145.3,
+      "faints": 0,
+      "large_heals": 8,
+      "apart_seconds": 0
+    },
+    "first_300s": {
+      "seconds": 300.0,
+      "hp_start": 920,
+      "hp_end": 770,
+      "damage": 150,
+      "recovery": 0,
+      "hp_per_minute": 30.0,
+      "hunter_lost": 568,
+      "hunter_loss_per_minute": 113.6,
+      "faints": 1,
+      "large_heals": 9,
+      "apart_seconds": 62.0
+    }
+  },
+  {
+    "tag": "bow_17_1_LR1-206-1",
+    "quest": 206,
+    "species": 85,
+    "weapon": "Bow",
+    "attack": 70,
+    "affinity": 0,
+    "outcome": "third_faint",
+    "kill_s": null,
+    "approach_s": 0.0,
+    "start_hunter_hp": 100,
+    "meeting_hp": 100,
+    "engagement": {
+      "controller_range_cm": 735,
+      "in_range_s": 121.52,
+      "drawn_in_range_s": 63.16,
+      "reacting_in_range_s": 43.14
+    },
+    "total": {
+      "seconds": 314.406,
+      "hp_start": 920,
+      "hp_end": 878,
+      "damage": 42,
+      "recovery": 0,
+      "hp_per_minute": 8.0,
+      "hunter_lost": 526,
+      "hunter_loss_per_minute": 100.4,
+      "faints": 3,
+      "large_heals": 4,
+      "apart_seconds": 122.38
+    },
+    "projectiles": {
+      "release_actions": 12,
+      "hit_releases": 6,
+      "contacts": 8,
+      "unattributed_contacts": 0
+    },
+    "live_armor": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        1
+      ]
+    ],
+    "setup": {
+      "gear": [
+        17,
+        1,
+        1
+      ],
+      "armor": [
+        1,
+        1
+      ],
+      "quest": 206,
+      "stage": 1,
+      "area": 5,
+      "duration": 3100
+    },
+    "first_faint_s": 59.406,
+    "first_60s": {
+      "seconds": 59.984,
+      "hp_start": 920,
+      "hp_end": 902,
+      "damage": 18,
+      "recovery": 0,
+      "hp_per_minute": 18.0,
+      "hunter_lost": 205,
+      "hunter_loss_per_minute": 205.1,
+      "faints": 1,
+      "large_heals": 2,
+      "apart_seconds": 0
+    },
+    "first_180s": {
+      "seconds": 179.969,
+      "hp_start": 920,
+      "hp_end": 889,
+      "damage": 31,
+      "recovery": 0,
+      "hp_per_minute": 10.3,
+      "hunter_lost": 279,
+      "hunter_loss_per_minute": 93.0,
+      "faints": 1,
+      "large_heals": 3,
+      "apart_seconds": 67.28
+    },
+    "first_300s": {
+      "seconds": 299.891,
+      "hp_start": 920,
+      "hp_end": 878,
+      "damage": 42,
+      "recovery": 0,
+      "hp_per_minute": 8.4,
+      "hunter_lost": 434,
+      "hunter_loss_per_minute": 86.8,
+      "faints": 2,
+      "large_heals": 4,
+      "apart_seconds": 122.38
+    }
+  },
+  {
+    "tag": "heavy_11_1_LR1-206-1",
+    "quest": 206,
+    "species": 85,
+    "weapon": "Heavy Bowgun",
+    "attack": 80,
+    "affinity": 0,
+    "outcome": "third_faint",
+    "kill_s": null,
+    "approach_s": 0.0,
+    "start_hunter_hp": 100,
+    "meeting_hp": 100,
+    "engagement": {
+      "controller_range_cm": 735,
+      "in_range_s": 117.01,
+      "drawn_in_range_s": 67.75,
+      "reacting_in_range_s": 37.28
+    },
+    "total": {
+      "seconds": 338.515,
+      "hp_start": 920,
+      "hp_end": 901,
+      "damage": 19,
+      "recovery": 0,
+      "hp_per_minute": 3.4,
+      "hunter_lost": 487,
+      "hunter_loss_per_minute": 86.3,
+      "faints": 3,
+      "large_heals": 3,
+      "apart_seconds": 117.86
+    },
+    "projectiles": {
+      "release_actions": 14,
+      "hit_releases": 5,
+      "contacts": 5,
+      "unattributed_contacts": 0
+    },
+    "live_armor": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        1
+      ]
+    ],
+    "setup": {
+      "gear": [
+        11,
+        1,
+        1
+      ],
+      "armor": [
+        1,
+        1
+      ],
+      "quest": 206,
+      "stage": 1,
+      "area": 5,
+      "duration": 3100
+    },
+    "first_faint_s": 30.625,
+    "first_60s": {
+      "seconds": 59.937,
+      "hp_start": 920,
+      "hp_end": 920,
+      "damage": 0,
+      "recovery": 0,
+      "hp_per_minute": 0.0,
+      "hunter_lost": 101,
+      "hunter_loss_per_minute": 101.1,
+      "faints": 1,
+      "large_heals": 0,
+      "apart_seconds": 18.44
+    },
+    "first_180s": {
+      "seconds": 179.984,
+      "hp_start": 920,
+      "hp_end": 916,
+      "damage": 4,
+      "recovery": 0,
+      "hp_per_minute": 1.3,
+      "hunter_lost": 237,
+      "hunter_loss_per_minute": 79.0,
+      "faints": 1,
+      "large_heals": 1,
+      "apart_seconds": 70.05
+    },
+    "first_300s": {
+      "seconds": 299.875,
+      "hp_start": 920,
+      "hp_end": 913,
+      "damage": 7,
+      "recovery": 0,
+      "hp_per_minute": 1.4,
+      "hunter_lost": 374,
+      "hunter_loss_per_minute": 74.8,
+      "faints": 2,
+      "large_heals": 2,
+      "apart_seconds": 117.86
+    }
+  },
+  {
+    "tag": "great_26_3_HR9-905-1",
+    "quest": 905,
+    "species": 57,
+    "weapon": "Greatbow",
+    "attack": 99,
+    "affinity": 80,
+    "outcome": "third_faint",
+    "kill_s": null,
+    "approach_s": 58.64,
+    "start_hunter_hp": 100,
+    "meeting_hp": 100,
+    "engagement": {
+      "controller_range_cm": 955,
+      "in_range_s": 42.45,
+      "drawn_in_range_s": 23.06,
+      "reacting_in_range_s": 12.76
+    },
+    "total": {
+      "seconds": 276.516,
+      "hp_start": 5459,
+      "hp_end": 5304,
+      "damage": 155,
+      "recovery": 0,
+      "hp_per_minute": 33.6,
+      "hunter_lost": 413,
+      "hunter_loss_per_minute": 89.6,
+      "faints": 3,
+      "large_heals": 2,
+      "apart_seconds": 159.91
+    },
+    "projectiles": {
+      "release_actions": 2,
+      "hit_releases": 1,
+      "contacts": 1,
+      "unattributed_contacts": 0
+    },
+    "live_armor": [
+      [
+        65,
+        447
+      ],
+      [
+        66,
+        447
+      ],
+      [
+        67,
+        447
+      ],
+      [
+        68,
+        447
+      ],
+      [
+        69,
+        447
+      ]
+    ],
+    "setup": {
+      "gear": [
+        26,
+        1,
+        3
+      ],
+      "armor": [
+        447,
+        3
+      ],
+      "quest": 905,
+      "stage": 23,
+      "area": 1,
+      "duration": 3100
+    },
+    "plants": {
+      "starts": 5,
+      "releases": 2,
+      "contact_window_drops": [
+        134
+      ],
+      "sampled_draws": 5,
+      "reaction_interruptions": 3,
+      "unresolved": 0,
+      "timed_releases": 2,
+      "median_draw_s": 4.819,
+      "max_planted_drift_cm": 0
+    },
+    "release_count_agrees": true,
+    "first_faint_s": 43.297,
+    "first_60s": {
+      "seconds": 59.985,
+      "hp_start": 5459,
+      "hp_end": 5308,
+      "damage": 151,
+      "recovery": 0,
+      "hp_per_minute": 151.0,
+      "hunter_lost": 111,
+      "hunter_loss_per_minute": 111.0,
+      "faints": 1,
+      "large_heals": 0,
+      "apart_seconds": 5.41
+    },
+    "first_180s": {
+      "seconds": 180.0,
+      "hp_start": 5459,
+      "hp_end": 5304,
+      "damage": 155,
+      "recovery": 0,
+      "hp_per_minute": 51.7,
+      "hunter_lost": 263,
+      "hunter_loss_per_minute": 87.7,
+      "faints": 2,
+      "large_heals": 1,
+      "apart_seconds": 89.63
+    }
+  },
+  {
+    "tag": "bow_17_7_HR9-905-1",
+    "quest": 905,
+    "species": 57,
+    "weapon": "Bow",
+    "attack": 195,
+    "affinity": 0,
+    "outcome": "third_faint",
+    "kill_s": null,
+    "approach_s": 61.563,
+    "start_hunter_hp": 100,
+    "meeting_hp": 100,
+    "engagement": {
+      "controller_range_cm": 735,
+      "in_range_s": 30.02,
+      "drawn_in_range_s": 19.55,
+      "reacting_in_range_s": 8.7
+    },
+    "total": {
+      "seconds": 307.344,
+      "hp_start": 5777,
+      "hp_end": 5678,
+      "damage": 99,
+      "recovery": 0,
+      "hp_per_minute": 19.3,
+      "hunter_lost": 361,
+      "hunter_loss_per_minute": 70.5,
+      "faints": 3,
+      "large_heals": 1,
+      "apart_seconds": 174.09
+    },
+    "projectiles": {
+      "release_actions": 5,
+      "hit_releases": 5,
+      "contacts": 12,
+      "unattributed_contacts": 0
+    },
+    "live_armor": [
+      [
+        65,
+        447
+      ],
+      [
+        66,
+        447
+      ],
+      [
+        67,
+        447
+      ],
+      [
+        68,
+        447
+      ],
+      [
+        69,
+        447
+      ]
+    ],
+    "setup": {
+      "gear": [
+        17,
+        1,
+        7
+      ],
+      "armor": [
+        447,
+        3
+      ],
+      "quest": 905,
+      "stage": 23,
+      "area": 1,
+      "duration": 3100
+    },
+    "first_faint_s": 75.484,
+    "first_60s": {
+      "seconds": 59.937,
+      "hp_start": 5777,
+      "hp_end": 5696,
+      "damage": 81,
+      "recovery": 0,
+      "hp_per_minute": 81.1,
+      "hunter_lost": 107,
+      "hunter_loss_per_minute": 107.1,
+      "faints": 0,
+      "large_heals": 0,
+      "apart_seconds": 0
+    },
+    "first_180s": {
+      "seconds": 179.984,
+      "hp_start": 5777,
+      "hp_end": 5696,
+      "damage": 81,
+      "recovery": 0,
+      "hp_per_minute": 27.0,
+      "hunter_lost": 109,
+      "hunter_loss_per_minute": 36.3,
+      "faints": 1,
+      "large_heals": 0,
+      "apart_seconds": 93.66
+    },
+    "first_300s": {
+      "seconds": 299.984,
+      "hp_start": 5777,
+      "hp_end": 5682,
+      "damage": 95,
+      "recovery": 0,
+      "hp_per_minute": 19.0,
+      "hunter_lost": 261,
+      "hunter_loss_per_minute": 52.2,
+      "faints": 2,
+      "large_heals": 1,
+      "apart_seconds": 174.09
+    }
+  },
+  {
+    "tag": "heavy_11_7_HR9-905-1",
+    "quest": 905,
+    "species": 57,
+    "weapon": "Heavy Bowgun",
+    "attack": 195,
+    "affinity": 0,
+    "outcome": "third_faint",
+    "kill_s": null,
+    "approach_s": 57.25,
+    "start_hunter_hp": 100,
+    "meeting_hp": 100,
+    "engagement": {
+      "controller_range_cm": 735,
+      "in_range_s": 35.99,
+      "drawn_in_range_s": 30.31,
+      "reacting_in_range_s": 4.34
+    },
+    "total": {
+      "seconds": 269.312,
+      "hp_start": 5617,
+      "hp_end": 5539,
+      "damage": 78,
+      "recovery": 0,
+      "hp_per_minute": 17.4,
+      "hunter_lost": 358,
+      "hunter_loss_per_minute": 79.8,
+      "faints": 3,
+      "large_heals": 1,
+      "apart_seconds": 162.25
+    },
+    "projectiles": {
+      "release_actions": 11,
+      "hit_releases": 10,
+      "contacts": 10,
+      "unattributed_contacts": 0
+    },
+    "live_armor": [
+      [
+        65,
+        447
+      ],
+      [
+        66,
+        447
+      ],
+      [
+        67,
+        447
+      ],
+      [
+        68,
+        447
+      ],
+      [
+        69,
+        447
+      ]
+    ],
+    "setup": {
+      "gear": [
+        11,
+        1,
+        7
+      ],
+      "armor": [
+        447,
+        3
+      ],
+      "quest": 905,
+      "stage": 23,
+      "area": 1,
+      "duration": 3100
+    },
+    "first_faint_s": 48.531,
+    "first_60s": {
+      "seconds": 59.968,
+      "hp_start": 5617,
+      "hp_end": 5539,
+      "damage": 78,
+      "recovery": 0,
+      "hp_per_minute": 78.0,
+      "hunter_lost": 105,
+      "hunter_loss_per_minute": 105.1,
+      "faints": 1,
+      "large_heals": 0,
+      "apart_seconds": 0.56
+    },
+    "first_180s": {
+      "seconds": 179.984,
+      "hp_start": 5617,
+      "hp_end": 5539,
+      "damage": 78,
+      "recovery": 0,
+      "hp_per_minute": 26.0,
+      "hunter_lost": 210,
+      "hunter_loss_per_minute": 70.0,
+      "faints": 2,
+      "large_heals": 0,
+      "apart_seconds": 91.39
+    }
+  },
+  {
+    "tag": "great_26_1_G4-11459-26",
+    "quest": 11459,
+    "species": 86,
+    "weapon": "Greatbow",
+    "attack": 140,
+    "affinity": 80,
+    "outcome": "third_faint",
+    "kill_s": null,
+    "approach_s": 47.844,
+    "start_hunter_hp": 100,
+    "meeting_hp": 85,
+    "engagement": {
+      "controller_range_cm": 955,
+      "in_range_s": 16.91,
+      "drawn_in_range_s": 15.72,
+      "reacting_in_range_s": 0.2
+    },
+    "total": {
+      "seconds": 430.985,
+      "hp_start": 10848,
+      "hp_end": 10730,
+      "damage": 118,
+      "recovery": 0,
+      "hp_per_minute": 16.4,
+      "hunter_lost": 385,
+      "hunter_loss_per_minute": 53.6,
+      "faints": 3,
+      "large_heals": 2,
+      "apart_seconds": 272.2
+    },
+    "projectiles": {
+      "release_actions": 2,
+      "hit_releases": 2,
+      "contacts": 2,
+      "unattributed_contacts": 0
+    },
+    "live_armor": [
+      [
+        161,
+        1067
+      ],
+      [
+        162,
+        1067
+      ],
+      [
+        163,
+        1067
+      ],
+      [
+        164,
+        1067
+      ],
+      [
+        165,
+        1067
+      ]
+    ],
+    "setup": {
+      "gear": [
+        26,
+        26,
+        1
+      ],
+      "armor": [
+        1067,
+        6
+      ],
+      "quest": 11459,
+      "stage": 22,
+      "area": 2,
+      "duration": 3100
+    },
+    "plants": {
+      "starts": 3,
+      "releases": 2,
+      "contact_window_drops": [
+        22,
+        82
+      ],
+      "sampled_draws": 3,
+      "reaction_interruptions": 1,
+      "unresolved": 0,
+      "timed_releases": 2,
+      "median_draw_s": 4.813,
+      "max_planted_drift_cm": 0
+    },
+    "release_count_agrees": true,
+    "first_faint_s": 58.797,
+    "first_60s": {
+      "seconds": 59.953,
+      "hp_start": 10848,
+      "hp_end": 10819,
+      "damage": 29,
+      "recovery": 0,
+      "hp_per_minute": 29.0,
+      "hunter_lost": 135,
+      "hunter_loss_per_minute": 135.1,
+      "faints": 1,
+      "large_heals": 1,
+      "apart_seconds": 0
+    },
+    "first_180s": {
+      "seconds": 179.938,
+      "hp_start": 10848,
+      "hp_end": 10819,
+      "damage": 29,
+      "recovery": 0,
+      "hp_per_minute": 9.7,
+      "hunter_lost": 153,
+      "hunter_loss_per_minute": 51.0,
+      "faints": 1,
+      "large_heals": 1,
+      "apart_seconds": 110.45
+    },
+    "first_300s": {
+      "seconds": 299.985,
+      "hp_start": 10848,
+      "hp_end": 10819,
+      "damage": 29,
+      "recovery": 0,
+      "hp_per_minute": 5.8,
+      "hunter_lost": 192,
+      "hunter_loss_per_minute": 38.4,
+      "faints": 1,
+      "large_heals": 2,
+      "apart_seconds": 210.5
+    }
+  },
+  {
+    "tag": "bow_17_11_G4-11459-1",
+    "quest": 11459,
+    "species": 86,
+    "weapon": "Bow",
+    "attack": 320,
+    "affinity": 0,
+    "outcome": "third_faint",
+    "kill_s": null,
+    "approach_s": 47.891,
+    "start_hunter_hp": 100,
+    "meeting_hp": 85,
+    "engagement": {
+      "controller_range_cm": 735,
+      "in_range_s": 1.3,
+      "drawn_in_range_s": 0.0,
+      "reacting_in_range_s": 0.41
+    },
+    "total": {
+      "seconds": 515.515,
+      "hp_start": 11424,
+      "hp_end": 11424,
+      "damage": 0,
+      "recovery": 0,
+      "hp_per_minute": 0.0,
+      "hunter_lost": 385,
+      "hunter_loss_per_minute": 44.8,
+      "faints": 3,
+      "large_heals": 2,
+      "apart_seconds": 412.64
+    },
+    "projectiles": {
+      "release_actions": 0,
+      "hit_releases": 0,
+      "contacts": 0,
+      "unattributed_contacts": 0
+    },
+    "live_armor": [
+      [
+        161,
+        1067
+      ],
+      [
+        162,
+        1067
+      ],
+      [
+        163,
+        1067
+      ],
+      [
+        164,
+        1067
+      ],
+      [
+        165,
+        1067
+      ]
+    ],
+    "setup": {
+      "gear": [
+        17,
+        1,
+        11
+      ],
+      "armor": [
+        1067,
+        6
+      ],
+      "quest": 11459,
+      "stage": 22,
+      "area": 2,
+      "duration": 3100
+    },
+    "first_faint_s": 54.515,
+    "first_60s": {
+      "seconds": 59.937,
+      "hp_start": 11424,
+      "hp_end": 11424,
+      "damage": 0,
+      "recovery": 0,
+      "hp_per_minute": 0.0,
+      "hunter_lost": 135,
+      "hunter_loss_per_minute": 135.1,
+      "faints": 1,
+      "large_heals": 1,
+      "apart_seconds": 0
+    },
+    "first_180s": {
+      "seconds": 179.968,
+      "hp_start": 11424,
+      "hp_end": 11424,
+      "damage": 0,
+      "recovery": 0,
+      "hp_per_minute": 0.0,
+      "hunter_lost": 153,
+      "hunter_loss_per_minute": 51.0,
+      "faints": 1,
+      "large_heals": 1,
+      "apart_seconds": 114.81
+    },
+    "first_300s": {
+      "seconds": 299.984,
+      "hp_start": 11424,
+      "hp_end": 11424,
+      "damage": 0,
+      "recovery": 0,
+      "hp_per_minute": 0.0,
+      "hunter_lost": 192,
+      "hunter_loss_per_minute": 38.4,
+      "faints": 1,
+      "large_heals": 1,
+      "apart_seconds": 234.83
+    }
+  },
+  {
+    "tag": "heavy_11_11_G4-11459-1",
+    "quest": 11459,
+    "species": 86,
+    "weapon": "Heavy Bowgun",
+    "attack": 320,
+    "affinity": 0,
+    "outcome": "third_faint",
+    "kill_s": null,
+    "approach_s": 48.235,
+    "start_hunter_hp": 100,
+    "meeting_hp": 85,
+    "engagement": {
+      "controller_range_cm": 735,
+      "in_range_s": 6.01,
+      "drawn_in_range_s": 0.0,
+      "reacting_in_range_s": 5.4
+    },
+    "total": {
+      "seconds": 373.375,
+      "hp_start": 10848,
+      "hp_end": 10848,
+      "damage": 0,
+      "recovery": 0,
+      "hp_per_minute": 0.0,
+      "hunter_lost": 533,
+      "hunter_loss_per_minute": 85.7,
+      "faints": 3,
+      "large_heals": 5,
+      "apart_seconds": 222.28
+    },
+    "projectiles": {
+      "release_actions": 0,
+      "hit_releases": 0,
+      "contacts": 0,
+      "unattributed_contacts": 0
+    },
+    "live_armor": [
+      [
+        161,
+        1067
+      ],
+      [
+        162,
+        1067
+      ],
+      [
+        163,
+        1067
+      ],
+      [
+        164,
+        1067
+      ],
+      [
+        165,
+        1067
+      ]
+    ],
+    "setup": {
+      "gear": [
+        11,
+        1,
+        11
+      ],
+      "armor": [
+        1067,
+        6
+      ],
+      "quest": 11459,
+      "stage": 22,
+      "area": 2,
+      "duration": 3100
+    },
+    "first_faint_s": 58.843,
+    "first_60s": {
+      "seconds": 59.922,
+      "hp_start": 10848,
+      "hp_end": 10848,
+      "damage": 0,
+      "recovery": 0,
+      "hp_per_minute": 0.0,
+      "hunter_lost": 185,
+      "hunter_loss_per_minute": 185.2,
+      "faints": 1,
+      "large_heals": 2,
+      "apart_seconds": 0
+    },
+    "first_180s": {
+      "seconds": 179.937,
+      "hp_start": 10848,
+      "hp_end": 10848,
+      "damage": 0,
+      "recovery": 0,
+      "hp_per_minute": 0.0,
+      "hunter_lost": 203,
+      "hunter_loss_per_minute": 67.7,
+      "faints": 1,
+      "large_heals": 2,
+      "apart_seconds": 110.5
+    },
+    "first_300s": {
+      "seconds": 299.984,
+      "hp_start": 10848,
+      "hp_end": 10848,
+      "damage": 0,
+      "recovery": 0,
+      "hp_per_minute": 0.0,
+      "hunter_lost": 335,
+      "hunter_loss_per_minute": 67.0,
+      "faints": 2,
+      "large_heals": 3,
+      "apart_seconds": 176.88
+    }
+  }
+]

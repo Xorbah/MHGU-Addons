@@ -72,7 +72,7 @@ static bool guest(uint32_t addr,void *dst,size_t len){
 static uint32_t word(uint32_t addr){uint32_t v=0;guest(addr,&v,4);return v;}
 #include "multiplayer.h"
 
-// 0.20.5, GU 1.4.0, Greatbow build local-native-xXb65uQr.
+// 0.20.5, GU 1.4.0. Both supported builds share the hunter layout.
 // Validate the file before using the link map. Unknown builds keep the stock HUD.
 static bool verified(void){
     const char *mods=getenv("MHGU_MODS_DIR");
@@ -80,10 +80,15 @@ static bool verified(void){
     if(!mods || snprintf(path,sizeof path,"%s/MHGU Definitive Edition/exefs/subsdk3",mods)>=(int)sizeof path)return false;
     FILE *file=fopen(path,"rb");
     if(!file)return false;
-    static unsigned char data[135361];
+#ifdef GB_GUILD_TRIALS
+    static unsigned char data[136024+1];
+#else
+    static unsigned char data[135988+1];
+#endif
     size_t n=fread(data,1,sizeof data,file);
+    bool complete=feof(file) && !ferror(file);
     fclose(file);
-    if(n!=sizeof data-1)return false;
+    if(!complete || !n || n==sizeof data)return false;
     BCRYPT_ALG_HANDLE alg;
     unsigned char hash[32];
     if(BCryptOpenAlgorithmProvider(&alg,BCRYPT_SHA256_ALGORITHM,NULL,0))return false;
@@ -91,7 +96,8 @@ static bool verified(void){
     BCryptCloseAlgorithmProvider(alg,0);
     if(result)return false;
     for(int i=0;i<32;i++)snprintf(hex+i*2,3,"%02x",hash[i]);
-    return !strcmp(hex,"f94bca3825a3678eb6a9c2af5b79212f1e474cc7f1fed2d6dbff9deab0fd03d2");
+    native_map=map_for(n,hex);
+    return native_map!=NULL;
 }
 
 // A short bronze strike with a brighter fifth. Build the static buffer once,
@@ -152,7 +158,7 @@ static bool sample(void){
     uint32_t actor=word(mgr+28+4*slot);
     if(!actor)return false;
     Draw state;
-    if(!guest(0x02fd5000+172984+396*slot,&state,sizeof state)||
+    if(!guest(GB_STATES+GB_STRIDE*slot,&state,sizeof state)||
        state.actor!=actor||!state.phase||state.phase>RECOVER||state.brace>USED)return false;
     uint32_t info=word(actor+0x13c4),gear=word(info+28);
     if((gear&31)!=26 || !(gear>>16) || (gear>>16)>55)return false;

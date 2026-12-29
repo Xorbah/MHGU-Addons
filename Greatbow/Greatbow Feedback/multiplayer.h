@@ -1,11 +1,32 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// GU 1.4.0 and Greatbow local-native-xXb65uQr only. Invoked on game callbacks.
+// GU 1.4.0 and verified Greatbow builds only. Invoked on game callbacks.
 // All hit tests still go through the original hit and reconciliation handlers.
 #include "shot_link.h"
 enum { GB_BASE=0x02fd5000, GB_STATES=GB_BASE+172984, GB_STRIDE=396,
        UPDATE=0x488954, HIT_TEST=0x370968, SPARK=0x3798cc,
-       SET_ACTION=0x4831e0, COMMIT_ACTION=0x4ab670,
-       DIRT=GB_BASE+0x5264, SOUND=GB_BASE+0x5368 };
+       SET_ACTION=0x4831e0, COMMIT_ACTION=0x4ab670 };
+// The supported images share the state layout but have different code maps.
+typedef struct { size_t size; const char *sha; uint32_t dirt, sound; } NativeMap;
+static const NativeMap images[]={
+    {135360,"f94bca3825a3678eb6a9c2af5b79212f1e474cc7f1fed2d6dbff9deab0fd03d2",0x5264,0x5368},
+    {135728,"797c1f80990c32934b7c651d9214bcd4518f6b0addfac58ffb57107e3569075f",0x53d4,0x54d8},
+    {135988,"624294445110040d108b3e915f3649ae3508f4eaff8503e778f9fe465fd785be",0x54ec,0x55f0},
+#ifdef GB_GUILD_TRIALS
+    // Pinned Guild damage, velocity and recovery images, in that order.
+    {136008,"090b4e4e77f9adadfd0323c05277d93e45f385acce98c2577c3a06add26195ba",0x5118,0x5460},
+    {136012,"be8a0037d7308d85a998df04330885969fd6054487474474aae165c20649f594",0x5118,0x5460},
+    {135980,"36d92efeb0053aa3a692bf623fcf6ffa3d398d6f266f16b1cac3187d0f648036",0x5118,0x5460},
+    // One extra draw guard and revised precision, each tested separately.
+    {136024,"b13ca41c9fa01261a70a2a65634b721aa7e965e78ae665abf3ac2be5f54df6e5",0x5118,0x5460},
+    {136008,"d846e8954ad65b274c177f221f7a39a030897b0e4dbf63fddd73d2b38b75ae92",0x5118,0x5460}
+#endif
+};
+static const NativeMap *native_map;
+static const NativeMap *map_for(size_t size,const char *sha){
+    for(size_t i=0;i<sizeof images/sizeof images[0];i++)
+        if(size==images[i].size && !strcmp(sha,images[i].sha))return &images[i];
+    return NULL;
+}
 typedef struct __attribute__((aligned(16))) { uint32_t r[16]; uint8_t rest[448]; } Cpu;
 typedef void (*Handler)(Cpu *);
 static uint32_t (*add_handler)(const char*,Handler);
@@ -322,9 +343,9 @@ static void show_late(Cpu *c,uint32_t actor,const float point[3]){
     uint32_t scratch=(c->r[13]-32)&~15u;
     if(scratch<0x200000||scratch>=0xefffffe0)return;
     memcpy((void*)(uintptr_t)(0x10000000000ull+scratch),point,12);
-    c->r[13]=scratch;c->r[0]=actor;c->r[1]=2801;c->r[2]=scratch;invoke(c,DIRT);
+    c->r[13]=scratch;c->r[0]=actor;c->r[1]=2801;c->r[2]=scratch;invoke(c,GB_BASE+native_map->dirt);
     *c=saved;
-    c->r[13]=scratch;c->r[0]=actor;c->r[1]=6;c->r[2]=scratch;invoke(c,SOUND);
+    c->r[13]=scratch;c->r[0]=actor;c->r[1]=6;c->r[2]=scratch;invoke(c,GB_BASE+native_map->sound);
     *c=saved;
 }
 // A release can overtake the preceding arrow or just its own draw. Always
