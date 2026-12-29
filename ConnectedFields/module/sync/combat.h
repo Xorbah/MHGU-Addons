@@ -20,12 +20,23 @@ static double seconds(void){
     QueryPerformanceCounter(&t);
     return t.QuadPart/clock_rate;
 }
+#include "verdant_boom.h"
+static void birch_watch(const char *,uint32_t,uint32_t,uint32_t);
 static void camera_matrix(GuestCpu *cpu,uint32_t fn){
     uint32_t dest=cpu->r[0],cam=cpu->r[1];
+    static __thread uint64_t observed_view,observed_projection;
+    uint64_t *last=fn==VIEW?&observed_view:&observed_projection;
+    bool probe=trace && frame && *last!=*frame;
+    if(probe){
+        *last=*frame;
+        birch_watch(fn==VIEW?"view-in":"projection-in",0,0,0);
+    }
     call_next(cpu,fn);
+    if(probe)birch_watch(fn==VIEW?"view-out":"projection-out",0,0,0);
     float ratio,m[16];
     if(!cam||!guest(cam+0x38,&ratio,4)||
        !(fabsf(ratio-16.f/9)<.01f||fabsf(ratio-*aspect)<.01f)||!guest(dest,m,64))return;
+    if(fn==VIEW)verdant_view(cam,dest,m);
     AcquireSRWLockExclusive(&combat_lock);
     int i=0;
     while(i<7 && views[i].camera && views[i].camera!=cam)i++;
@@ -152,7 +163,7 @@ static bool already_shown(const ReceiptCursor *c,uint32_t epoch,uint32_t seq){
 static void mark_shown(ReceiptCursor *c,uint32_t epoch,uint32_t seq,unsigned amount){
     c->seen[seq%HISTORY]=(SeenHit){seq,amount,epoch};
 }
-/* Called on the drawing thread only, after the normal label queue. */
+/* Called under thicket_lock after the normal label queue. */
 static bool settle(ReceiptCursor *c,const Receipt *r,double now,Recap *out){
     if(!receipt_valid(r))return false;
     Receipt *p=&c->paid;
@@ -200,7 +211,18 @@ static SRWLOCK receipt_lock=SRWLOCK_INIT;
 static double receipt_at,owner_at,sent_at;
 static uint32_t owner_actor,owner_info;
 static ReceiptCursor cursor;
+#include "birch_end.h"
+static SRWLOCK birch_delivery_lock=SRWLOCK_INIT;
+static BirchDelivered birch_delivered;
+
 static Recap recap;
+#include "thicket_events.h"
+static SRWLOCK thicket_lock=SRWLOCK_INIT;
+static ThicketLabels unseen;
+static Recap resumed_recap;
+static uint32_t resumed_epoch;
+static bool thicket_visible;
+static bool thicket_publication_allowed(void);
 
 static void bind_receipt(uint32_t en,uint32_t info,uint16_t id,double now){
     if(!sending.epoch || owner_actor!=en || owner_info!=info || sending.id!=id ||
@@ -213,6 +235,7 @@ static void bind_receipt(uint32_t en,uint32_t info,uint16_t id,double now){
     owner_at=now;
 }
 static void share_receipt(uint32_t en,uint32_t info){
+    if(!thicket_publication_allowed())return;
     if(!clock_rate||!field_link()||word(en+0x1428)!=info||
        (word(en+0x1054)&255)!=1||!(word(en+0x7420)&255))return;
     double now=seconds();
@@ -266,7 +289,48 @@ static bool update_recap(double now){
     return recap.count && now>=recap.start && now-recap.start<5.;
 }
 
-static void queue_number(Number n,const char *kind);
+
+/* Trace metadata lives beside the number ring, never in a packet or Number.
+   All kind strings passed to queue_number are string literals. */
+typedef struct {
+    uint64_t key;
+    const char *kind;
+    unsigned flags;
+    bool remote;
+} AlderLabel;
+enum { ALDER_SUBMIT=1, ALDER_EXPIRE=2, ALDER_OUTSIDE=4, ALDER_PROJECTION=8, ALDER_CAMERA=16 };
+static AlderLabel alder_slots[MAX_HITS];
+
+static inline uint64_t alder_key(uint32_t epoch,uint32_t seq){
+    return epoch && seq ? ((uint64_t)epoch<<32)|seq : 0;
+}
+static void alder_trace(AlderLabel a,const Number *n,const char *event,float age){
+    if(!a.key)return;
+    host->log("[alder-label] %s role %s epoch %u seq %u target %08x kind %s amount %d tone %d age %.6f submitted %u offscreen %u projection %u no_camera %u\n",
+        event,a.remote?"guest":"owner",(unsigned)(a.key>>32),(unsigned)a.key,(unsigned)n->target,
+        a.kind,n->amount,n->tone,age,!!(a.flags&ALDER_SUBMIT)?1u:0u,!!(a.flags&ALDER_OUTSIDE)?1u:0u,
+        !!(a.flags&ALDER_PROJECTION)?1u:0u,!!(a.flags&ALDER_CAMERA)?1u:0u);
+}
+/* Claim one observation only while the same queue slot is still present.
+   Never log while holding combat_lock. A replaced slot or game exit has no
+   inferred expiry. A submit means a recorded draw command, not presentation. */
+static void alder_observe(unsigned slot,AlderLabel seen,const Number *n,unsigned flag,float age){
+    if(!seen.key || (seen.flags&(flag|ALDER_EXPIRE)))return;
+    bool changed=false;
+    AcquireSRWLockExclusive(&combat_lock);
+    AlderLabel *live=&alder_slots[slot];
+    if(live->key==seen.key && live->remote==seen.remote && !(live->flags&(flag|ALDER_EXPIRE)) &&
+       numbers[slot].target==n->target && numbers[slot].start==n->start){
+        live->flags|=flag;
+        seen=*live;
+        changed=true;
+    }
+    ReleaseSRWLockExclusive(&combat_lock);
+    if(changed && (flag==ALDER_SUBMIT || flag==ALDER_EXPIRE))
+        alder_trace(seen,n,flag==ALDER_SUBMIT?"submit":"expire",age);
+}
+
+static void queue_number(Number n,const char *kind,uint64_t key,bool remote);
 static void accept_number(const void *data,uint32_t len){
     if(!pair_mode || !clock_rate || len!=sizeof(FieldHit))return;
     FieldHit v;
@@ -286,7 +350,8 @@ static void accept_number(const void *data,uint32_t len){
     if(write_hit-read_hit>HIT_QUEUE)read_hit=write_hit-HIT_QUEUE;
     ReleaseSRWLockExclusive(&inbox_lock);
 }
-static void send_number(Number n,uint16_t id,const char *kind,const float center[3]){
+static uint64_t send_number(Number n,uint16_t id,const char *kind,const float center[3]){
+    if(!thicket_publication_allowed())return 0;
     uint32_t info=word(n.target+0x1428);
     AcquireSRWLockExclusive(&receipt_lock);
     bind_receipt(n.target,info,id,n.start);
@@ -300,9 +365,10 @@ static void send_number(Number n,uint16_t id,const char *kind,const float center
     for(unsigned j=0;j<3;j++)v.offset[j]=n.pos[j]-center[j];
     transmit(&v,sizeof v);
     if(trace)host->log("[field-%s] sent %u amount %u\n",v.tone==3?"loss":"hit",v.seq,v.amount);
+    return trace?alder_key(epoch,sequence):0;
 }
 /* The network callback never looks up actors or changes game state.
-   Resolve the local actor and validate the position on the drawing thread. */
+   Resolve the local actor on a game tick or on the next draw. */
 static void take_numbers(void){
     if(!pair_mode)return;
     FieldArrival batch[HIT_QUEUE];
@@ -339,8 +405,18 @@ static void take_numbers(void){
             if(trace)host->log("[field-anchor] %u center %.1f %.1f %.1f offset %.1f %.1f %.1f\n",
                 v->seq,pos[0],pos[1],pos[2],v->offset[0],v->offset[1],v->offset[2]);
             mark_shown(&cursor,v->epoch,v->seq,v->amount);
-            queue_number(n,v->tone==3?"unassigned":"confirmed");
+            /* Record only a delivered number for the unique matched actor.
+               This never enqueues, withholds or re-colors a hit. */
+            AcquireSRWLockExclusive(&birch_delivery_lock);
+            birch_delivered=(BirchDelivered){en,info,v->id,v->epoch,v->seq,
+                                            v->amount,v->tone,batch[i].at};
+            ReleaseSRWLockExclusive(&birch_delivery_lock);
+            thicket_note(&unseen,v->epoch,v->amount,batch[i].at);
+            const char *label_kind=v->tone==3?"unassigned":"confirmed";
+            uint64_t key=trace?alder_key(v->epoch,v->seq):0;
+            queue_number(n,label_kind,key,true);
             if(trace)host->log("[field-%s] received %u amount %u\n",v->tone==3?"loss":"hit",v->seq,v->amount);
+            if(trace && key)alder_trace((AlderLabel){key,label_kind,0,true},&n,"queued",-1.f);
             break;
         }
     }
@@ -485,8 +561,8 @@ static void observe_loss(uint32_t en,uint32_t info,bool owner){
     Number n={.start=now,.target=en,.amount=amount,.tone=3};
     memcpy(n.pos,center,sizeof center);
     n.pos[1]+=110.f;
-    send_number(n,(uint16_t)id,"unassigned",center);
-    if(show_damage)queue_number(n,"unassigned");
+    uint64_t key=send_number(n,(uint16_t)id,"unassigned",center);
+    if(show_damage)queue_number(n,"unassigned",key,false);
 }
 
 /* One large target in the paired night quest. Track the owner on the map
@@ -520,6 +596,7 @@ static void receive_track(const void *data,uint32_t len){
     ReleaseSRWLockExclusive(&track_lock);
 }
 static void share_track(uint32_t en,uint32_t info){
+    if(!thicket_publication_allowed())return;
     static double last;
     static uint32_t sequence,hp;
     if(!clock_rate||!field_link()||word(en+0x1428)!=info||(word(en+0x1054)&255)!=1||
@@ -592,7 +669,7 @@ static float separation(const float a[3],const float b[3]){
 }
 
 static bool follow_sample(FollowState *s,FieldSample p,double now,uint32_t id,
-                          float pos[3],uint32_t *health,bool corroborated){
+                          float pos[3],uint32_t *health,bool corroborated,bool relocked){
     double age=now-p.time;
     float error=separation(pos,p.pos);
     if(!p.serial||p.id!=id||!p.health||!*health||p.health>99999||*health>99999||
@@ -618,7 +695,8 @@ static bool follow_sample(FollowState *s,FieldSample p,double now,uint32_t id,
         s->good=0;
         s->recovering=false;
         s->last=now;
-        if(!corroborated || !s->matched_at || now<s->matched_at || now-s->matched_at>4. ||
+        if(!corroborated || now<s->matched_at ||
+           ((!s->matched_at || now-s->matched_at>4.) && !relocked) ||
            *health<p.health || *health-p.health>240){
             s->bridge=0;
             return false;
@@ -1679,7 +1757,24 @@ static LedgeHold ledge;
 static Rollback history;
 static uint32_t bound_actor,bound_info,bound_epoch;
 
-static void local_close(void){
+#include "thicket_history.h"
+static ThicketHistory thicket;
+#include "thicket_flight.h"
+static ThicketFlight departure;
+#include "thicket_relock.h"
+static ThicketRelock relock;
+#include "alder_ground.h"
+static AlderGuard alder;
+#include "cedar_flight.h"
+#include "elm_ground.h"
+static ElmHistory elm_history;
+static void elm_reset_history(void){rollback_clear(&history);elm_clear(&elm_history);}
+#include "cedar_chart.h"
+static LarchFlight larch;
+#include "coppice.h"
+static Coppice coppice;
+static void birch_reset(void);
+static void local_close(void){elm_clear(&elm_history);birch_reset();coppice_clear(&coppice);alder_clear(&alder);
     if(local_page)UnmapViewOfFile(local_page);
     if(page_handle)CloseHandle(page_handle);
     local_page=NULL;page_handle=NULL;
@@ -1705,14 +1800,140 @@ static bool local_quest(void){
     uint32_t data=word(quest+0xa4);
     return data && word(data+8)==10106;
 }
+#include "birch_floor.h"
 static SRWLOCK pose_lock=SRWLOCK_INIT;
 static ChartPose chart_pose;
+/* Render-thread state. Both chart() and draw_effects() run in present().
+   A draw after the chart stops enumerating dead actors can still observe a
+   real native zero. Failed guest reads never stand in for zero. */
+typedef struct {
+    uint32_t actor,info,seq;
+    uint64_t frame;
+    bool hidden;
+} BirchEndChart;
+static BirchEndChart birch_end_chart;
+static BirchEnd birch_end;
+static BirchReading birch_pass;
+static LONG birch_version;
+static void birch_forget(void){
+    birch_end=(BirchEnd){0};birch_pass=(BirchReading){0};birch_end_chart=(BirchEndChart){0};
+}
+static bool birch_native(uint32_t en,uint32_t info,uint32_t id,uint32_t *hp){
+    uint8_t owner,area;
+    uint16_t target;
+    return en && info && id<10000 && word(en+0x1428)==info &&
+           guest(en+0x7420,&owner,sizeof owner) && !owner &&
+           guest(en+0x1054,&area,sizeof area) && area==1 &&
+           guest(info+0x1b6,&target,sizeof target) && target==id &&
+           guest(info+0x370,hp,sizeof *hp) && word(en+0x1428)==info;
+}
+static bool birch_single(uint32_t en,uint32_t info){
+    uint32_t manager=word(0x1a51fe0),actors[10];
+    if(!manager || !guest(manager+0x1c,actors,sizeof actors))return false;
+    unsigned count=0;
+    for(unsigned i=0;i<10;i++){
+        uint32_t a=actors[i],ref;
+        uint16_t id;
+        if(!a)continue;
+        if(!guest(a+0x1428,&ref,sizeof ref))return false;
+        if(!ref)continue;
+        if(!guest(ref+0x1b6,&id,sizeof id))return false;
+        if(id>=10000)continue;
+        if(a!=en || ref!=info || ++count>1)return false;
+    }
+    return count==1;
+}
+static void birch_observe(void){
+    birch_pass=(BirchReading){0};
+    BirchEndChart c=birch_end_chart;
+    birch_end_chart=(BirchEndChart){0};
+    BirchReading a=birch_end.prior;
+    if(!c.actor && !a.actor)return;
+    if(!local_page || publisher || !clock_rate || !frame || !field_link() || !local_quest()){
+        birch_forget();return;
+    }
+    LONG version=local_page->version;
+    if(!version || (version&1))return;
+    MemoryBarrier();
+    uint32_t epoch=local_page->epoch;
+    FieldSample p=local_page->sample;
+    bool explicit_zero=(local_page->owner_agrees&0x10000u)!=0;
+    MemoryBarrier();
+    if(version!=local_page->version)return;
+    uint32_t en=c.actor?c.actor:a.actor,info=c.actor?c.info:a.info,hp;
+    if(!birch_native(en,info,p.id,&hp) || !birch_single(en,info)){
+        if(trace && a.actor)host->log("[birch-end] unbound %llu epoch %u\n",
+                                     (unsigned long long)*frame,epoch);
+        birch_forget();return;
+    }
+    AcquireSRWLockShared(&track_lock);
+    FieldTrack m=latest_track;
+    double marked=latest_at;
+    ReleaseSRWLockShared(&track_lock);
+    AcquireSRWLockShared(&receipt_lock);
+    Receipt r=latest_receipt;
+    double rat=receipt_at;
+    ReleaseSRWLockShared(&receipt_lock);
+    AcquireSRWLockShared(&birch_delivery_lock);
+    BirchDelivered delivery=birch_delivered;
+    ReleaseSRWLockShared(&birch_delivery_lock);
+    bool chart=c.frame==*frame && c.actor==en && c.info==info && c.seq==m.seq;
+    /* The local owner page and the independently received marker must
+       agree now. Keep the observed guest value separate from both. */
+    BirchReading v={
+        .actor=en,.info=info,.id=p.id,.epoch=epoch,.serial=p.serial,.marker=m.seq,
+        .receipt=r.seq,.local_hp=hp,.owner_hp=p.health,.marker_hp=m.health,.newest=r.amount[0],
+        .now=seconds(),.published=p.time,.marked=marked,.received=rat,
+        .frame=*frame,.chart=chart,.hidden=chart && c.hidden,.unique=true,
+        .matched=receipt_valid(&r) && epoch && r.epoch==epoch && r.id==p.id &&
+                 valid_track(&m) && m.id==p.id && separation(m.pos,p.pos)<=32.f &&
+                 version==local_page->version,
+        .explicit_zero=explicit_zero,.hit=delivery
+    };
+    unsigned decision=birch_end_step(&birch_end,v);
+    if(decision&BIRCH_GAUGE){birch_pass=v;birch_version=version;}
+    if(trace && (decision || (!a.actor && birch_end.prior.actor)))
+        host->log("[birch-end] %s frame %llu now %.6f epoch %u actor %u info %u id %u owner %u hp %u at %.6f marker %u hp %u at %.6f receipt %u at %.6f hit %u amount %u at %.6f native %u chart %d hidden %d matched %d explicit %d eligible %d\n",
+            (decision&BIRCH_NATIVE)?"native-zero":(decision&BIRCH_LOST)?"lost":
+            (decision&BIRCH_WAIT)?"pending":"watch",
+            (unsigned long long)v.frame,v.now,v.epoch,en,info,v.id,v.serial,v.owner_hp,
+            v.published,v.marker,v.marker_hp,v.marked,v.receipt,v.received,v.hit.seq,
+            v.hit.amount,v.hit.at,v.local_hp,v.chart,v.hidden,v.matched,
+            explicit_zero,!!(decision&BIRCH_GAUGE));
+}
+static bool birch_stale_gauge(uint32_t en,uint32_t info,uint32_t id){
+    BirchReading v=birch_pass;
+    if(!v.frame || v.frame!=*frame || en!=v.actor || info!=v.info || id!=v.id ||
+       !local_page || publisher || !field_link() || !local_quest())return false;
+    uint32_t hp;
+    if(!birch_native(en,info,id,&hp) || hp!=1 || !birch_single(en,info))return false;
+    AcquireSRWLockShared(&track_lock);
+    bool same=latest_track.seq==v.marker && latest_track.id==id && latest_at==v.marked &&
+              !latest_track.health && valid_track(&latest_track);
+    ReleaseSRWLockShared(&track_lock);
+    AcquireSRWLockShared(&receipt_lock);
+    same=same && latest_receipt.epoch==v.epoch && latest_receipt.id==id &&
+         latest_receipt.seq==v.receipt && receipt_at==v.received;
+    ReleaseSRWLockShared(&receipt_lock);
+    AcquireSRWLockShared(&birch_delivery_lock);
+    same=same && birch_delivered.epoch==v.hit.epoch && birch_delivered.seq==v.hit.seq &&
+         birch_delivered.at==v.hit.at;
+    ReleaseSRWLockShared(&birch_delivery_lock);
+    double draw=seconds();
+    if(!(same && draw>=v.now && draw-v.now<=.016 && draw-v.published<=.100 &&
+         draw-v.marked<=.160 && draw-v.received<=.350 && draw-v.hit.at<=.180))return false;
+    MemoryBarrier();
+    return local_page->version==birch_version;
+}
+
 
 static void commit_pose(uint32_t en,uint32_t info,uint32_t epoch,FieldSample p,unsigned action){
     AcquireSRWLockExclusive(&pose_lock);
     chart_pose=(ChartPose){p,epoch,en,info,action};
     ReleaseSRWLockExclusive(&pose_lock);
 }
+#include "birch_chart.h"
+#include "hazel_hp.h"
 static bool night_marker(uint32_t en,uint32_t info,float *marker){
     float native[3]={marker[0],marker[1],marker[2]};
     FieldTrack packet=track_marker(en,info,marker);
@@ -1734,6 +1955,15 @@ static bool night_marker(uint32_t en,uint32_t info,float *marker){
             use=true;
         }
     }
+    if(!publisher && hp && packet.health){
+        if(trace)birch_watch("chart",en,info,hp);
+        if(birch_display(c,packet,en,info,hp,now,native,use)){
+            memcpy(marker,c.sample.pos,sizeof c.sample.pos);
+            use=true;
+        }
+    }
+    if(!publisher && frame && hp && hp<=BIRCH_WATCH_HP && packet.seq)
+        birch_end_chart=(BirchEndChart){en,info,packet.seq,*frame,marker[0]<-100000.f};
     if(trace){
         static uint64_t shown;
         if(shown!=*frame){
@@ -1767,6 +1997,34 @@ static void local_publish(uint32_t en,uint32_t info){
     /* The Area 1 history needs corroboration on the ground too. */
     local_page->owner_agrees=(local_page->action==GU_TRAVEL || echo_ground(p.pos)) &&
         guest(info+0x40,status_pos,sizeof status_pos) && separation(status_pos,p.pos)<32.f;
+    if(local_page->action!=GU_TRAVEL && thicket_ground(p.pos) &&
+       guest(info+0x40,status_pos,sizeof status_pos) && separation(status_pos,p.pos)<32.f)
+        local_page->owner_agrees|=2u;
+    if((larch_gate(p.pos) || larch_end(p.pos)) &&
+       guest(info+0x40,status_pos,sizeof status_pos) && separation(status_pos,p.pos)<32.f)
+        local_page->owner_agrees|=4u;
+    /* Isolated corroboration bit, not an expansion of the other ground
+       or flight checks. Older publishers leave the bit clear. */
+    if(elm_deck(p.pos) && local_page->action!=GU_TRAVEL){
+        uint16_t elm_action;
+        if(guest(en+0x73e0,&elm_action,sizeof elm_action) &&
+           elm_action==local_page->action && guest(info+0x40,status_pos,sizeof status_pos) &&
+           separation(status_pos,p.pos)<=16.f)
+            local_page->owner_agrees|=ELM_OWNER_STATUS;
+    }
+    /* word() uses zero as a read-failure fallback. Only a separately
+       successful native read can certify a zero for gauge rendering.
+       This bit is local shared-page metadata, never an auxiliary packet. */
+    if(!p.health){
+        uint32_t native_hp;
+        uint16_t native_id;
+        uint8_t owns,area;
+        if(word(en+0x1428)==info && guest(en+0x7420,&owns,sizeof owns) && owns &&
+           guest(en+0x1054,&area,sizeof area) && area==1 &&
+           guest(info+0x1b6,&native_id,sizeof native_id) && native_id==p.id &&
+           guest(info+0x370,&native_hp,sizeof native_hp) && !native_hp &&
+           word(en+0x1428)==info)local_page->owner_agrees|=0x10000u;
+    }
     flight_note(&local_page->trail,epoch,en,info,p,local_page->action);
     InterlockedIncrement(&local_page->version);
     if(trace){
@@ -1791,11 +2049,131 @@ static void local_after_collision(uint32_t actors[10]){
         en=a;info=b;
     }
     if(en){
+        birch_resolve(en,info);
         local_publish(en,info);
         share_track(en,info);
     }
 }
+
+static bool alder_readback(uint32_t en,uint32_t info,FieldSample p,const float target[3]){
+    float a[3],b[3];
+    return word(en+0x1428)==info && !(word(en+0x7420)&255) &&
+           (word(en+0x1054)&255)==1 && (word(info+0x1b6)&65535u)==p.id &&
+           word(info+0x370)==p.health && guest(en+0x40,a,sizeof a) &&
+           guest(info+0x40,b,sizeof b) && separation(a,target)<.05f &&
+           separation(b,target)<.05f;
+}
+/* The transport may change concurrently. Recheck both live channels and
+   the publication version independently, even in observation-only builds. */
+static bool alder_recheck(AlderProof v,FieldSample p,LONG version,const float native[3]){
+    if(!local_page || publisher || !field_link() || !local_quest() ||
+       !alder_readback(v.actor,v.info,p,native))return false;
+    AcquireSRWLockShared(&receipt_lock);
+    bool bound=latest_receipt.epoch==v.epoch && latest_receipt.id==p.id;
+    double receipt=receipt_at;
+    ReleaseSRWLockShared(&receipt_lock);
+    AcquireSRWLockShared(&track_lock);
+    FieldTrack marker=latest_track;
+    double at=latest_at;
+    ReleaseSRWLockShared(&track_lock);
+    if(!bound || !valid_track(&marker) || marker.id!=p.id || marker.health!=p.health ||
+       (int32_t)(marker.seq-v.marker)<0 || !(separation(marker.pos,p.pos)<320.f))return false;
+    double now=seconds();
+    if(!(now>=v.now && now>=p.time && now-p.time<=.060 &&
+         now>=receipt && now-receipt<=.55 && now>=at && now-at<.25))return false;
+    MemoryBarrier();
+    return !(version&1) && version==local_page->version;
+}
+
+static CoppiceCheck coppice_read(uint32_t en,uint32_t info,uint32_t epoch,
+                     FieldSample p,FieldSample m,unsigned action,LONG version,
+                     uint32_t marker,uint32_t before,uint32_t after,bool ground){
+    CoppiceCheck c={.p=p,.prior=m,.actor=en,.info=info,.epoch=epoch,.before=before,.after=after,
+        .good=follower.good,.bridge=follower.bridge,.paused=follower.paused,.recovering=follower.recovering};
+    float other[3];
+    if(!ground || !local_page || publisher || !field_link() || !local_quest() ||
+       action==GU_TRAVEL || (word(en+0x73e0)&65535u)==GU_TRAVEL ||
+       trip.armed || trip.airborne || trip.landed || trip.settling || ledge.epoch ||
+       departure.pause || larch.epoch || bound_actor!=en || bound_info!=info || epoch!=bound_epoch ||
+       word(en+0x1428)!=info || (word(en+0x7420)&255) || (word(en+0x1054)&255)!=1 ||
+       (word(info+0x1b6)&65535u)!=p.id || word(info+0x370)!=after ||
+       !guest(en+0x40,c.pos,sizeof c.pos) || !guest(info+0x40,other,sizeof other) ||
+       !(separation(c.pos,other)<16.f))return c;
+    AcquireSRWLockShared(&receipt_lock);
+    Receipt r=latest_receipt;
+    double rat=receipt_at;
+    ReleaseSRWLockShared(&receipt_lock);
+    AcquireSRWLockShared(&track_lock);
+    FieldTrack t=latest_track;
+    double at=latest_at;
+    ReleaseSRWLockShared(&track_lock);
+    c.now=seconds();c.marker_age=c.now-at;c.receipt_age=c.now-rat;
+    c.seq=r.seq;c.total=r.total;c.amount=r.amount[0];c.marker=t.seq;
+    MemoryBarrier();
+    c.verified=receipt_valid(&r) && r.epoch==epoch && r.id==p.id &&
+        valid_track(&t) && t.seq==marker && t.id==p.id && t.health==p.health &&
+        separation(t.pos,p.pos)<=80.f && !(version&1) && version==local_page->version;
+    return c;
+}
+/* Never create a new follower qualification. Let the unmodified
+   ordinary follower consume the exact observation on a scratch state.
+   A declined, bridged or HP-changing step cannot receive a full pose. */
+static bool cedar_handoff(FollowState *out,const FollowState *current,
+                          FieldSample p,double now,uint32_t id,const float pos[3],
+                          uint32_t before,bool corroborated){
+    if(current->good<3 || current->paused || current->recovering || current->bridge ||
+       !larch_fresh(current->previous,p) || current->previous.id!=id ||
+       !before || before!=p.health || !(now>=current->matched_at &&
+       now-current->matched_at<=.18))return false;
+    FollowState trial=*current;
+    uint32_t hp=before;
+    float native[3]={pos[0],pos[1],pos[2]};
+    if(!follow_sample(&trial,p,now,id,native,&hp,corroborated,false) ||
+       hp!=before || trial.good<3 || trial.paused || trial.recovering || trial.bridge ||
+       trial.matched_at!=now || !larch_equal(trial.previous,p))return false;
+    *out=trial;
+    return true;
+}
+/* Same-process guest only. The sampled page, party point, receipt,
+   status block and actor must all still match at the ordinary commit. */
+static ElmReading elm_read(uint32_t en,uint32_t info,uint32_t epoch,FieldSample p,
+                           unsigned action,LONG version,uint32_t marker,
+                           const float expected[3],uint32_t hp){
+    uint32_t quest,read;
+    uint16_t move;
+    float root[3],status[3];
+    if(!local_page || publisher || !field_link() || !local_quest() ||
+       en!=bound_actor || info!=bound_info || epoch!=bound_epoch ||
+       !guest(0x1a8ad90,&quest,sizeof quest) || !quest ||
+       !version || (version&1) || version!=local_page->version ||
+       !(local_page->owner_agrees&ELM_OWNER_STATUS) || local_page->epoch!=epoch ||
+       local_page->action!=action || !larch_equal(local_page->sample,p) ||
+       !birch_single(en,info) || !birch_native(en,info,p.id,&read) || read!=hp ||
+       !guest(en+0x73e0,&move,sizeof move) || move==GU_TRAVEL ||
+       !guest(en+0x40,root,sizeof root) || !guest(info+0x40,status,sizeof status) ||
+       !(separation(expected,root)<.05f && separation(root,status)<=16.f))
+        return (ElmReading){0};
+    AcquireSRWLockShared(&receipt_lock);
+    AcquireSRWLockShared(&track_lock);
+    Receipt r=latest_receipt;
+    FieldTrack t=latest_track;
+    double at=latest_at,delivered=receipt_at;
+    ReleaseSRWLockShared(&track_lock);
+    ReleaseSRWLockShared(&receipt_lock);
+    double now=seconds();
+    MemoryBarrier();
+    if(version!=local_page->version || !receipt_valid(&r) || r.id!=p.id ||
+       r.epoch!=epoch || !valid_track(&t) || t.id!=p.id || t.seq!=marker ||
+       t.health!=p.health || !elm_deck(p.pos))return (ElmReading){0};
+    return (ElmReading){.point=p,.actor=en,.info=info,.quest=quest,.epoch=epoch,
+        .marker=t.seq,.seq=r.seq,.total=r.total,.amount=r.amount[0],
+        .action=action,.local_action=move,.now=now,.marker_age=now-at,
+        .receipt_age=now-delivered,.party={t.pos[0],t.pos[1],t.pos[2]},
+        .bound=true,.status=true,.matched=true};
+}
+
 static void local_follow(uint32_t actors[10]){
+    hazel.ready=(HazelMark){0};
     if(!local_page||publisher)return;
     uint32_t en=0,info=0,context=word(0x1a8ca48);
     if(!clock_rate||!context||word(context+0x30)!=1||!field_link()||!local_quest())goto reset;
@@ -1806,8 +2184,8 @@ static void local_follow(uint32_t actors[10]){
         en=a;info=b;
     }
     if(!en||(word(en+0x1054)&255)!=1||(word(en+0x7420)&255))goto reset;
-    if(bound_actor!=en||bound_info!=info){
-        bound_actor=en;bound_info=info;ledge=(LedgeHold){0};hops=(HopWindow){0};follower=(FollowState){0};echo_clear(&echoes);forget_trip(&trip);rollback_clear(&history);
+    if(bound_actor!=en||bound_info!=info){coppice_clear(&coppice);alder_clear(&alder);larch_clear(&larch);tf_clear(&departure);
+        bound_actor=en;bound_info=info;relock_clear(&relock);thicket_clear(&thicket);ledge=(LedgeHold){0};hops=(HopWindow){0};follower=(FollowState){0};echo_clear(&echoes);forget_trip(&trip);elm_reset_history();
     }
     static uint32_t tried;
     bool retried=false;
@@ -1815,16 +2193,18 @@ read_page:
     ;
     LONG version=local_page->version;
     if(!version)goto reset;
-    if(version&1)return;
+    if(version&1){coppice_clear(&coppice);return;}
     MemoryBarrier();
     uint32_t epoch=local_page->epoch;
     unsigned action=local_page->action;
-    bool owner_agrees=local_page->owner_agrees!=0;
+    bool owner_agrees=(local_page->owner_agrees&1u)!=0;
+    bool ground_agrees=(local_page->owner_agrees&2u)!=0;
+    bool larch_status=owner_agrees || (local_page->owner_agrees&4u)!=0;
     FieldSample p=local_page->sample,middle=local_page->previous;
     FlightHistory trail={0};
     if(action==GU_TRAVEL)trail=local_page->trail;
     MemoryBarrier();
-    if(version!=local_page->version)return;
+    if(version!=local_page->version){coppice_clear(&coppice);return;}
     double now=seconds();
     if(!retried && retry_flight(&trip,p,action,epoch,bound_epoch,now,tried)){
         tried=p.serial;
@@ -1842,7 +2222,7 @@ read_page:
     }
     uint32_t id=word(info+0x1b6)&65535;
     if(!epoch||p.id!=id||!p.health)goto reset;
-    if(epoch!=bound_epoch){ledge=(LedgeHold){0};hops=(HopWindow){0};follower=(FollowState){0};echo_clear(&echoes);forget_trip(&trip);rollback_clear(&history);bound_epoch=epoch;}
+    if(epoch!=bound_epoch){coppice_clear(&coppice);alder_clear(&alder);larch_clear(&larch);tf_clear(&departure);relock_clear(&relock);thicket_clear(&thicket);ledge=(LedgeHold){0};hops=(HopWindow){0};follower=(FollowState){0};echo_clear(&echoes);forget_trip(&trip);elm_reset_history();bound_epoch=epoch;}
     AcquireSRWLockShared(&receipt_lock);
     bool same_hunt=latest_receipt.epoch==epoch && latest_receipt.id==id;
     double receipt_age=now-receipt_at;
@@ -1852,6 +2232,7 @@ read_page:
        are never copied into game state. */
     AcquireSRWLockShared(&track_lock);
     bool identified=latest_track.tag==FIELD_TRACK_TAG && latest_track.id==id && latest_track.health;
+    FieldTrack departure_marker=latest_track; /* under track_lock */
     double marker_age=now-latest_at;
     bool live=identified && marker_age>=0 && marker_age<.45;
     bool corroborated=live && now-latest_at<.25 && latest_track.health==p.health &&
@@ -1868,7 +2249,52 @@ read_page:
         separation(latest_track.pos,trip.last.pos)<320.f);
     ReleaseSRWLockShared(&track_lock);
     if(!identified || marker_age<0.)goto reset;
+    if(coppice.high.p.serial && (action==GU_TRAVEL || !ground_agrees ||
+       trip.armed || trip.airborne || trip.landed || trip.settling || ledge.epoch ||
+       departure.pause || larch.epoch || (word(en+0x73e0)&65535u)==GU_TRAVEL ||
+       (word(en+0x7420)&255) || (word(en+0x1054)&255)!=1 ||
+       !p.health || !word(info+0x370)))coppice_clear(&coppice);
+    if(coppice.cut.p.serial && (coppice.cut.p.health!=p.health ||
+       now-coppice.cut.now>2.50 || action==GU_TRAVEL || !live || receipt_age>.50 ||
+       departure_marker.health!=p.health))coppice_clear(&coppice);
     if(!live || receipt_age>.9 || now-p.time>.18){
+        if(coppice.cut.p.serial){
+            CoppiceCheck paused=coppice_read(en,info,epoch,p,middle,action,version,
+                    departure_marker.seq,p.health,p.health,ground_agrees);
+            if(coppice_pause(&coppice,paused) && trace)
+                host->log("[coppice] pause %u low %u marker %u receipt %u\n",p.serial,p.health,paused.marker,paused.seq);
+        }
+        if(trace && thicket.count && thicket_ground(p.pos))
+            host->log("[larch-ground] pause %u epoch %u last %u samples %u age %.6f live %d marker %.6f receipt %.6f status %d confirmed %d near %d\n",
+                p.serial,epoch,thicket.last.serial,thicket.count,now-p.time,live,marker_age,
+                receipt_age,ground_agrees,thicket.confirmed==thicket.checked,thicket.nearby==thicket.checked);
+        if(alder.tip.serial){
+            AlderProof av={epoch,en,info,departure_marker.seq,action,now,marker_age,
+                           receipt_age,corroborated,ground_agrees};
+            bool eligible=!trip.armed && !trip.airborne && !trip.landed && !trip.settling &&
+                !ledge.epoch && !departure.pause && !larch.epoch &&
+                word(info+0x370)==p.health && word(en+0x1428)==info &&
+                !(word(en+0x7420)&255) && version==local_page->version;
+            bool kept=eligible && alder_pause(&alder,&thicket,av,p,live,
+                follower.good>=3 && !follower.paused && !follower.bridge &&
+                !follower.recovering && follower.matched_at==alder.bind.now);
+            if(!eligible)alder_clear(&alder);
+            if(trace && kept)
+                host->log("[alder] sealed %u count %u epoch %u actor %u info %u id %u hp %u marker %u age %.6f endpoint %.2f %.2f %.2f\n",
+                    p.serial,alder.count,epoch,en,info,p.id,p.health,av.marker,now-p.time,
+                    alder.endpoint[0],alder.endpoint[1],alder.endpoint[2]);
+        }
+        larch_pause(&larch,p,now,live && receipt_age<=.9);
+        bool had_departure=departure.pause>0.;
+        if(tf_interrupt(&departure,epoch,en,info,p,action,now,
+                live && receipt_age<=.9 && marker_age<.30 &&
+                departure_marker.health==p.health && tf_origin(departure_marker.pos),owner_agrees)
+           && !had_departure && trace)
+            host->log("[thicket] interrupted-lift %u epoch %u age %.4f\n",p.serial,epoch,now-p.time);
+        thicket_clear(&thicket);
+        if(trip.armed || trip.airborne || trip.landed || trip.settling || ledge.epoch)
+            relock_clear(&relock);
+        else relock_pause(&relock,en,info,epoch,p,now,action,live && receipt_age<=.9);
         echo_clear(&echoes);
         ledge=(LedgeHold){0};
         if(trace && follower.good)host->log("[replica] pause %u local %.4f marker %.4f receipt %.4f\n",
@@ -1880,12 +2306,12 @@ read_page:
         if(!keep && (!trip.landed || now-trip.last.time>=1.))forget_trip(&trip);
         if(trace && keep)host->log("[valley-hold] %u last %u age %.5f\n",
                                   p.serial,trip.last.serial,now-p.time);
-        rollback_clear(&history);
+        elm_reset_history();
         return;
     }
     float pos[3],status[3];
     if(!guest(en+0x40,pos,sizeof pos)||!guest(info+0x40,status,sizeof status)||
-       !(separation(pos,status)<32.f))return;
+       !(separation(pos,status)<32.f)){coppice_clear(&coppice);larch_clear(&larch);alder_clear(&alder);relock_clear(&relock);return;}
     uint32_t hp=word(info+0x370),before=hp;
     if(!hp||hp>99999||p.health>99999)goto reset;
     float initial=separation(pos,p.pos);
@@ -1893,10 +2319,10 @@ read_page:
     bool repeat=flight_repeat(&trip,p,action,now,before,on_path,held);
     bool was_held=ledge.epoch!=0;
     int deck=ledge_step(&ledge,&trip,epoch,p,now,action,pos,before,corroborated,owner_agrees);
-    if(deck==LEDGE_REJECT){echo_clear(&echoes);forget_trip(&trip);rollback_clear(&history);}
-    if(deck==LEDGE_WAIT){
+    if(deck==LEDGE_REJECT){echo_clear(&echoes);forget_trip(&trip);elm_reset_history();}
+    if(deck==LEDGE_WAIT){coppice_clear(&coppice);alder_clear(&alder);relock_clear(&relock);
         echo_clear(&echoes);
-        hops=(HopWindow){0};rollback_clear(&history);
+        hops=(HopWindow){0};elm_reset_history();
         if(trace)host->log("[ledge] hold %u changes %u stable %u y %.1f\n",
                            p.serial,ledge.changes,ledge.stable,p.pos[1]);
         return;
@@ -1925,6 +2351,52 @@ read_page:
     int runout=move==TRAVEL_NONE && !contact && !align ?
         landing_runout(&approach,&trip,&trail,epoch,p,now,action,pos,before,
                        corroborated,on_path,owner_agrees,runout_repeat) : 0;
+    bool recovered_departure=false;
+    if(move!=TRAVEL_NONE || contact || align || runout || trip.airborne || trip.landed ||
+       trip.settling || deck!=LEDGE_IDLE)tf_clear(&departure);
+    else if(tf_step(&departure,epoch,en,info,p,action,now,pos,before,departure_marker,marker_age,
+                    owner_agrees,trip.armed && follower.good>=3 && !follower.paused &&
+                    !follower.bridge && !follower.recovering && now>=follower.matched_at &&
+                    now-follower.matched_at<.25)){
+        /* Route proof is consumed. Use the unmodified current-pose commit
+           and its final actor/ownership/HP checks. No replay HP path. */
+        recovered_departure=true;
+        move=TRAVEL_LAND;
+        forget_trip(&trip);
+    }
+    int larch_move=LARCH_IDLE;
+    bool cedar_commit=false;
+    FollowState cedar_accepted={0};
+    uint32_t larch_hp=before;
+    bool larch_active=larch.last.serial!=0;
+    if(move!=TRAVEL_NONE || contact || align || runout || deck!=LEDGE_IDLE || resumed ||
+       trip.armed || trip.airborne || trip.landed || trip.settling || departure.pause)
+        larch_clear(&larch);
+    else if(larch.epoch || larch_gate(p.pos)){
+        LarchCheck proof={
+            .epoch=epoch,.actor=en,.info=info,.action=action,.now=now,
+            .marker_age=marker_age,.receipt_age=receipt_age,.marker=departure_marker,
+            .status=larch_status,.matched=follower.good>=3 && !follower.paused &&
+                !follower.recovering && !follower.bridge && now>=follower.matched_at &&
+                now-follower.matched_at<=.18,
+            .seen=action==GU_TRAVEL && flight_seen(&trail,epoch,p,now,
+                      now-marker_age,departure_marker.pos)
+        };
+        larch_move=larch_step(&larch,proof,&trail,p,pos,before,&larch_hp);
+        if(larch.cedar && larch_move==LARCH_AIR){
+            cedar_commit=owner_agrees && larch_hp==before &&
+                cedar_handoff(&cedar_accepted,&follower,p,now,id,pos,before,corroborated);
+            if(!cedar_commit)larch_move=larch_clear(&larch);
+        }
+        if(trace && larch_active && !larch.last.serial)
+            host->log("[larch] release %u action %u age %.4f marker %.4f hp %u owner %u\n",
+                       p.serial,action,now-p.time,marker_age,before,p.health);
+        if(larch_move==LARCH_HOLD){alder_clear(&alder);return;}
+        if(larch_move>=LARCH_AIR){
+            move=larch_move==LARCH_AIR?TRAVEL_AIR:TRAVEL_LAND;
+            forget_trip(&trip);
+        }
+    }
     if(trace && (runout || (approach.landed && !approach.departed &&
         action==GU_TRAVEL && now-approach.landed<=1.25)))
         host->log("[runout-check] %u prev %u age %.5f direct %d path %d owner %d native %.2f %.2f %.2f target %.2f %.2f %.2f kind %d\n",
@@ -1948,12 +2420,41 @@ read_page:
     if(trace && action==GU_TRAVEL && (trip.armed || trip.airborne || move!=TRAVEL_NONE))
         host->log("[glide-flight] %u age %.4f seen %d match %d repeat %d move %d\n",
                   p.serial,now-p.time,on_path,flight_match,repeat,move);
+    if(move==TRAVEL_NONE && !contact && !align && !runout && !repeat &&
+       deck==LEDGE_IDLE && !resumed && trip.settling &&
+       cedar_touch(&trip,&trail,epoch,p,departure_marker,now,marker_age,receipt_age,
+                   action,pos,status,before,on_path,owner_agrees) &&
+       word(en+0x1428)==info && !(word(en+0x7420)&255) &&
+       (word(en+0x1054)&255)==1 && word(info+0x370)==before &&
+       (word(info+0x1b6)&65535u)==p.id && seconds()-p.time<=.050 &&
+       version==local_page->version){
+        commit_pose(en,info,epoch,p,action);
+        if(trace)host->log("[cedar] touchdown map %u stable %u marker %u hp %u gap %.2f\n",
+            p.serial,trip.stable,departure_marker.seq,before,separation(pos,p.pos));
+    }
     bool restore=false;
     if(move!=TRAVEL_NONE || trip.airborne || trip.landed || action==GU_TRAVEL)
-        rollback_clear(&history);
+        elm_reset_history();
     else
         restore=rollback(&history,p,now,pos,before,follower.good>=3 &&
             now-follower.matched_at<.25,corroborated);
+    /* Native playback can overwrite both HP and position with an old
+       ground snapshot. Only the fresh, independently corroborated local
+       sample is ever committed. The old tuple is evidence, not a target. */
+    bool replay=false;
+    if(move!=TRAVEL_NONE || contact || align || runout || action==GU_TRAVEL ||
+       trip.armed || trip.airborne || trip.landed || trip.settling || resumed)
+        thicket_clear(&thicket);
+    else replay=thicket_replay(&thicket,epoch,p,now,action,pos,before,
+        follower.good>=3 && !follower.bridge && !follower.paused &&
+        now>=follower.matched_at && now-follower.matched_at<.20,corroborated,ground_agrees);
+    if(trace && action!=GU_TRAVEL && thicket_ground(p.pos) && p.pos[2]<=-11500.f &&
+       (thicket.checked==now || initial>=1400.f))
+        host->log("[larch-ground] sample %u epoch %u actor %u info %u id %u action %u time %.6f age %.6f marker %.6f receipt %.6f party %d status %d history %u confirmed %d near %d bridge %u replay %d old %.2f %.2f %.2f hp %u current %.2f %.2f %.2f owner %u\n",
+            p.serial,epoch,en,info,p.id,action,p.time,now-p.time,marker_age,receipt_age,
+            corroborated,ground_agrees,thicket.count,thicket.confirmed==now,thicket.nearby==now,
+            follower.bridge,replay,pos[0],pos[1],pos[2],before,p.pos[0],p.pos[1],p.pos[2],p.health);
+    if(replay)restore=true;
     if(move==TRAVEL_LAND)runout_repeat=0;
     bool echo=false;
     if(move!=TRAVEL_NONE || restore || contact || align || runout || action==GU_TRAVEL ||
@@ -1964,17 +2465,55 @@ read_page:
             !follower.bridge && now>=follower.matched_at && now-follower.matched_at<=.12;
         echo=echo_step(&echoes,epoch,p,now,action,pos,before,close_match,corroborated,owner_agrees);
         if(trace && echoes.started)host->log("[echo-start] %u gap %.2f hp %u age %.5f\n",p.serial,initial,before,now-p.time);
-        if(echo)rollback_clear(&history);
+        if(echo)elm_reset_history();
     }
-    if(move!=TRAVEL_NONE || restore || contact || align || runout || echo){
+    if(move!=TRAVEL_NONE || restore || contact || align || runout || echo){coppice_clear(&coppice);alder_clear(&alder);relock_clear(&relock);
         if(word(en+0x1428)!=info||(word(en+0x7420)&255)||word(info+0x370)!=before)goto reset;
+        if(larch_move>=LARCH_AIR &&
+           (version!=local_page->version || (word(info+0x1b6)&65535u)!=p.id ||
+            (word(en+0x1054)&255)!=1 || seconds()-p.time>.090)){
+            larch_clear(&larch);return;
+        }
         /* Only the current host position. Historical coordinates and HP
            establish identity and are never used as replacement values. */
         memcpy((void*)(0x10000000000ull+info+0x40),p.pos,sizeof p.pos);
         memcpy((void*)(0x10000000000ull+en+0x40),p.pos,sizeof p.pos);
         hops=(HopWindow){0};
-        follower=(FollowState){.previous=p,.paused=true};
+        follower=cedar_commit?cedar_accepted:(FollowState){.previous=p,.paused=true};
         commit_pose(en,info,epoch,p,action);
+        if(cedar_commit && trace)
+            host->log("[cedar] ascent %u route %u index %u gap %.2f marker %u hp %u age %.6f\n",
+                p.serial,larch.cedar,p.serial-larch.gate.serial-1u,initial,departure_marker.seq,before,now-p.time);
+        if(larch_move>=LARCH_AIR){
+            /* Only a proved rewind to a previously observed higher HP
+               can lower the guest ceiling. Use the current publication. */
+            if(larch_hp<before && larch_hp==p.health && larch_hp &&
+               word(en+0x1428)==info && !(word(en+0x7420)&255) && word(info+0x370)==before)
+                memcpy((void*)(0x10000000000ull+info+0x370),&larch_hp,sizeof larch_hp);
+            if(trace)host->log("[larch] flight %u phase %d gap %.2f marker %u age %.4f hp %u to %u owner %u\n",
+                p.serial,larch_move,initial,departure_marker.seq,now-p.time,before,word(info+0x370),p.health);
+        }
+        if(trace && recovered_departure)
+            host->log("[thicket] interrupted-land %u epoch %u marker %u at %.2f %.2f %.2f hp %u\n",
+                      p.serial,epoch,departure_marker.seq,p.pos[0],p.pos[1],p.pos[2],before);
+        if(replay){
+            /* Require two successive live owner observations, including
+               the previous slot in this same versioned publication. */
+            uint32_t safe=before;
+            if(middle.serial && middle.serial+1u==p.serial && middle.id==p.id &&
+               middle.health>=p.health && middle.health<=before &&
+               before-p.health<=240 && p.time>middle.time && p.time-middle.time<.15 &&
+               separation(middle.pos,p.pos)<300.f+6600.f*(p.time-middle.time))
+                safe=middle.health;
+            if(safe<before && word(info+0x370)==before && word(en+0x1428)==info &&
+               !(word(en+0x7420)&255))
+                memcpy((void*)(0x10000000000ull+info+0x370),&safe,sizeof safe);
+            if(trace && (pos[2]>-11500.f || p.pos[2]>-11500.f))
+                host->log("[thicket] approach %u old %.1f %.1f %.1f current %.1f %.1f %.1f\n",
+                          p.serial,pos[0],pos[1],pos[2],p.pos[0],p.pos[1],p.pos[2]);
+            if(trace)host->log("[thicket] replay %u gap %.1f hp %u limit %u owner %u age %.4f\n",
+                               p.serial,initial,before,safe,p.health,now-p.time);
+        }
         if(deck==LEDGE_RECOVER){
             /* Reacquire from the position actually committed, then require
                the ordinary departure, ascent and corridor checks anew. */
@@ -2011,12 +2550,81 @@ read_page:
         ground_hold(&follower,p,now,action,pos,before,corroborated);
     if(holding && trace)host->log("[glide-ground] %u age %.4f gap %.1f prior %.4f hp %u owner %u action %u match %d\n",
         p.serial,now-p.time,initial,now-follower.matched_at,before,p.health,action,corroborated);
-    bool accepted=!holding && follow_sample(&follower,p,now,id,pos,&hp,corroborated);
+    bool plain=!holding && deck==LEDGE_IDLE && !resumed && !trip.armed &&
+        !trip.airborne && !trip.landed && !trip.settling && action!=GU_TRAVEL;
+    if(!plain)relock_clear(&relock);
+    bool strong=plain && ground_agrees && corroborated && marker_age<.25 && receipt_age<=.55;
+    AlderProof av={epoch,en,info,departure_marker.seq,action,now,marker_age,
+                   receipt_age,corroborated,ground_agrees};
+    bool alder_plain=plain && !departure.pause && !larch.epoch && !relock.actor &&
+        before==p.health && relock_patch(native) && relock_patch(p.pos);
+    if(!alder_plain)alder_clear(&alder);
+    else if(alder.sealed){
+        unsigned prior=alder.first.serial,tip=alder.tip.serial;
+        bool decision=alder_step(&alder,av,p,native,before,&follower);
+        if(trace && prior!=alder.first.serial && alder.first.serial)
+            host->log("[alder] witness %u tip %u old %u oldtime %.6f gap %.2f near %u age %.6f\n",
+                      p.serial,tip,alder.first.serial,alder.first.time,initial,alder.near_count,now-p.time);
+        if(trace && !alder.sealed)
+            host->log("[alder] expired %u tip %u hp %u status %d party %d gap %.2f age %.6f\n",
+                      p.serial,tip,before,ground_agrees,corroborated,initial,now-p.time);
+        if(decision){
+            unsigned first=alder.first.serial,second=alder.second.serial,n=alder.near_count;
+            double close=alder.close;
+            alder_clear(&alder); /* consume before any live attempt, including a veto */
+            bool checked=alder_recheck(av,p,version,native);
+            if(!checked){
+                if(trace)host->log("[alder] veto %u tip %u old %u %u age %.6f\n",
+                                   p.serial,tip,first,second,seconds()-p.time);
+            }else{
+                /* One distinct proved rewind. No historical target, HP or action writes. */
+                memcpy((void*)(0x10000000000ull+info+0x40),p.pos,sizeof p.pos);
+                memcpy((void*)(0x10000000000ull+en+0x40),p.pos,sizeof p.pos);
+                bool applied=alder_readback(en,info,p,p.pos);
+                if(trace)host->log("[alder] position %u tip %u old %u %u near %u since %.6f gap %.2f hp %u age %.6f verified %d at %.2f %.2f %.2f\n",
+                    p.serial,tip,first,second,n,now-close,initial,before,seconds()-p.time,
+                    applied,p.pos[0],p.pos[1],p.pos[2]);
+                if(!applied)goto reset;
+                relock_clear(&relock);elm_reset_history();echo_clear(&echoes);
+                thicket_clear(&thicket);hops=(HopWindow){0};
+                follower=(FollowState){.previous=p,.paused=true};
+                commit_pose(en,info,epoch,p,action);
+                return;
+            }
+        }
+    }
+    bool permission=plain && relock_step(&relock,&follower,en,info,epoch,p,now,action,native,before,strong);
+    /* Decide before ordinary HP reconciliation consumes the stale value.
+       A planned repair cannot override an ordinary rejection or a bridge. */
+    bool elm_candidate=ready && plain && distinct && !permission && !relock.actor &&
+        !departure.pause && !larch.epoch && !follower.bridge && !follower.paused &&
+        !follower.recovering && corroborated && elm_deck(p.pos) && p.health>1 &&
+        (local_page->owner_agrees&ELM_OWNER_STATUS) && version==local_page->version;
+    ElmReading elm_before={0};
+    uint32_t elm_witness=0;
+    if(elm_candidate && before>p.health && elm_strip(p.pos) && elm_shelf(native)){
+        elm_before=elm_read(en,info,epoch,p,action,version,departure_marker.seq,native,before);
+        elm_witness=elm_proof(&elm_history,&elm_before,middle,prev,native,before);
+    }
+    bool accepted=!holding && follow_sample(&follower,p,now,id,pos,&hp,corroborated,permission);
+    if(permission && (!accepted || !follower.bridge || hp!=before)){coppice_clear(&coppice);alder_clear(&alder);
+        relock_clear(&relock);return;
+    }
     if(trace && distinct && (p.serial%3==0 || initial>350.f)){
         host->log("[replica-check] %u age %.4f before %.1f after %.1f agree %d valid %d bridge %u hp %u owner %u\n",
             p.serial,now-p.time,initial,separation(pos,p.pos),corroborated,accepted,follower.bridge,before,p.health);
     }
     if(!accepted){
+        if(coppice.pause && distinct){
+            CoppiceCheck proof=coppice_read(en,info,epoch,p,middle,action,version,
+                    departure_marker.seq,before,before,strong && plain && !permission &&
+                    separation(native,pos)<.05f);
+            if(!(separation(proof.pos,native)<.05f))proof.verified=false;
+            if(coppice_step(&coppice,proof)){
+            if(trace)host->log("[coppice] would-restore %u high %u low %u marker %u receipt %u gap %.2f\n",
+                    p.serial,before,p.health,proof.marker,proof.seq,initial);
+            }
+        }
         if(distinct || follower.paused || !follower.good)hops=(HopWindow){0};
         return;
     }
@@ -2032,13 +2640,90 @@ read_page:
         host->log("[flight-lift] %u prev %u armed %u path %d owner %d use %d y %.2f regular %.2f final %.2f target %.2f\n",
             p.serial,approach.last.serial,approach.armed,on_path,owner_agrees,lift,
             native[1],regular,pos[1],p.pos[1]);
-    if(word(en+0x1428)!=info||(word(en+0x7420)&255)||word(info+0x370)!=before)return;
+    if(word(en+0x1428)!=info||(word(en+0x7420)&255)||word(info+0x370)!=before){relock_clear(&relock);coppice_clear(&coppice);alder_clear(&alder);return;}
+    bool elm_ordinary=elm_candidate && !hop && !lift && !follower.bridge &&
+        !follower.paused && !follower.recovering && follower.good>=3 &&
+        follower.matched_at==now && hp==p.health;
+    bool elm_commit=false;
+    if(elm_witness && elm_ordinary && hp<before && separation(pos,p.pos)>20.f){
+        ElmReading verify=elm_read(en,info,epoch,p,action,version,departure_marker.seq,native,before);
+        elm_commit=elm_identity(&elm_before,&verify) &&
+            elm_before.local_action==verify.local_action && elm_before.marker==verify.marker &&
+            elm_before.seq==verify.seq && elm_before.total==verify.total &&
+            elm_before.amount==verify.amount && verify.now>=elm_before.now &&
+            verify.now-elm_before.now<.010 &&
+            elm_proof(&elm_history,&verify,middle,prev,native,before)==elm_witness;
+    }
     if(hp!=before)memcpy((void*)(0x10000000000ull+info+0x370),&hp,sizeof hp);
+    if(elm_commit && word(info+0x370)==hp && version==local_page->version &&
+       word(en+0x1428)==info && !(word(en+0x7420)&255)){
+        /* Only replace the ordinary interpolated XYZ with this very sample.
+           No new HP write, action change, actor write site or credit path. */
+        for(unsigned j=0;j<3;j++)pos[j]=p.pos[j];
+        elm_history.consumed=p.serial;
+        elm_history.low=(ElmReading){0};
+    }else elm_commit=false;
     if(initial>FOLLOW_REST){
         memcpy((void*)(0x10000000000ull+info+0x40),pos,sizeof pos);
         memcpy((void*)(0x10000000000ull+en+0x40),pos,sizeof pos);
     }
+    if(elm_commit){
+        if(trace){
+            float a[3],b[3];
+            bool applied=guest(en+0x40,a,sizeof a) && guest(info+0x40,b,sizeof b) &&
+                separation(a,p.pos)<.05f && separation(b,p.pos)<.05f;
+            host->log("[elm] sample %u epoch %u witness %u marker %u receipt %u old %.2f %.2f %.2f hp %u current %.2f %.2f %.2f hp %u age %.5f gap %.2f verified %d\n",
+                p.serial,epoch,elm_witness,elm_before.marker,elm_before.seq,
+                native[0],native[1],native[2],before,p.pos[0],p.pos[1],p.pos[2],hp,
+                elm_before.now-p.time,initial,applied);
+        }
+    }else if(elm_ordinary && hp==before && initial<=120.f){
+        const float *committed=initial>FOLLOW_REST?pos:native;
+        ElmReading record=elm_read(en,info,epoch,p,action,version,departure_marker.seq,committed,hp);
+        elm_record(&elm_history,record,committed);
+    }
+    if(permission || (!follower.bridge && plain && (relock.actor || before>hp))){
+        float checked[3],other[3];
+        bool ok=strong && word(en+0x1428)==info && !(word(en+0x7420)&255) &&
+                word(info+0x370)==hp && guest(en+0x40,checked,sizeof checked) &&
+                guest(info+0x40,other,sizeof other) && separation(checked,other)<32.f &&
+                separation(checked,pos)<.05f;
+        if(!ok)relock_clear(&relock);
+        else if(permission){
+            for(unsigned k=0;k<3;k++)relock.output[k]=checked[k];
+            if(trace)host->log("[thicket] relock %u gap %.1f to %.1f hp %u owner %u proofs %u age %.4f\n",
+                    p.serial,initial,separation(checked,p.pos),before,p.health,relock.run,now-p.time);
+        }else relock_record(&relock,en,info,epoch,p,now,action,native,before,checked,hp,true);
+    }
+    if(alder_plain && !follower.bridge && !permission && distinct){
+        bool still=initial<=FOLLOW_REST && strong && before==hp && hp==p.health &&
+             !hop && !lift && follower.good>=3 && !follower.paused && !follower.recovering &&
+             follower.matched_at==now && alder_readback(en,info,p,native) &&
+             version==local_page->version && seconds()-p.time<=.060;
+        bool recorded=alder_record(&alder,&thicket,av,p,native,native,hp,still);
+        if(trace && recorded)
+            host->log("[alder] verified %u marker %u age %.6f hp %u sealed %u near %u at %.2f %.2f %.2f\n",
+                      p.serial,av.marker,now-p.time,hp,alder.tip.serial,alder.near_count,
+                      native[0],native[1],native[2]);
+    }
+    if(trace && plain && thicket.checked==now && thicket_ground(p.pos) && p.pos[2]<=-11500.f)
+        host->log("[larch-ground] accepted %u strong %d bridge %u wrote %d gap %.3f end %.2f %.2f %.2f hp %u\n",
+            p.serial,strong,follower.bridge,initial>FOLLOW_REST,initial,
+            initial>FOLLOW_REST?pos[0]:native[0],initial>FOLLOW_REST?pos[1]:native[1],
+            initial>FOLLOW_REST?pos[2]:native[2],hp);
+    if(coppice.pause)coppice_clear(&coppice);
+    if(trace && distinct && plain && strong && !permission && !follower.bridge && !hop && !lift &&
+       hp==p.health && initial<=100.f){
+        CoppiceCheck mark=coppice_read(en,info,epoch,p,middle,action,version,departure_marker.seq,before,hp,true);
+        coppice_record(&coppice,mark);
+        if(trace && coppice.cut.p.serial==p.serial)
+            host->log("[coppice] cut %u high %u low %u marker %u receipt %u\n",p.serial,before,hp,mark.marker,mark.seq);
+    }
     if(!follower.bridge)commit_pose(en,info,epoch,p,action);
+    if(ready && strong && distinct && !permission && !hop && !lift && !follower.bridge &&
+       before==hp && hp==p.health && !departure.pause && !larch.epoch && !relock.actor &&
+       initial<=100.f && !follower.paused && !follower.recovering)
+        hazel_note(en,info,epoch,p,version);
     if(trace && (hop || fabsf(native[1]-p.pos[1])>=90.f || fabsf(prev.pos[1]-p.pos[1])>=90.f))
         host->log("[glide-edge] %u prev %u dt %.4f origin %u dt %.4f path %.2f ready %d bridge %u\n",
             p.serial,prev.serial,p.time-prev.time,origin.serial,p.time-origin.time,
@@ -2056,18 +2741,18 @@ read_page:
     }
     return;
 reset:
-    ledge=(LedgeHold){0};
+    ledge=(LedgeHold){0};coppice_clear(&coppice);larch_clear(&larch);alder_clear(&alder);tf_clear(&departure);relock_clear(&relock);thicket_clear(&thicket);
     hops=(HopWindow){0};
-    echo_clear(&echoes);forget_trip(&trip);rollback_clear(&history);
+    echo_clear(&echoes);forget_trip(&trip);elm_reset_history();
     if(trace && follower.matched_at)host->log("[replica] released identity\n");
     follower=(FollowState){0};
 }
 
-static void emit_hit(uint32_t en,uint32_t status,int amount,int tone,const char *kind){
+static void emit_hit(uint32_t en,uint32_t status,int amount,int tone,const char *kind,BirchTicket before){
     if(amount<=0||amount>99999)return;
     unsigned id=word(status+0x1b6)&65535;
     bool confirmed=id<10000 && (word(en+0x1054)&255)==1 && field_link();
-    if(confirmed && !(word(en+0x7420)&255))return;
+    if(confirmed && (!thicket_publication_allowed() || !(word(en+0x7420)&255)))return;
     if(!confirmed&&!show_damage)return;
     Number n={.tone=tone,.amount=amount,.target=en,.start=seconds()};
     float center[3];
@@ -2077,10 +2762,12 @@ static void emit_hit(uint32_t en,uint32_t status,int amount,int tone,const char 
     if(!(distance<4000.f*4000.f)||(!n.pos[0]&&!n.pos[1]&&!n.pos[2])){
         memcpy(n.pos,center,12);n.pos[1]+=110;
     }
-    if(confirmed){record_number(n,status,id);send_number(n,(uint16_t)id,kind,center);}
-    if(show_damage)queue_number(n,kind);
+    uint64_t key=0;
+    if(confirmed && birch_stage(before,n,status,id,kind,center))return;
+    if(confirmed){record_number(n,status,id);key=send_number(n,(uint16_t)id,kind,center);}
+    if(show_damage)queue_number(n,kind,key,false);
 }
-static void queue_number(Number n,const char *kind){
+static void queue_number(Number n,const char *kind,uint64_t key,bool remote){
     uint32_t en=n.target;
     int amount=n.amount,tone=n.tone;
     AcquireSRWLockExclusive(&combat_lock);
@@ -2088,7 +2775,9 @@ static void queue_number(Number n,const char *kind){
     for(int i=0;i<MAX_HITS;i++)if(numbers[i].target==en && n.start-numbers[i].start<.65)
         used|=1u<<numbers[i].lane;
     while(n.lane<11 && (used&(1u<<n.lane)))n.lane++;
-    numbers[next_hit++%MAX_HITS]=n;
+    unsigned slot=next_hit++%MAX_HITS;
+    numbers[slot]=n;
+    if(trace)alder_slots[slot]=(AlderLabel){key,kind,0,remote};
     Lens cam=lens;
     ReleaseSRWLockExclusive(&combat_lock);
     if(trace){
@@ -2096,6 +2785,7 @@ static void queue_number(Number n,const char *kind){
         on_screen(&cam,n.pos,&sx,&sy);
         host->log("[damage] %s %d target %08x world %.0f %.0f %.0f screen %.3f %.3f camera %08x tone %d\n",
           kind,amount,en,n.pos[0],n.pos[1],n.pos[2],sx,sy,cam.camera,tone);
+        if(key && !remote)alder_trace((AlderLabel){key,kind,0,false},&n,"queued",-1.f);
     }
 }
 
@@ -2116,20 +2806,23 @@ static void observe_hit(GuestCpu *cpu){
     int16_t before[8];
     if(who<0||!guest(info+0x488,before,sizeof before)){call_next(cpu,HIT);return;}
     bool dead=terminal_before(en,info);
+    BirchTicket ticket=birch_before(en,info);
     call_next(cpu,HIT);
     if(word(en+0x1428)!=info)return;
     int amount=delta(info,before);
     /* On the owner, hitsync has already restored an ignored peer copy here. */
     if(amount>0||who==0)focus(en,info,who==0);
-    if(!dead)emit_hit(en,info,amount,who?1:burst?2:0,who?"peer":burst?"explosion":shot?"projectile":"melee");
+    if(!dead)emit_hit(en,info,amount,who?1:burst?2:0,who?"peer":burst?"explosion":shot?"projectile":"melee",ticket);
 }
 /* hitsync applies a remote report before entering the monster update. Its
    call to the normal aggro routine follows the addition of the part damage.
    Observe only this interval. A zero delta never produces a second number. */
-typedef struct {uint32_t en,info;int16_t parts[8];bool dead;} Pending;
+typedef struct {uint32_t en,info;int16_t parts[8];bool dead; BirchTicket ticket;} Pending;
 static __thread Pending *pending_report;
 static GuestHandler native_apply;
 static void share_effects(uint32_t en,uint32_t info);
+#include "alder_hp.h"
+#include "alder_hook.h"
 static void observe_apply(GuestCpu *cpu){
     Pending p={.en=cpu->r[0]};
     Pending *prev=pending_report;
@@ -2137,7 +2830,15 @@ static void observe_apply(GuestCpu *cpu){
     pending_report=p.info&&(word(p.en+0x7420)&255)&&
         (word(p.info+0x1b6)&65535)<10000&&guest(p.info+0x488,p.parts,sizeof p.parts)?&p:NULL;
     if(pending_report)p.dead=terminal_before(p.en,p.info);
+    if(pending_report)p.ticket=birch_before(p.en,p.info);
+    if(trace)birch_watch("update-in",p.en,p.info,0);
+    hazel_update(p.en,p.info);
+    AlderEntry alder_hp_start=trace ? alder_hp_enter(p.en,p.info) : (AlderEntry){0};
+    if(trace)birch_watch("apply-in",p.en,p.info,0);
     native_apply(cpu);
+    if(trace)birch_watch("apply-out",p.en,p.info,0);
+    if(trace)alder_hp_leave(alder_hp_start);
+    birch_resolve(p.en,p.info);
     observe_loss(p.en,p.info,pending_report!=NULL);
     if(pending_report){if(!local_page||!publisher)share_track(p.en,p.info);share_receipt(p.en,p.info);}
     if(pending_report&&show_status)share_effects(p.en,p.info);
@@ -2149,7 +2850,7 @@ static void observe_aggro(GuestCpu *cpu){
         int amount=delta(p->info,p->parts);
         if(amount>0){
             focus(p->en,p->info,false);
-            if(!p->dead)emit_hit(p->en,p->info,amount,1,"report");
+            if(!p->dead)emit_hit(p->en,p->info,amount,1,"report",p->ticket);
         }
     }
     call_next(cpu,AGGRO);
@@ -2160,10 +2861,11 @@ static void observe_blast(GuestCpu *cpu){
     int16_t before[8];
     bool valid=info&&guest(info+0x488,before,sizeof before);
     bool dead=valid&&terminal_before(en,info);
+    BirchTicket ticket=valid?birch_before(en,info):(BirchTicket){0};
     call_next(cpu,BLAST);
     if(valid&&word(en+0x1428)==info){
         int amount=delta(info,before);
-        if(!dead)emit_hit(en,info,amount,2,"blast");
+        if(!dead)emit_hit(en,info,amount,2,"blast",ticket);
         if(pending_report&&pending_report->en==en)memcpy(pending_report->parts,before,sizeof before);
     }
 }
@@ -2171,6 +2873,7 @@ static void observe_blast(GuestCpu *cpu){
    underneath it so normal part-break synchronization continues to run. */
 static uint32_t (*native_register)(const char*,GuestHandler);
 
+#include "thicket_pump.h"
 static GuestHandler native_collision;
 static void protect_camp(GuestCpu *cpu){
     if(connected_hunt()){
@@ -2182,14 +2885,21 @@ static void protect_camp(GuestCpu *cpu){
                 if(info){camp_limit(en,info);guide_turn(en,info);}
             }
     }else memset(steps,0,sizeof steps);
+    if(trace)birch_watch("collision-in",0,0,0);
     native_collision(cpu);
+    if(trace)birch_watch("collision-out",0,0,0);
+    thicket_pump(false);
     if(local_page){
         uint32_t se=word(0x1a51fe0),actors[10];
         if(connected_hunt() && se && guest(se+0x1c,actors,sizeof actors)){
             if(publisher)local_after_collision(actors);
-            else local_follow(actors);
+            else {
+                if(trace)birch_watch("follow-in",0,0,0);
+                local_follow(actors);
+                if(trace)birch_watch("follow-out",0,0,0);
+            }
         }
-        else {hops=(HopWindow){0};follower=(FollowState){0};echo_clear(&echoes);forget_trip(&trip);rollback_clear(&history);}
+        else {hops=(HopWindow){0};follower=(FollowState){0};coppice_clear(&coppice);larch_clear(&larch);alder_clear(&alder);tf_clear(&departure);relock_clear(&relock);thicket_clear(&thicket);echo_clear(&echoes);forget_trip(&trip);elm_reset_history();}
     }
 }
 static uint32_t wrap_register(const char *name,GuestHandler handler){
@@ -2206,6 +2916,13 @@ static uint32_t wrap_register(const char *name,GuestHandler handler){
 static void init_numbers(void){
     pair_mode=getenv("MHGU_FIELD_PAIR")!=NULL;
     local_init();
+    if(trace)host->log("[thicket] collision receipts and ground history active\n");
+    if(trace)host->log("[larch] routes 4 to 1 and 2 to 1 armed for observation\n");
+    if(trace)host->log("[alder] bounded Area 5 ground recovery active\n");
+    if(trace)host->log("[birch] paired damage settlement active\n");
+    if(trace)host->log("[hazel] stationary HP and third departure active\n");
+    if(trace)host->log("[cedar] flight and touchdown tracking active\n");
+    if(trace)host->log("[elm] paired slope recovery active\n");
     native_hits_init();
     LARGE_INTEGER hz;QueryPerformanceFrequency(&hz);clock_rate=(double)hz.QuadPart;
     bool ok=install_outer(VIEW,register_callback("circle:view",observe_view)) &&
@@ -2217,18 +2934,31 @@ static void init_numbers(void){
     host->log("[circle] contacts %d reports %d blast %d damage %d meters %d\n",ok,reports,blast,show_damage,show_status);
 }
 static void draw_numbers(VkCommandBuffer cmd,float w,float h,float scale){
+    birch_observe();
     if(!clock_rate||!show_damage)return;
-    take_numbers();
+    thicket_pump(true);
     Number list[MAX_HITS];
+    AlderLabel seen[MAX_HITS];
+    const bool inspect=trace;
     AcquireSRWLockShared(&combat_lock);
     Lens cam=lens;
     memcpy(list,numbers,sizeof list);
+    if(inspect)memcpy(seen,alder_slots,sizeof seen);
     ReleaseSRWLockShared(&combat_lock);
     double now=seconds();
     for(int i=0;i<MAX_HITS;i++){
         Number *n=&list[i];
         float t=(float)(now-n->start),x,y;
-        if(!n->amount||t<0||t>.93f||!on_screen(&cam,n->pos,&x,&y))continue;
+        if(!n->amount||t<0)continue;
+        if(inspect)x=y=.5f;
+        if(t>.93f||!on_screen(&cam,n->pos,&x,&y)){
+            if(inspect){
+                unsigned why=t>.93f?ALDER_EXPIRE:!cam.camera?ALDER_CAMERA:
+                    (x<0.f||x>1.f||y<0.f||y>1.f)?ALDER_OUTSIDE:ALDER_PROJECTION;
+                alder_observe((unsigned)i,seen[i],n,why,t);
+            }
+            continue;
+        }
         int digits=1;for(int q=n->amount;q>=10;q/=10)digits++;
         float spread=(float[]){0,-1,1}[n->lane%3];
         float size=scale*(1.f+.24f*fmaxf(0,1-t*6));
@@ -2240,6 +2970,7 @@ static void draw_numbers(VkCommandBuffer cmd,float w,float h,float scale){
             .meter={radius,fminf(1.f,(.93f-t)*4.8f),0,size},.icon=n->amount,.eye=digits,.pad={n->tone,1}};
         fnCmdPushConstants(cmd,layout,VK_SHADER_STAGE_VERTEX_BIT|VK_SHADER_STAGE_FRAGMENT_BIT,0,sizeof p,&p);
         fnCmdDraw(cmd,6,1,0,0);
+        if(inspect)alder_observe((unsigned)i,seen[i],n,ALDER_SUBMIT,t);
     }
 }
 
@@ -2296,6 +3027,7 @@ static bool snapshot(uint32_t en,uint32_t info,GaugePacket *out){
     *out=p;return true;
 }
 static void share_effects(uint32_t en,uint32_t info){
+    if(!thicket_publication_allowed())return;
     if(!link_enabled||!connected()||crossplay())return;
     uint32_t id=word(info+0x1b6)&65535;
     if(id>=10000)return;
@@ -2351,6 +3083,14 @@ static void draw_effects(VkCommandBuffer cmd,float w,float h,float scale,float m
         }
         float flash=fmaxf(0,1-(float)(now-m->updated)/1.3f);
         if(!val&&!on&&!(m->prev>0&&flash>0))continue;
+        if(!owner && birch_stale_gauge(en,info,sample.id)){
+            if(trace)host->log("[birch-end] skipped-gauge frame %llu id %u effect %d hit %u marker %u\n",
+                (unsigned long long)*frame,sample.id,i,birch_pass.hit.seq,birch_pass.marker);
+            continue;
+        }
+        if(trace && !owner && birch_end.first_zero)
+            host->log("[birch-end] submitted-gauge frame %llu id %u effect %d\n",
+                      (unsigned long long)*frame,sample.id,i);
         Params p={.rect={(margin+140*scale)/w,(202+80*rows+25*row++)*scale/h,128*scale/w,12*scale/h},
             .meter={pct,m->prev,flash,scale},.icon=i,.eye=on,.pad={0,2}};
         fnCmdPushConstants(cmd,layout,VK_SHADER_STAGE_VERTEX_BIT|VK_SHADER_STAGE_FRAGMENT_BIT,0,sizeof p,&p);

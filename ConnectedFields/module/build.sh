@@ -3,10 +3,11 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 variant=${1:-}
+variant_flags=()
 case "$variant" in
   day|night) base=$variant ;;
-  sync) base=night ;;
-  *) echo "Usage: bash module/build.sh day|night|sync" >&2; exit 2 ;;
+  sync|trek) base=night; variant_flags=(-DFIELD_SYNC_TRIAL -I../Tools/Expedition) ;;
+  *) echo "Usage: bash module/build.sh day|night|sync|trek" >&2; exit 2 ;;
 esac
 headers=${VULKAN_HEADERS:-/usr/include}
 if [[ ! -f "$headers/vulkan/vulkan.h" ]]; then
@@ -22,9 +23,14 @@ build="../build/$variant"
 module="$build/engine_modules/CircularHUD"
 mkdir -p "$build/src" "$module"
 # The quoted includes in hud.c select the adjacent variant's combat policy.
-cp "$base/hud.c" "$variant/combat.h" textures.h "$shared/engine_module_api.h" "$build/src/"
+cp "$base/hud.c" textures.h "$shared/engine_module_api.h" "$build/src/"
+if [[ "$variant" == trek ]]; then
+  python3 ../Tools/Expedition/trek/prepare.py sync/combat.h "$build/src/combat.h"
+else
+  cp "$variant/combat.h" "$build/src/"
+fi
 compiler=${MINGW_CC:-x86_64-w64-mingw32-gcc}
-"$compiler" -std=c11 -O2 -Wall -Wextra -Wno-cast-function-type -static -shared -s \
+"$compiler" "${variant_flags[@]}" -std=c11 -O2 -Wall -Wextra -Wno-cast-function-type -static -shared -s \
   -idirafter "$headers" -I"$shared/minhook/include" -o "$module/CircularHUD.dll" \
   "$build/src/hud.c" "$shared"/minhook/src/{hook,buffer,trampoline}.c \
   "$shared/minhook/src/hde/hde64.c" -lm

@@ -1,0 +1,377 @@
+{
+  "day": {
+    "standard": {
+      "changed": 0,
+      "poses": 45774,
+      "axis": 16,
+      "near": 6,
+      "solid_axis": 0,
+      "solid_near": 0,
+      "solid_poses": 0
+    },
+    "level": {
+      "before": {
+        "poses": 15258,
+        "axis": 149,
+        "near": 82,
+        "solid_axis": 12,
+        "solid_near": 3,
+        "solid_poses": 13
+      },
+      "after": {
+        "poses": 15258,
+        "axis": 135,
+        "near": 79,
+        "solid_axis": 0,
+        "solid_near": 0,
+        "solid_poses": 0
+      },
+      "changed": 140,
+      "remaining": []
+    },
+    "camp": {
+      "changed": 64,
+      "floor_checked": true,
+      "collision_sha256": "9742d1f57a011b392f408067a20bf93900d66c089894a179b897d2d19e1f56fc",
+      "before": {
+        "poses": 172,
+        "center": 0,
+        "volume": 3,
+        "contacts": [
+          {
+            "pose": [
+              "low_12deg",
+              1,
+              600,
+              -3.822553729274344
+            ],
+            "center": [],
+            "volume": [
+              "1/13",
+              "1/24",
+              "1/113",
+              "ground_collision"
+            ]
+          },
+          {
+            "pose": [
+              "low_12deg",
+              1,
+              650,
+              -3.5281233412879502
+            ],
+            "center": [],
+            "volume": [
+              "1/13",
+              "1/24",
+              "1/113",
+              "ground_collision"
+            ]
+          },
+          {
+            "pose": [
+              "low_12deg",
+              1,
+              700,
+              -3.275828959798398
+            ],
+            "center": [],
+            "volume": [
+              "1/13",
+              "1/24",
+              "1/113",
+              "ground_collision"
+            ]
+          }
+        ]
+      },
+      "after": {
+        "poses": 172,
+        "center": 0,
+        "volume": 0,
+        "contacts": []
+      },
+      "method": "Two-sided center segment and 36 by 28 clearance pyramid, independent of the indexed sweep."
+    },
+    "fixed_distance": {
+      "follow": {
+        "poses": 15258,
+        "axis": 3,
+        "solid_axis": 0,
+        "near": 2,
+        "solid_near": 0
+      },
+      "turn": {
+        "poses": 30516,
+        "axis": 13,
+        "solid_axis": 0,
+        "near": 4,
+        "solid_near": 0
+      },
+      "low": {
+        "poses": 15258,
+        "axis": 149,
+        "solid_axis": 12,
+        "near": 82,
+        "solid_near": 3
+      },
+      "recorded": {
+        "poses": 30,
+        "axis": 1,
+        "solid_axis": 0,
+        "near": 0,
+        "solid_near": 0
+      }
+    }
+  },
+  "night": {
+    "standard": {
+      "changed": 0,
+      "poses": 45774,
+      "axis": 16,
+      "near": 6,
+      "solid_axis": 0,
+      "solid_near": 0,
+      "solid_poses": 0
+    },
+    "level": {
+      "before": {
+        "poses": 15258,
+        "axis": 149,
+        "near": 82,
+        "solid_axis": 12,
+        "solid_near": 3,
+        "solid_poses": 13
+      },
+      "after": {
+        "poses": 15258,
+        "axis": 135,
+        "near": 79,
+        "solid_axis": 0,
+        "solid_near": 0,
+        "solid_poses": 0
+      },
+      "changed": 140,
+      "remaining": []
+    },
+    "camp": {
+      "changed": 64,
+      "floor_checked": true,
+      "collision_sha256": "9742d1f57a011b392f408067a20bf93900d66c089894a179b897d2d19e1f56fc",
+      "before": {
+        "poses": 172,
+        "center": 0,
+        "volume": 3,
+        "contacts": [
+          {
+            "pose": [
+              "low_12deg",
+              1,
+              600,
+              -3.822553729274344
+            ],
+            "center": [],
+            "volume": [
+              "1/46",
+              "1/63",
+              "1/122",
+              "ground_collision"
+            ]
+          },
+          {
+            "pose": [
+              "low_12deg",
+              1,
+              650,
+              -3.5281233412879502
+            ],
+            "center": [],
+            "volume": [
+              "1/46",
+              "1/63",
+              "1/122",
+              "ground_collision"
+            ]
+          },
+          {
+            "pose": [
+              "low_12deg",
+              1,
+              700,
+              -3.275828959798398
+            ],
+            "center": [],
+            "volume": [
+              "1/46",
+              "1/63",
+              "1/122",
+              "ground_collision"
+            ]
+          }
+        ]
+      },
+      "after": {
+        "poses": 172,
+        "center": 0,
+        "volume": 0,
+        "contacts": []
+      },
+      "method": "Two-sided center segment and 36 by 28 clearance pyramid, independent of the indexed sweep."
+    },
+    "fixed_distance": {
+      "follow": {
+        "poses": 15258,
+        "axis": 3,
+        "solid_axis": 0,
+        "near": 2,
+        "solid_near": 0
+      },
+      "turn": {
+        "poses": 30516,
+        "axis": 13,
+        "solid_axis": 0,
+        "near": 4,
+        "solid_near": 0
+      },
+      "low": {
+        "poses": 15258,
+        "axis": 149,
+        "solid_axis": 12,
+        "near": 82,
+        "solid_near": 3
+      },
+      "recorded": {
+        "poses": 30,
+        "axis": 1,
+        "solid_axis": 0,
+        "near": 0,
+        "solid_near": 0
+      }
+    }
+  },
+  "sync": {
+    "standard": {
+      "changed": 0,
+      "poses": 45774,
+      "axis": 16,
+      "near": 6,
+      "solid_axis": 0,
+      "solid_near": 0,
+      "solid_poses": 0
+    },
+    "level": {
+      "before": {
+        "poses": 15258,
+        "axis": 149,
+        "near": 82,
+        "solid_axis": 12,
+        "solid_near": 3,
+        "solid_poses": 13
+      },
+      "after": {
+        "poses": 15258,
+        "axis": 135,
+        "near": 79,
+        "solid_axis": 0,
+        "solid_near": 0,
+        "solid_poses": 0
+      },
+      "changed": 140,
+      "remaining": []
+    },
+    "camp": {
+      "changed": 64,
+      "floor_checked": true,
+      "collision_sha256": "9742d1f57a011b392f408067a20bf93900d66c089894a179b897d2d19e1f56fc",
+      "before": {
+        "poses": 172,
+        "center": 0,
+        "volume": 3,
+        "contacts": [
+          {
+            "pose": [
+              "low_12deg",
+              1,
+              600,
+              -3.822553729274344
+            ],
+            "center": [],
+            "volume": [
+              "1/46",
+              "1/63",
+              "1/122",
+              "ground_collision"
+            ]
+          },
+          {
+            "pose": [
+              "low_12deg",
+              1,
+              650,
+              -3.5281233412879502
+            ],
+            "center": [],
+            "volume": [
+              "1/46",
+              "1/63",
+              "1/122",
+              "ground_collision"
+            ]
+          },
+          {
+            "pose": [
+              "low_12deg",
+              1,
+              700,
+              -3.275828959798398
+            ],
+            "center": [],
+            "volume": [
+              "1/46",
+              "1/63",
+              "1/122",
+              "ground_collision"
+            ]
+          }
+        ]
+      },
+      "after": {
+        "poses": 172,
+        "center": 0,
+        "volume": 0,
+        "contacts": []
+      },
+      "method": "Two-sided center segment and 36 by 28 clearance pyramid, independent of the indexed sweep."
+    },
+    "fixed_distance": {
+      "follow": {
+        "poses": 15258,
+        "axis": 3,
+        "solid_axis": 0,
+        "near": 2,
+        "solid_near": 0
+      },
+      "turn": {
+        "poses": 30516,
+        "axis": 13,
+        "solid_axis": 0,
+        "near": 4,
+        "solid_near": 0
+      },
+      "low": {
+        "poses": 15258,
+        "axis": 149,
+        "solid_axis": 12,
+        "near": 82,
+        "solid_near": 3
+      },
+      "recorded": {
+        "poses": 30,
+        "axis": 1,
+        "solid_axis": 0,
+        "near": 0,
+        "solid_near": 0
+      }
+    }
+  }
+}

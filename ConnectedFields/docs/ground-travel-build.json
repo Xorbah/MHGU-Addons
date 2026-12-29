@@ -1,0 +1,308 @@
+{
+  "game": "MHGU Recomp 0.22.2",
+  "scope": "Jurassic Frontier, private same-PC Local Play preview. Critical band means at most 20% of the recorded maximum. A missing request is untested.",
+  "stage": 17,
+  "controller": 19,
+  "collision_sha256": "39b35c5fd826834b9d9f07ec08c03aa50df9d992fa2bf8e79dd6bd1d8581a5c3",
+  "stage_sha256": "ef46ae5b13cf79381e1c7d48dac1b44b92f4e6f2e5545c6c825b6478699e6d80",
+  "installed_dll_sha256": "fdcdac26958fb641598bed85f1bd32e200d8a9c441a2ffdac6336670c038b66e",
+  "staged_source_build_matches_code_and_data": true,
+  "tests": {
+    "python": 60,
+    "retreat_replays": 103,
+    "launcher_preflights": 4
+  },
+  "sessions": [
+    {
+      "outcome": "Quest Rewards on both clients",
+      "controller": 17,
+      "test": "two-hunter quest",
+      "guest_log_events": {
+        "trek-start": 0,
+        "trek-lag-arm": 0,
+        "trek-lag-check": 0,
+        "trek-lag": 0,
+        "trek-first": 0,
+        "trek-sweep": 0,
+        "trek-limit": 5,
+        "trek-bank": 0,
+        "trek-rise": 0
+      },
+      "host_bank": 0,
+      "confirmed_steps": 5,
+      "steps_over_160_after_correction": 0,
+      "swept_steps": [],
+      "routes": [
+        {
+          "origin": 5,
+          "destination": 1,
+          "samples": 15,
+          "event": "cancel",
+          "reason": "discontinuity",
+          "arrival_verified": false,
+          "native_guest_frames": 0,
+          "native_guest_run_verified": false,
+          "peer_intervals_over_160": 3,
+          "guest_max_step": 314.01
+        },
+        {
+          "origin": 5,
+          "destination": 1,
+          "samples": 15,
+          "event": "cancel",
+          "reason": "discontinuity",
+          "arrival_verified": false,
+          "native_guest_frames": 2,
+          "native_guest_run_verified": false,
+          "peer_intervals_over_160": 1,
+          "guest_max_step": 160.0
+        },
+        {
+          "origin": 5,
+          "destination": 1,
+          "samples": 434,
+          "event": "cancel",
+          "reason": "discontinuity",
+          "arrival_verified": false,
+          "native_guest_frames": 0,
+          "native_guest_run_verified": false,
+          "peer_intervals_over_160": 13,
+          "guest_max_step": 17381.22
+        },
+        {
+          "origin": 2,
+          "destination": 1,
+          "samples": 18,
+          "event": "cancel",
+          "reason": "discontinuity",
+          "arrival_verified": false,
+          "native_guest_frames": 0,
+          "native_guest_run_verified": false,
+          "peer_intervals_over_160": 0,
+          "guest_max_step": 159.99
+        },
+        {
+          "origin": 2,
+          "destination": 1,
+          "samples": 101,
+          "event": "cancel",
+          "reason": "native-action",
+          "arrival_verified": false,
+          "native_guest_frames": 35,
+          "native_guest_run_verified": false,
+          "peer_intervals_over_160": 33,
+          "guest_max_step": 2769.69
+        },
+        {
+          "origin": 1,
+          "destination": 5,
+          "samples": 229,
+          "event": "cancel",
+          "reason": "discontinuity",
+          "arrival_verified": false,
+          "native_guest_frames": 0,
+          "native_guest_run_verified": false,
+          "peer_intervals_over_160": 2,
+          "guest_max_step": 7920.88
+        },
+        {
+          "origin": 2,
+          "destination": 1,
+          "samples": 104,
+          "event": "cancel",
+          "reason": "discontinuity",
+          "arrival_verified": false,
+          "native_guest_frames": 43,
+          "native_guest_run_verified": false,
+          "peer_intervals_over_160": 18,
+          "guest_max_step": 1610.27
+        }
+      ],
+      "maximum": 1280,
+      "final_observed_hp": [
+        0,
+        0
+      ],
+      "request_100_counts": {
+        "total": 4,
+        "within_20pct": 0,
+        "same_region": 0,
+        "matched_starts": 2,
+        "within_20pct_matched_starts": 0
+      },
+      "qualified_departures": 0,
+      "bounded_single_epoch_arrivals": 0,
+      "paired_arrivals": 0,
+      "all_combat": {
+        "melee": {
+          "n": 284,
+          "amount": 396
+        },
+        "report": {
+          "n": 55,
+          "amount": 468
+        },
+        "both_accepted": true,
+        "input_overlap_pairs": 72,
+        "within_100ms_pairs": 1,
+        "closest_ms": 5
+      },
+      "combat_after_20pct": {
+        "melee": {
+          "n": 78,
+          "amount": 81
+        },
+        "report": {
+          "n": 13,
+          "amount": 103
+        },
+        "both_accepted": true,
+        "input_overlap_pairs": 24,
+        "within_100ms_pairs": 0,
+        "closest_ms": null
+      }
+    },
+    {
+      "outcome": "Quest Failed on both clients after three faints",
+      "controller": 18,
+      "test": "two-hunter quest",
+      "guest_log_events": {
+        "trek-start": 0,
+        "trek-lag-arm": 5,
+        "trek-lag-check": 0,
+        "trek-lag": 0,
+        "trek-first": 0,
+        "trek-sweep": 1,
+        "trek-limit": 1,
+        "trek-bank": 0,
+        "trek-rise": 0
+      },
+      "host_bank": 0,
+      "confirmed_steps": 1,
+      "steps_over_160_after_correction": 0,
+      "swept_steps": [
+        {
+          "native": 163.599,
+          "prefix": 155.999,
+          "drawn_step": 156.0001,
+          "within_limit": true
+        }
+      ],
+      "routes": [
+        {
+          "origin": 5,
+          "destination": 1,
+          "samples": 1031,
+          "event": "cancel",
+          "reason": "native-action",
+          "arrival_verified": false,
+          "native_guest_frames": 1014,
+          "native_guest_run_verified": false,
+          "peer_intervals_over_160": 1,
+          "guest_max_step": 171.85
+        }
+      ],
+      "maximum": 1400,
+      "final_observed_hp": [
+        90,
+        90
+      ],
+      "request_100_counts": {
+        "total": 0,
+        "within_20pct": 0,
+        "same_region": 0,
+        "matched_starts": 0,
+        "within_20pct_matched_starts": 0
+      },
+      "qualified_departures": 0,
+      "bounded_single_epoch_arrivals": 0,
+      "paired_arrivals": 0,
+      "all_combat": {
+        "melee": {
+          "n": 402,
+          "amount": 548
+        },
+        "report": {
+          "n": 44,
+          "amount": 404
+        },
+        "both_accepted": true,
+        "input_overlap_pairs": 143,
+        "within_100ms_pairs": 20,
+        "closest_ms": 1
+      },
+      "combat_after_20pct": {
+        "melee": {
+          "n": 80,
+          "amount": 90
+        },
+        "report": {
+          "n": 5,
+          "amount": 40
+        },
+        "both_accepted": true,
+        "input_overlap_pairs": 42,
+        "within_100ms_pairs": 3,
+        "closest_ms": 1
+      }
+    },
+    {
+      "outcome": "Opening trial only",
+      "controller": 19,
+      "test": "paired opening patrol",
+      "guest_log_events": {
+        "trek-start": 0,
+        "trek-lag-arm": 0,
+        "trek-lag-check": 0,
+        "trek-lag": 0,
+        "trek-first": 0,
+        "trek-sweep": 0,
+        "trek-limit": 0,
+        "trek-bank": 0,
+        "trek-rise": 0
+      },
+      "host_bank": 0,
+      "confirmed_steps": 0,
+      "steps_over_160_after_correction": 0,
+      "swept_steps": [],
+      "routes": [
+        {
+          "origin": 5,
+          "destination": 1,
+          "samples": 1354,
+          "event": "end",
+          "reason": "native-action",
+          "arrival_verified": true,
+          "native_guest_frames": 1350,
+          "native_guest_run_verified": true,
+          "peer_intervals_over_160": 0,
+          "guest_max_step": 48.85
+        },
+        {
+          "origin": 1,
+          "destination": 5,
+          "samples": 1299,
+          "event": "end",
+          "reason": "native-action",
+          "arrival_verified": true,
+          "native_guest_frames": 1295,
+          "native_guest_run_verified": true,
+          "peer_intervals_over_160": 0,
+          "guest_max_step": 68.59
+        },
+        {
+          "origin": 5,
+          "destination": 1,
+          "samples": 98,
+          "event": "step",
+          "reason": "road",
+          "arrival_verified": false,
+          "native_guest_frames": 95,
+          "native_guest_run_verified": true,
+          "peer_intervals_over_160": 0,
+          "guest_max_step": 40.04
+        }
+      ]
+    }
+  ]
+}

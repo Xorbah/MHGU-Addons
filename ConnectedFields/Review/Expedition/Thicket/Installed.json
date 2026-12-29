@@ -1,0 +1,1184 @@
+{
+  "previous": "8e867e4141701ac3cf14d04abe0a5a2ddd9e8ae5867ea0c8035b75ce385d3251",
+  "builds": {
+    "day": {
+      "variant": "day",
+      "folder": "thicket-field-day",
+      "source": "461e4d547f838b3a6edcf0ab2bdd97385c96e23844b522b98852b0ba6774d444",
+      "stage": "1f1f6413eaf0d453d3cc5ad6cd1c3824b76c798bc69772d2d8957f8b09057a46",
+      "unmodified": {
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0000201.arc": "df911a3e4a647e84f80eab754996e45c090166f278130b0c0379fbc9eed133a0",
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0000206.arc": "3a95d4196c87800149cde28297f2728fc650d259f99270d78780f594102f447c",
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0010101.arc": "3de9b5cd6f85e272a6b4ce3fac4ae4a5098b831db684e80c1a7f0fc19f055104"
+      },
+      "ground": {
+        "bridge_faces": 1,
+        "vertices": 35,
+        "faces": 59,
+        "max_shift": 87.3735,
+        "min_normal_y": 0.83251,
+        "bounds": 58,
+        "unchanged": 526,
+        "source": "9742d1f57a011b392f408067a20bf93900d66c089894a179b897d2d19e1f56fc",
+        "sha256": "fd20893e618a3961876d8a1f6c4ecb7e415331ddd8088b454fa2dda1304fa6bb",
+        "floor_sha256": "9cb7ca6b56a4e73dcc18400b8989fbf0345494f3ab70c5bebcabf4d08dff6699"
+      },
+      "module": {
+        "folder": "verdant-view-day",
+        "source": "578aa7b35daba5bb9ecb0d708a29fb528185a125bdcd3ef2840dfba6bff0ad6b",
+        "extension": "11d92da182343cd0a0c3aee1dd80373e4ddb48155d2703b3cbd70c8c9b5e3a7a",
+        "dll": "a0df059ff5e631a2ab8b93e722d7fd0b8c5990c9a8d07b184f8caeb52ef27100",
+        "original": "02c6a3a73a42d8dbcbfcef62b540e714e3a7d7e06e970f142f9f8dc29adc909f",
+        "stream": "a82b80c46511936ba3a0603327374794ded540b7d5a821f120865b3e91bca656"
+      },
+      "entries": 568,
+      "changed": [
+        "stage\\m01d\\m01a06d\\m01a06d"
+      ],
+      "turf": {
+        "variant": "day",
+        "material": "grd01_BM",
+        "samples": 2,
+        "draws": 1,
+        "vertices": 3594,
+        "faces": 6820,
+        "added_bytes": 70408,
+        "before_rms_texels": 0.4849565308864399,
+        "after_rms_texels": 0.04681478989427198,
+        "sample_spacing_texels": [
+          1.25,
+          1.25
+        ]
+      },
+      "grade": {
+        "archive": "fd20893e618a3961876d8a1f6c4ecb7e415331ddd8088b454fa2dda1304fa6bb",
+        "before": {
+          "samples": 32544,
+          "missing": 46,
+          "across": 96.9685,
+          "along": 97.4314
+        },
+        "after": {
+          "samples": 32544,
+          "missing": 0,
+          "across": 3.5971,
+          "along": 1.4565
+        },
+        "pocket_samples": 20433
+      },
+      "seams": {
+        "scale": 4,
+        "views": {
+          "SpurRise": {
+            "samples": 186624,
+            "misses": 0,
+            "max_step": 11.352
+          },
+          "EastLip": {
+            "samples": 167808,
+            "misses": 0,
+            "max_step": 6.835
+          },
+          "WestSix": {
+            "samples": 510720,
+            "max_depth": 3975.476,
+            "misses": 0,
+            "max_step": 13.2301
+          }
+        }
+      },
+      "measured": {
+        "stage": "1f1f6413eaf0d453d3cc5ad6cd1c3824b76c798bc69772d2d8957f8b09057a46",
+        "poses": 26,
+        "blocked": []
+      },
+      "boom": {
+        "variant": "day",
+        "archive_sha256": "1f1f6413eaf0d453d3cc5ad6cd1c3824b76c798bc69772d2d8957f8b09057a46",
+        "routes_sha256": "589151e295ee4fa251a28991aa7ca12bada82d48e8cb82ff52a8d9a147002500",
+        "normal": {
+          "changed": 0,
+          "poses": 45774,
+          "axis": 16,
+          "near": 6,
+          "solid_axis": 0,
+          "solid_near": 0,
+          "solid_poses": 0
+        },
+        "low": {
+          "before": {
+            "poses": 15258,
+            "axis": 149,
+            "near": 82,
+            "solid_axis": 12,
+            "solid_near": 3,
+            "solid_poses": 13
+          },
+          "after": {
+            "poses": 15258,
+            "axis": 135,
+            "near": 79,
+            "solid_axis": 0,
+            "solid_near": 0,
+            "solid_poses": 0
+          },
+          "changed": 140,
+          "remaining": []
+        },
+        "camp": {
+          "changed": 64,
+          "floor_checked": true,
+          "collision_sha256": "fd20893e618a3961876d8a1f6c4ecb7e415331ddd8088b454fa2dda1304fa6bb",
+          "before": {
+            "poses": 172,
+            "center": 0,
+            "volume": 3,
+            "contacts": [
+              {
+                "pose": [
+                  "low_12deg",
+                  1,
+                  600,
+                  -3.822553729274344
+                ],
+                "center": [],
+                "volume": [
+                  "1/13",
+                  "1/24",
+                  "1/113",
+                  "ground_collision"
+                ]
+              },
+              {
+                "pose": [
+                  "low_12deg",
+                  1,
+                  650,
+                  -3.5281233412879502
+                ],
+                "center": [],
+                "volume": [
+                  "1/13",
+                  "1/24",
+                  "1/113",
+                  "ground_collision"
+                ]
+              },
+              {
+                "pose": [
+                  "low_12deg",
+                  1,
+                  700,
+                  -3.275828959798398
+                ],
+                "center": [],
+                "volume": [
+                  "1/13",
+                  "1/24",
+                  "1/113",
+                  "ground_collision"
+                ]
+              }
+            ]
+          },
+          "after": {
+            "poses": 172,
+            "center": 0,
+            "volume": 0,
+            "contacts": []
+          },
+          "method": "Two-sided center segment and 36 by 28 clearance pyramid, independent of the indexed sweep."
+        },
+        "measured": {
+          "VerdantLevel": {
+            "report_sha256": "777624d99f213da217c7535d13e34173e920698a318a3caf51364fdc5300c49b",
+            "same_archive": false,
+            "native": {
+              "poses": 6,
+              "axis": 4,
+              "near": 2,
+              "solid_axis": 4,
+              "solid_near": 2,
+              "solid_poses": 4
+            },
+            "modeled": {
+              "poses": 6,
+              "axis": 0,
+              "near": 0,
+              "solid_axis": 0,
+              "solid_near": 0,
+              "solid_poses": 0
+            },
+            "views": [
+              {
+                "name": "FiveBank",
+                "frame": 1395,
+                "native_boom": 341.099,
+                "modeled_boom": 341.099,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenLip",
+                "frame": 1521,
+                "native_boom": 489.999,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/51",
+                    "face": 32,
+                    "near": false,
+                    "depth": 255.565
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenBank",
+                "frame": 1679,
+                "native_boom": 490.0,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/51",
+                    "face": 32,
+                    "near": true,
+                    "depth": 37.516
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightLeft",
+                "frame": 1879,
+                "native_boom": 490.0,
+                "modeled_boom": 310.0,
+                "native_hits": [
+                  {
+                    "mesh": "8/0",
+                    "face": 172,
+                    "near": true,
+                    "depth": 20.935
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightRight",
+                "frame": 2034,
+                "native_boom": 257.359,
+                "modeled_boom": 257.359,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "DropLip",
+                "frame": 2245,
+                "native_boom": 490.001,
+                "modeled_boom": 185.0,
+                "native_hits": [
+                  {
+                    "mesh": "1/77",
+                    "face": 1791,
+                    "near": false,
+                    "depth": 46.282
+                  }
+                ],
+                "modeled_hits": []
+              }
+            ]
+          },
+          "VerdantZoom": {
+            "report_sha256": "a2fb87badee9f68cb5a64f49e46a61418910b3125a646a018989bfd74e215b71",
+            "same_archive": false,
+            "native": {
+              "poses": 6,
+              "axis": 4,
+              "near": 2,
+              "solid_axis": 4,
+              "solid_near": 2,
+              "solid_poses": 4
+            },
+            "modeled": {
+              "poses": 6,
+              "axis": 0,
+              "near": 0,
+              "solid_axis": 0,
+              "solid_near": 0,
+              "solid_poses": 0
+            },
+            "views": [
+              {
+                "name": "FiveBank",
+                "frame": 1394,
+                "native_boom": 341.23,
+                "modeled_boom": 341.23,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenLip",
+                "frame": 1521,
+                "native_boom": 490.001,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/51",
+                    "face": 32,
+                    "near": false,
+                    "depth": 256.73
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenBank",
+                "frame": 1677,
+                "native_boom": 489.999,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/51",
+                    "face": 32,
+                    "near": true,
+                    "depth": 39.775
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightLeft",
+                "frame": 1887,
+                "native_boom": 490.002,
+                "modeled_boom": 310.0,
+                "native_hits": [
+                  {
+                    "mesh": "8/0",
+                    "face": 172,
+                    "near": true,
+                    "depth": 24.557
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightRight",
+                "frame": 2033,
+                "native_boom": 257.595,
+                "modeled_boom": 257.595,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "DropLip",
+                "frame": 2253,
+                "native_boom": 489.999,
+                "modeled_boom": 185.0,
+                "native_hits": [
+                  {
+                    "mesh": "1/77",
+                    "face": 1791,
+                    "near": false,
+                    "depth": 46.292
+                  }
+                ],
+                "modeled_hits": []
+              }
+            ]
+          }
+        },
+        "limits": "Static geometry only. Solid counts use visible front-facing opaque depth-writing layers or uncullable opaque faces. Other counts include backfaces and alpha layers. Lens replay uses recorded native camera vectors and an inferred rendered translation. It assumes the live view passes the gameplay and matrix alignment guards."
+      }
+    },
+    "night": {
+      "variant": "night",
+      "folder": "thicket-field-night",
+      "source": "4647f5eee0c64f9cd18b40976e3a2a11aa5878ce0e5e68d978db0cf95eef7c74",
+      "stage": "e6b5f586e5e62a7fd27c9c58b090ccf5dc757969f266dc4379b26498a26077ad",
+      "unmodified": {
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0000303.arc": "a4de07c311f25640f006e9110f96aaf091f4b1383744fc27c2e623a5cf74a083",
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0000723.arc": "f4cd5e4dc1eb3db293e663a4fb243862a14360f1454ee2667cc80b8a83dbe402",
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0010106.arc": "c6ba2fd53b9cf26b382a900b6968e0cc06173d17a5d49c7b8508e288da1e39f4"
+      },
+      "ground": {
+        "bridge_faces": 1,
+        "vertices": 35,
+        "faces": 59,
+        "max_shift": 87.3735,
+        "min_normal_y": 0.83251,
+        "bounds": 58,
+        "unchanged": 526,
+        "source": "9742d1f57a011b392f408067a20bf93900d66c089894a179b897d2d19e1f56fc",
+        "sha256": "fd20893e618a3961876d8a1f6c4ecb7e415331ddd8088b454fa2dda1304fa6bb",
+        "floor_sha256": "9cb7ca6b56a4e73dcc18400b8989fbf0345494f3ab70c5bebcabf4d08dff6699"
+      },
+      "module": {
+        "folder": "verdant-view-night",
+        "source": "be4f44f12d134170d45c04af9b6b89e2864caf521d369fad72ca091418c7270d",
+        "extension": "11d92da182343cd0a0c3aee1dd80373e4ddb48155d2703b3cbd70c8c9b5e3a7a",
+        "dll": "84885f54369bce7c574663cd040158597aac67a2e7c14bcdcb7d61e121ad5e19",
+        "original": "c6fbc38d14a1baeed08bea6b6ebdc87ea919a273ecb8562823fc4f173bd42dbc",
+        "stream": "0adf5c2eaf05a7fd5818b50537ff4fe112d3b063acd016d715e30a330fd07da1"
+      },
+      "entries": 605,
+      "changed": [
+        "stage\\m01n\\m01a06n\\m01a06n"
+      ],
+      "turf": {
+        "variant": "night",
+        "material": "grd01_BM",
+        "samples": 2,
+        "draws": 1,
+        "vertices": 3594,
+        "faces": 6820,
+        "added_bytes": 70408,
+        "before_rms_texels": 0.4849565308864399,
+        "after_rms_texels": 0.04681478989427198,
+        "sample_spacing_texels": [
+          1.25,
+          1.25
+        ]
+      },
+      "grade": {
+        "archive": "fd20893e618a3961876d8a1f6c4ecb7e415331ddd8088b454fa2dda1304fa6bb",
+        "before": {
+          "samples": 32544,
+          "missing": 46,
+          "across": 96.9685,
+          "along": 97.4314
+        },
+        "after": {
+          "samples": 32544,
+          "missing": 0,
+          "across": 3.5971,
+          "along": 1.4565
+        },
+        "pocket_samples": 20433
+      },
+      "seams": {
+        "scale": 4,
+        "views": {
+          "SpurRise": {
+            "samples": 186624,
+            "misses": 0,
+            "max_step": 11.352
+          },
+          "EastLip": {
+            "samples": 167808,
+            "misses": 0,
+            "max_step": 6.835
+          },
+          "WestSix": {
+            "samples": 510720,
+            "max_depth": 3975.476,
+            "misses": 0,
+            "max_step": 13.2301
+          }
+        }
+      },
+      "measured": {
+        "stage": "e6b5f586e5e62a7fd27c9c58b090ccf5dc757969f266dc4379b26498a26077ad",
+        "poses": 26,
+        "blocked": []
+      },
+      "boom": {
+        "variant": "night",
+        "archive_sha256": "e6b5f586e5e62a7fd27c9c58b090ccf5dc757969f266dc4379b26498a26077ad",
+        "routes_sha256": "589151e295ee4fa251a28991aa7ca12bada82d48e8cb82ff52a8d9a147002500",
+        "normal": {
+          "changed": 0,
+          "poses": 45774,
+          "axis": 16,
+          "near": 6,
+          "solid_axis": 0,
+          "solid_near": 0,
+          "solid_poses": 0
+        },
+        "low": {
+          "before": {
+            "poses": 15258,
+            "axis": 149,
+            "near": 82,
+            "solid_axis": 12,
+            "solid_near": 3,
+            "solid_poses": 13
+          },
+          "after": {
+            "poses": 15258,
+            "axis": 135,
+            "near": 79,
+            "solid_axis": 0,
+            "solid_near": 0,
+            "solid_poses": 0
+          },
+          "changed": 140,
+          "remaining": []
+        },
+        "camp": {
+          "changed": 64,
+          "floor_checked": true,
+          "collision_sha256": "fd20893e618a3961876d8a1f6c4ecb7e415331ddd8088b454fa2dda1304fa6bb",
+          "before": {
+            "poses": 172,
+            "center": 0,
+            "volume": 3,
+            "contacts": [
+              {
+                "pose": [
+                  "low_12deg",
+                  1,
+                  600,
+                  -3.822553729274344
+                ],
+                "center": [],
+                "volume": [
+                  "1/46",
+                  "1/63",
+                  "1/122",
+                  "ground_collision"
+                ]
+              },
+              {
+                "pose": [
+                  "low_12deg",
+                  1,
+                  650,
+                  -3.5281233412879502
+                ],
+                "center": [],
+                "volume": [
+                  "1/46",
+                  "1/63",
+                  "1/122",
+                  "ground_collision"
+                ]
+              },
+              {
+                "pose": [
+                  "low_12deg",
+                  1,
+                  700,
+                  -3.275828959798398
+                ],
+                "center": [],
+                "volume": [
+                  "1/46",
+                  "1/63",
+                  "1/122",
+                  "ground_collision"
+                ]
+              }
+            ]
+          },
+          "after": {
+            "poses": 172,
+            "center": 0,
+            "volume": 0,
+            "contacts": []
+          },
+          "method": "Two-sided center segment and 36 by 28 clearance pyramid, independent of the indexed sweep."
+        },
+        "measured": {
+          "VerdantLevel": {
+            "report_sha256": "777624d99f213da217c7535d13e34173e920698a318a3caf51364fdc5300c49b",
+            "same_archive": false,
+            "native": {
+              "poses": 6,
+              "axis": 4,
+              "near": 2,
+              "solid_axis": 4,
+              "solid_near": 2,
+              "solid_poses": 4
+            },
+            "modeled": {
+              "poses": 6,
+              "axis": 0,
+              "near": 0,
+              "solid_axis": 0,
+              "solid_near": 0,
+              "solid_poses": 0
+            },
+            "views": [
+              {
+                "name": "FiveBank",
+                "frame": 1395,
+                "native_boom": 341.099,
+                "modeled_boom": 341.099,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenLip",
+                "frame": 1521,
+                "native_boom": 489.999,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/54",
+                    "face": 32,
+                    "near": false,
+                    "depth": 255.565
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenBank",
+                "frame": 1679,
+                "native_boom": 490.0,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/54",
+                    "face": 32,
+                    "near": true,
+                    "depth": 37.516
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightLeft",
+                "frame": 1879,
+                "native_boom": 490.0,
+                "modeled_boom": 310.0,
+                "native_hits": [
+                  {
+                    "mesh": "8/76",
+                    "face": 172,
+                    "near": true,
+                    "depth": 20.935
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightRight",
+                "frame": 2034,
+                "native_boom": 257.359,
+                "modeled_boom": 257.359,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "DropLip",
+                "frame": 2245,
+                "native_boom": 490.001,
+                "modeled_boom": 185.0,
+                "native_hits": [
+                  {
+                    "mesh": "1/86",
+                    "face": 1791,
+                    "near": false,
+                    "depth": 46.282
+                  }
+                ],
+                "modeled_hits": []
+              }
+            ]
+          },
+          "VerdantZoom": {
+            "report_sha256": "a2fb87badee9f68cb5a64f49e46a61418910b3125a646a018989bfd74e215b71",
+            "same_archive": false,
+            "native": {
+              "poses": 6,
+              "axis": 4,
+              "near": 2,
+              "solid_axis": 4,
+              "solid_near": 2,
+              "solid_poses": 4
+            },
+            "modeled": {
+              "poses": 6,
+              "axis": 0,
+              "near": 0,
+              "solid_axis": 0,
+              "solid_near": 0,
+              "solid_poses": 0
+            },
+            "views": [
+              {
+                "name": "FiveBank",
+                "frame": 1394,
+                "native_boom": 341.23,
+                "modeled_boom": 341.23,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenLip",
+                "frame": 1521,
+                "native_boom": 490.001,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/54",
+                    "face": 32,
+                    "near": false,
+                    "depth": 256.73
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenBank",
+                "frame": 1677,
+                "native_boom": 489.999,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/54",
+                    "face": 32,
+                    "near": true,
+                    "depth": 39.775
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightLeft",
+                "frame": 1887,
+                "native_boom": 490.002,
+                "modeled_boom": 310.0,
+                "native_hits": [
+                  {
+                    "mesh": "8/76",
+                    "face": 172,
+                    "near": true,
+                    "depth": 24.557
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightRight",
+                "frame": 2033,
+                "native_boom": 257.595,
+                "modeled_boom": 257.595,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "DropLip",
+                "frame": 2253,
+                "native_boom": 489.999,
+                "modeled_boom": 185.0,
+                "native_hits": [
+                  {
+                    "mesh": "1/86",
+                    "face": 1791,
+                    "near": false,
+                    "depth": 46.292
+                  }
+                ],
+                "modeled_hits": []
+              }
+            ]
+          }
+        },
+        "limits": "Static geometry only. Solid counts use visible front-facing opaque depth-writing layers or uncullable opaque faces. Other counts include backfaces and alpha layers. Lens replay uses recorded native camera vectors and an inferred rendered translation. It assumes the live view passes the gameplay and matrix alignment guards."
+      }
+    },
+    "sync": {
+      "variant": "sync",
+      "folder": "thicket-field-sync",
+      "source": "420202837acc89053d306cce1ac0da51b8f4d48eed656fb54e603ae67551e7f8",
+      "stage": "a4e115994b5a8f8ce3f6c396c536de953ad85c154814a66ca3ea594862f7fe97",
+      "unmodified": {
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0000303.arc": "a4de07c311f25640f006e9110f96aaf091f4b1383744fc27c2e623a5cf74a083",
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0000723.arc": "f4cd5e4dc1eb3db293e663a4fb243862a14360f1454ee2667cc80b8a83dbe402",
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0010106.arc": "c6ba2fd53b9cf26b382a900b6968e0cc06173d17a5d49c7b8508e288da1e39f4"
+      },
+      "ground": {
+        "bridge_faces": 1,
+        "vertices": 35,
+        "faces": 59,
+        "max_shift": 87.3735,
+        "min_normal_y": 0.83251,
+        "bounds": 58,
+        "unchanged": 526,
+        "source": "9742d1f57a011b392f408067a20bf93900d66c089894a179b897d2d19e1f56fc",
+        "sha256": "fd20893e618a3961876d8a1f6c4ecb7e415331ddd8088b454fa2dda1304fa6bb",
+        "floor_sha256": "9cb7ca6b56a4e73dcc18400b8989fbf0345494f3ab70c5bebcabf4d08dff6699"
+      },
+      "module": {
+        "folder": "thicket-view-sync",
+        "source": {
+          "hud.c": "50d3f8675fe64c644b2c8bc50ae751cd2cb2b725f8e8760806352f60be127b30",
+          "combat.h": "54f538e772ee22b232eb1f3ea004413b74c20af04cb69536300b158749ef9dec",
+          "build.sh": "bdd0364e20324daaaed4da2137e80daf018c588aaa13b649badfe98398cd1c53"
+        },
+        "headers": {
+          "thicket_events.h": "e7ca89c60afd087d7b9c4ae665cc9123f074311f503c8e5d9c1a0546a13c140b",
+          "thicket_pump.h": "1caa37c8c7cfaf7654d764faacab174e3fc2e19aca99236ed6abcf8ae58eae88",
+          "thicket_history.h": "72efedac6b81aa025dc6018a2bdbe63c46706a2793d1e018307d4d835b57752c",
+          "thicket_relock.h": "8cd6e75398aa2f088a0951e885c61922d0eed1e62518f2b8dbb341d358ab67e4",
+          "thicket_flight.h": "416ef8acf05cbde4b9718ae20b48b969ae45aec65cb3f94632844bc18ee0555c"
+        },
+        "dll": "e9243f4740f426407c413ffb0c4587559b7337f885f7e7335a94b8f43ab89f3b",
+        "original": "09e29c297eb8eeefb0e8c42a4e4e12fadd5d949f4463b4121aad5383890729c0",
+        "stream": "0adf5c2eaf05a7fd5818b50537ff4fe112d3b063acd016d715e30a330fd07da1",
+        "extension": "11d92da182343cd0a0c3aee1dd80373e4ddb48155d2703b3cbd70c8c9b5e3a7a"
+      },
+      "entries": 605,
+      "changed": [
+        "stage\\m01n\\m01a06n\\m01a06n"
+      ],
+      "turf": {
+        "variant": "sync",
+        "material": "grd01_BM",
+        "samples": 2,
+        "draws": 1,
+        "vertices": 3594,
+        "faces": 6820,
+        "added_bytes": 70408,
+        "before_rms_texels": 0.4849565308864399,
+        "after_rms_texels": 0.04681478989427198,
+        "sample_spacing_texels": [
+          1.25,
+          1.25
+        ]
+      },
+      "grade": {
+        "archive": "fd20893e618a3961876d8a1f6c4ecb7e415331ddd8088b454fa2dda1304fa6bb",
+        "before": {
+          "samples": 32544,
+          "missing": 46,
+          "across": 96.9685,
+          "along": 97.4314
+        },
+        "after": {
+          "samples": 32544,
+          "missing": 0,
+          "across": 3.5971,
+          "along": 1.4565
+        },
+        "pocket_samples": 20433
+      },
+      "seams": {
+        "scale": 4,
+        "views": {
+          "SpurRise": {
+            "samples": 186624,
+            "misses": 0,
+            "max_step": 11.352
+          },
+          "EastLip": {
+            "samples": 167808,
+            "misses": 0,
+            "max_step": 6.835
+          },
+          "WestSix": {
+            "samples": 510720,
+            "max_depth": 3975.476,
+            "misses": 0,
+            "max_step": 13.2301
+          }
+        }
+      },
+      "measured": {
+        "stage": "a4e115994b5a8f8ce3f6c396c536de953ad85c154814a66ca3ea594862f7fe97",
+        "poses": 26,
+        "blocked": []
+      },
+      "boom": {
+        "variant": "sync",
+        "archive_sha256": "a4e115994b5a8f8ce3f6c396c536de953ad85c154814a66ca3ea594862f7fe97",
+        "routes_sha256": "589151e295ee4fa251a28991aa7ca12bada82d48e8cb82ff52a8d9a147002500",
+        "normal": {
+          "changed": 0,
+          "poses": 45774,
+          "axis": 16,
+          "near": 6,
+          "solid_axis": 0,
+          "solid_near": 0,
+          "solid_poses": 0
+        },
+        "low": {
+          "before": {
+            "poses": 15258,
+            "axis": 149,
+            "near": 82,
+            "solid_axis": 12,
+            "solid_near": 3,
+            "solid_poses": 13
+          },
+          "after": {
+            "poses": 15258,
+            "axis": 135,
+            "near": 79,
+            "solid_axis": 0,
+            "solid_near": 0,
+            "solid_poses": 0
+          },
+          "changed": 140,
+          "remaining": []
+        },
+        "camp": {
+          "changed": 64,
+          "floor_checked": true,
+          "collision_sha256": "fd20893e618a3961876d8a1f6c4ecb7e415331ddd8088b454fa2dda1304fa6bb",
+          "before": {
+            "poses": 172,
+            "center": 0,
+            "volume": 3,
+            "contacts": [
+              {
+                "pose": [
+                  "low_12deg",
+                  1,
+                  600,
+                  -3.822553729274344
+                ],
+                "center": [],
+                "volume": [
+                  "1/46",
+                  "1/63",
+                  "1/122",
+                  "ground_collision"
+                ]
+              },
+              {
+                "pose": [
+                  "low_12deg",
+                  1,
+                  650,
+                  -3.5281233412879502
+                ],
+                "center": [],
+                "volume": [
+                  "1/46",
+                  "1/63",
+                  "1/122",
+                  "ground_collision"
+                ]
+              },
+              {
+                "pose": [
+                  "low_12deg",
+                  1,
+                  700,
+                  -3.275828959798398
+                ],
+                "center": [],
+                "volume": [
+                  "1/46",
+                  "1/63",
+                  "1/122",
+                  "ground_collision"
+                ]
+              }
+            ]
+          },
+          "after": {
+            "poses": 172,
+            "center": 0,
+            "volume": 0,
+            "contacts": []
+          },
+          "method": "Two-sided center segment and 36 by 28 clearance pyramid, independent of the indexed sweep."
+        },
+        "measured": {
+          "VerdantLevel": {
+            "report_sha256": "777624d99f213da217c7535d13e34173e920698a318a3caf51364fdc5300c49b",
+            "same_archive": false,
+            "native": {
+              "poses": 6,
+              "axis": 4,
+              "near": 2,
+              "solid_axis": 4,
+              "solid_near": 2,
+              "solid_poses": 4
+            },
+            "modeled": {
+              "poses": 6,
+              "axis": 0,
+              "near": 0,
+              "solid_axis": 0,
+              "solid_near": 0,
+              "solid_poses": 0
+            },
+            "views": [
+              {
+                "name": "FiveBank",
+                "frame": 1395,
+                "native_boom": 341.099,
+                "modeled_boom": 341.099,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenLip",
+                "frame": 1521,
+                "native_boom": 489.999,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/54",
+                    "face": 32,
+                    "near": false,
+                    "depth": 255.565
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenBank",
+                "frame": 1679,
+                "native_boom": 490.0,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/54",
+                    "face": 32,
+                    "near": true,
+                    "depth": 37.516
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightLeft",
+                "frame": 1879,
+                "native_boom": 490.0,
+                "modeled_boom": 310.0,
+                "native_hits": [
+                  {
+                    "mesh": "8/76",
+                    "face": 172,
+                    "near": true,
+                    "depth": 20.935
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightRight",
+                "frame": 2034,
+                "native_boom": 257.359,
+                "modeled_boom": 257.359,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "DropLip",
+                "frame": 2245,
+                "native_boom": 490.001,
+                "modeled_boom": 185.0,
+                "native_hits": [
+                  {
+                    "mesh": "1/86",
+                    "face": 1791,
+                    "near": false,
+                    "depth": 46.282
+                  }
+                ],
+                "modeled_hits": []
+              }
+            ]
+          },
+          "VerdantZoom": {
+            "report_sha256": "a2fb87badee9f68cb5a64f49e46a61418910b3125a646a018989bfd74e215b71",
+            "same_archive": false,
+            "native": {
+              "poses": 6,
+              "axis": 4,
+              "near": 2,
+              "solid_axis": 4,
+              "solid_near": 2,
+              "solid_poses": 4
+            },
+            "modeled": {
+              "poses": 6,
+              "axis": 0,
+              "near": 0,
+              "solid_axis": 0,
+              "solid_near": 0,
+              "solid_poses": 0
+            },
+            "views": [
+              {
+                "name": "FiveBank",
+                "frame": 1394,
+                "native_boom": 341.23,
+                "modeled_boom": 341.23,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenLip",
+                "frame": 1521,
+                "native_boom": 490.001,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/54",
+                    "face": 32,
+                    "near": false,
+                    "depth": 256.73
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenBank",
+                "frame": 1677,
+                "native_boom": 489.999,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/54",
+                    "face": 32,
+                    "near": true,
+                    "depth": 39.775
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightLeft",
+                "frame": 1887,
+                "native_boom": 490.002,
+                "modeled_boom": 310.0,
+                "native_hits": [
+                  {
+                    "mesh": "8/76",
+                    "face": 172,
+                    "near": true,
+                    "depth": 24.557
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightRight",
+                "frame": 2033,
+                "native_boom": 257.595,
+                "modeled_boom": 257.595,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "DropLip",
+                "frame": 2253,
+                "native_boom": 489.999,
+                "modeled_boom": 185.0,
+                "native_hits": [
+                  {
+                    "mesh": "1/86",
+                    "face": 1791,
+                    "near": false,
+                    "depth": 46.292
+                  }
+                ],
+                "modeled_hits": []
+              }
+            ]
+          }
+        },
+        "limits": "Static geometry only. Solid counts use visible front-facing opaque depth-writing layers or uncullable opaque faces. Other counts include backfaces and alpha layers. Lens replay uses recorded native camera vectors and an inferred rendered translation. It assumes the live view passes the gameplay and matrix alignment guards."
+      }
+    }
+  },
+  "launcher": "916d234b728572819fa391e71963c7f26f8c36959194601a40bc6a8cdb9333b7"
+}

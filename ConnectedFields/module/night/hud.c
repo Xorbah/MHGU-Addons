@@ -616,7 +616,12 @@ static void guide_turn(uint32_t en,uint32_t info){
 static void draw_recap(VkCommandBuffer cmd,float w,float h,float scale,float margin){
     if(!clock_rate||!pair_mode||!show_damage)return;
     double now=seconds();
+#ifdef FIELD_SYNC_TRIAL
+    Recap recap={0};
+    if(!thicket_snapshot(now,&recap))return;
+#else
     if(!update_recap(now))return;
+#endif
     float time=(float)(now-recap.start);
     float fade=fminf(1.f,fminf(time*7.f,(5.f-time)*3.f));
     Params p={.rect={(w-margin-165*scale)/w,411*scale/h,158*scale/w,39*scale/h},

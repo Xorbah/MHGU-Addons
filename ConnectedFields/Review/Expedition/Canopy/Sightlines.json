@@ -1,0 +1,248 @@
+{
+  "day": {
+    "before": {
+      "follow": {
+        "poses": 15258,
+        "axis": 18,
+        "solid_axis": 15,
+        "near": 5,
+        "solid_near": 3
+      },
+      "turn": {
+        "poses": 30516,
+        "axis": 38,
+        "solid_axis": 29,
+        "near": 13,
+        "solid_near": 9
+      },
+      "low": {
+        "poses": 15258,
+        "axis": 185,
+        "solid_axis": 50,
+        "near": 96,
+        "solid_near": 18
+      },
+      "recorded": {
+        "poses": 30,
+        "axis": 8,
+        "solid_axis": 8,
+        "near": 1,
+        "solid_near": 0
+      }
+    },
+    "after": {
+      "follow": {
+        "poses": 15258,
+        "axis": 3,
+        "solid_axis": 0,
+        "near": 2,
+        "solid_near": 0
+      },
+      "turn": {
+        "poses": 30516,
+        "axis": 13,
+        "solid_axis": 0,
+        "near": 4,
+        "solid_near": 0
+      },
+      "low": {
+        "poses": 15258,
+        "axis": 165,
+        "solid_axis": 28,
+        "near": 96,
+        "solid_near": 16
+      },
+      "recorded": {
+        "poses": 30,
+        "axis": 1,
+        "solid_axis": 0,
+        "near": 0,
+        "solid_near": 0
+      }
+    },
+    "assumptions": {
+      "boom": 490.0,
+      "focus_height": 170.0,
+      "near": 16.0,
+      "vertical_fov": 50.0,
+      "aspect": 1.7777777777777777,
+      "pitch": 9.866,
+      "turns": [
+        -30,
+        30
+      ],
+      "low_pitch": 0,
+      "lateral_fraction": [
+        0.15,
+        0.5,
+        0.85
+      ],
+      "sample": "Every joint and half-panel, both sides of the drop, looking both ways.",
+      "near_plane": "Exact rectangle at depth 16, not a swept boom or pyramid."
+    }
+  },
+  "night": {
+    "before": {
+      "follow": {
+        "poses": 15258,
+        "axis": 18,
+        "solid_axis": 15,
+        "near": 5,
+        "solid_near": 3
+      },
+      "turn": {
+        "poses": 30516,
+        "axis": 38,
+        "solid_axis": 29,
+        "near": 13,
+        "solid_near": 9
+      },
+      "low": {
+        "poses": 15258,
+        "axis": 185,
+        "solid_axis": 50,
+        "near": 96,
+        "solid_near": 18
+      },
+      "recorded": {
+        "poses": 30,
+        "axis": 8,
+        "solid_axis": 8,
+        "near": 1,
+        "solid_near": 0
+      }
+    },
+    "after": {
+      "follow": {
+        "poses": 15258,
+        "axis": 3,
+        "solid_axis": 0,
+        "near": 2,
+        "solid_near": 0
+      },
+      "turn": {
+        "poses": 30516,
+        "axis": 13,
+        "solid_axis": 0,
+        "near": 4,
+        "solid_near": 0
+      },
+      "low": {
+        "poses": 15258,
+        "axis": 165,
+        "solid_axis": 28,
+        "near": 96,
+        "solid_near": 16
+      },
+      "recorded": {
+        "poses": 30,
+        "axis": 1,
+        "solid_axis": 0,
+        "near": 0,
+        "solid_near": 0
+      }
+    },
+    "assumptions": {
+      "boom": 490.0,
+      "focus_height": 170.0,
+      "near": 16.0,
+      "vertical_fov": 50.0,
+      "aspect": 1.7777777777777777,
+      "pitch": 9.866,
+      "turns": [
+        -30,
+        30
+      ],
+      "low_pitch": 0,
+      "lateral_fraction": [
+        0.15,
+        0.5,
+        0.85
+      ],
+      "sample": "Every joint and half-panel, both sides of the drop, looking both ways.",
+      "near_plane": "Exact rectangle at depth 16, not a swept boom or pyramid."
+    }
+  },
+  "sync": {
+    "before": {
+      "follow": {
+        "poses": 15258,
+        "axis": 18,
+        "solid_axis": 15,
+        "near": 5,
+        "solid_near": 3
+      },
+      "turn": {
+        "poses": 30516,
+        "axis": 38,
+        "solid_axis": 29,
+        "near": 13,
+        "solid_near": 9
+      },
+      "low": {
+        "poses": 15258,
+        "axis": 185,
+        "solid_axis": 50,
+        "near": 96,
+        "solid_near": 18
+      },
+      "recorded": {
+        "poses": 30,
+        "axis": 1,
+        "solid_axis": 0,
+        "near": 0,
+        "solid_near": 0
+      }
+    },
+    "after": {
+      "follow": {
+        "poses": 15258,
+        "axis": 3,
+        "solid_axis": 0,
+        "near": 2,
+        "solid_near": 0
+      },
+      "turn": {
+        "poses": 30516,
+        "axis": 13,
+        "solid_axis": 0,
+        "near": 4,
+        "solid_near": 0
+      },
+      "low": {
+        "poses": 15258,
+        "axis": 165,
+        "solid_axis": 28,
+        "near": 96,
+        "solid_near": 16
+      },
+      "recorded": {
+        "poses": 30,
+        "axis": 1,
+        "solid_axis": 0,
+        "near": 0,
+        "solid_near": 0
+      }
+    },
+    "assumptions": {
+      "boom": 490.0,
+      "focus_height": 170.0,
+      "near": 16.0,
+      "vertical_fov": 50.0,
+      "aspect": 1.7777777777777777,
+      "pitch": 9.866,
+      "turns": [
+        -30,
+        30
+      ],
+      "low_pitch": 0,
+      "lateral_fraction": [
+        0.15,
+        0.5,
+        0.85
+      ],
+      "sample": "Every joint and half-panel, both sides of the drop, looking both ways.",
+      "near_plane": "Exact rectangle at depth 16, not a swept boom or pyramid."
+    }
+  }
+}

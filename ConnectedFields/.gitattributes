@@ -1,0 +1,2 @@
+# Preserve the pinned Elm header as shipped. Its manifest uses a raw byte digest.
+Tools/Expedition/elm_ground.h -text whitespace=cr-at-eol,-blank-at-eof

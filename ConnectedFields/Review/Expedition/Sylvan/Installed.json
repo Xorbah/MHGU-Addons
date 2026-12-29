@@ -1,0 +1,2099 @@
+{
+  "previous": "deb2e71f2a8c1917f06562614b5ca14b12d5dd477ba297aeb685aa0db09add5f",
+  "builds": {
+    "day": {
+      "variant": "day",
+      "folder": "sylvan-field-day",
+      "source": "8c127556aeb1ea3b033492067a98be5e4bca512de507f597d09308bfadd9427d",
+      "stage": "5d9dea3208ad416df0d340e5b7695014e3fbfd7df10eb3fd4c426134ed79c1e8",
+      "unmodified": {
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0000201.arc": "df911a3e4a647e84f80eab754996e45c090166f278130b0c0379fbc9eed133a0",
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0000206.arc": "3a95d4196c87800149cde28297f2728fc650d259f99270d78780f594102f447c",
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0010101.arc": "3de9b5cd6f85e272a6b4ce3fac4ae4a5098b831db684e80c1a7f0fc19f055104"
+      },
+      "ground": {
+        "bridge_faces": 1,
+        "vertices": 35,
+        "faces": 59,
+        "max_shift": 87.3735,
+        "min_normal_y": 0.83251,
+        "bounds": 58,
+        "unchanged": 526,
+        "source": "9742d1f57a011b392f408067a20bf93900d66c089894a179b897d2d19e1f56fc",
+        "sha256": "fd20893e618a3961876d8a1f6c4ecb7e415331ddd8088b454fa2dda1304fa6bb",
+        "floor_sha256": "9cb7ca6b56a4e73dcc18400b8989fbf0345494f3ab70c5bebcabf4d08dff6699"
+      },
+      "module": {
+        "folder": "verdant-view-day",
+        "source": "578aa7b35daba5bb9ecb0d708a29fb528185a125bdcd3ef2840dfba6bff0ad6b",
+        "extension": "11d92da182343cd0a0c3aee1dd80373e4ddb48155d2703b3cbd70c8c9b5e3a7a",
+        "dll": "a0df059ff5e631a2ab8b93e722d7fd0b8c5990c9a8d07b184f8caeb52ef27100",
+        "original": "02c6a3a73a42d8dbcbfcef62b540e714e3a7d7e06e970f142f9f8dc29adc909f",
+        "stream": "a82b80c46511936ba3a0603327374794ded540b7d5a821f120865b3e91bca656"
+      },
+      "entries": 568,
+      "changed": [
+        "stage\\m01d\\m01a00d\\m01a00d",
+        "stage\\m01d\\m01a06d\\m01a06d",
+        "stage\\m01d\\m01a08d\\m01a08d",
+        "stage\\m01d\\m01a09d\\m01a09d",
+        "stage\\m01d\\m01a01d\\m01a01d"
+      ],
+      "sky": {
+        "1": {
+          "room": 1,
+          "variant": "day",
+          "source": "26bb3eea73ab17f3afa740a1aa9849712f10fe03b60ab339dba70efa09a0f27d",
+          "result": "7bcd911a202219ccf00677ee80dd4b0d9f836d861edba176859f24680156ea46",
+          "changed_bytes": 6504,
+          "unique_positions": 287,
+          "opposite_pairs": 196,
+          "panels": {
+            "18": {
+              "vertices": 8,
+              "generated": false,
+              "faces": 13,
+              "minimum_normal_dot": 0.860892
+            },
+            "26": {
+              "vertices": 10,
+              "generated": false,
+              "faces": 16,
+              "minimum_normal_dot": 0.982059
+            },
+            "33": {
+              "vertices": 111,
+              "generated": false,
+              "faces": 0,
+              "minimum_normal_dot": 1.0
+            },
+            "35": {
+              "vertices": 20,
+              "generated": false,
+              "faces": 12,
+              "minimum_normal_dot": 0.833404
+            },
+            "37": {
+              "vertices": 100,
+              "generated": false,
+              "faces": 168,
+              "minimum_normal_dot": 0.783897
+            },
+            "40": {
+              "vertices": 3,
+              "generated": false,
+              "faces": 0,
+              "minimum_normal_dot": 1.0
+            },
+            "59": {
+              "vertices": 138,
+              "generated": false,
+              "faces": 177,
+              "minimum_normal_dot": 0.400977
+            },
+            "61": {
+              "vertices": 26,
+              "generated": false,
+              "faces": 0,
+              "minimum_normal_dot": 1.0
+            },
+            "103": {
+              "vertices": 195,
+              "generated": true,
+              "faces": 83,
+              "minimum_normal_dot": 0.656126
+            },
+            "104": {
+              "vertices": 207,
+              "generated": true,
+              "faces": 113,
+              "minimum_normal_dot": 0.434472
+            },
+            "105": {
+              "vertices": 234,
+              "generated": true,
+              "faces": 110,
+              "minimum_normal_dot": 0.656126
+            },
+            "106": {
+              "vertices": 168,
+              "generated": true,
+              "faces": 86,
+              "minimum_normal_dot": 0.434472
+            }
+          }
+        },
+        "8": {
+          "room": 8,
+          "variant": "day",
+          "source": "0a43efa35a336eacd00b042ee6ec2cdcdd57b1b7bf44d57bd782e27ff5fb9140",
+          "result": "1d15545c71dcb76bc9a0f67642eb890fd488e6ec5184cfd436f685db78e37fd4",
+          "changed_bytes": 656,
+          "unique_positions": 91,
+          "opposite_pairs": 0,
+          "panels": {
+            "20": {
+              "vertices": 24,
+              "generated": false,
+              "faces": 41,
+              "minimum_normal_dot": 0.769682
+            },
+            "22": {
+              "vertices": 5,
+              "generated": false,
+              "faces": 0,
+              "minimum_normal_dot": 1.0
+            },
+            "25": {
+              "vertices": 18,
+              "generated": false,
+              "faces": 13,
+              "minimum_normal_dot": 0.307793
+            },
+            "26": {
+              "vertices": 68,
+              "generated": false,
+              "faces": 122,
+              "minimum_normal_dot": 0.45389
+            },
+            "29": {
+              "vertices": 16,
+              "generated": false,
+              "faces": 34,
+              "minimum_normal_dot": 0.599546
+            },
+            "31": {
+              "vertices": 17,
+              "generated": false,
+              "faces": 20,
+              "minimum_normal_dot": 0.665058
+            },
+            "33": {
+              "vertices": 33,
+              "generated": false,
+              "faces": 50,
+              "minimum_normal_dot": 0.307793
+            },
+            "34": {
+              "vertices": 3,
+              "generated": false,
+              "faces": 0,
+              "minimum_normal_dot": 1.0
+            },
+            "42": {
+              "vertices": 33,
+              "generated": false,
+              "faces": 27,
+              "minimum_normal_dot": 0.669247
+            },
+            "68": {
+              "vertices": 4,
+              "generated": false,
+              "faces": 0,
+              "minimum_normal_dot": 1.0
+            }
+          }
+        },
+        "9": {
+          "room": 9,
+          "variant": "day",
+          "source": "73eb8b1be87c4602ba1a879606ce35317d229b349d4316d6fa157b1972aae8c0",
+          "result": "67eae954b7a476878094d5035640feae789eaecd5662744b049a4fa4d6aab07f",
+          "changed_bytes": 394,
+          "unique_positions": 79,
+          "opposite_pairs": 0,
+          "panels": {
+            "17": {
+              "vertices": 15,
+              "generated": false,
+              "faces": 7,
+              "minimum_normal_dot": 0.990305
+            },
+            "31": {
+              "vertices": 27,
+              "generated": false,
+              "faces": 45,
+              "minimum_normal_dot": 0.902274
+            },
+            "32": {
+              "vertices": 20,
+              "generated": false,
+              "faces": 17,
+              "minimum_normal_dot": 0.941846
+            },
+            "34": {
+              "vertices": 39,
+              "generated": false,
+              "faces": 60,
+              "minimum_normal_dot": 0.668724
+            },
+            "36": {
+              "vertices": 13,
+              "generated": false,
+              "faces": 0,
+              "minimum_normal_dot": 1.0
+            },
+            "37": {
+              "vertices": 18,
+              "generated": false,
+              "faces": 27,
+              "minimum_normal_dot": 0.666659
+            }
+          }
+        }
+      },
+      "west": {
+        "variant": "day",
+        "area1": {
+          "63": 45,
+          "64": 136,
+          "71": 136,
+          "81": 15,
+          "83": 46,
+          "84": 46,
+          "110": 140,
+          "111": 217,
+          "112": 136,
+          "114": 4,
+          "120": 4,
+          "115": 168,
+          "116": 344,
+          "117": 88,
+          "121": 106
+        },
+        "area6": {
+          "13": 1,
+          "25": 16,
+          "31": 1,
+          "29": 26,
+          "44": 21,
+          "46": 6,
+          "59": 93,
+          "60": 40
+        }
+      },
+      "turf": {
+        "ground_faces": 2,
+        "leaf_faces": 8,
+        "apron_recession": 48.0,
+        "native_corners": 6
+      },
+      "rim": {
+        "variant": "day",
+        "room": 0,
+        "source": "4dafcc3680339cbc8d86dddaf18d8999e24a2000ddf956c4ae1fc302252473ab",
+        "result": "05d0cd5c516d8a24211a42ab4f0345c71acde1a2d3a865ce6cdccedf13fb2e0f",
+        "changed_bytes": 64,
+        "unique_positions": 12,
+        "layers": {
+          "15": {
+            "vertices": 16,
+            "faces": 33,
+            "minimum_normal_dot": 0.294666
+          }
+        },
+        "old_highest_rim": 36759.6484375,
+        "new_highest_rim": -38000.0,
+        "coverage": {
+          "pixels": {
+            "SevenLip": {
+              "rays": 4,
+              "before": 0,
+              "after": 0
+            },
+            "UpperSix": {
+              "rays": 4,
+              "before": 0,
+              "after": 0
+            }
+          },
+          "headings": {
+            "SevenLip_-3": {
+              "rays": 360,
+              "before": 172,
+              "after": 0
+            },
+            "SevenLip_0": {
+              "rays": 360,
+              "before": 40,
+              "after": 0
+            },
+            "SevenLip_2": {
+              "rays": 360,
+              "before": 35,
+              "after": 0
+            },
+            "UpperSix_-3": {
+              "rays": 360,
+              "before": 178,
+              "after": 0
+            },
+            "UpperSix_0": {
+              "rays": 360,
+              "before": 36,
+              "after": 0
+            },
+            "UpperSix_2": {
+              "rays": 360,
+              "before": 31,
+              "after": 0
+            },
+            "low_southeast_-3": {
+              "rays": 360,
+              "before": 172,
+              "after": 0
+            },
+            "low_southeast_0": {
+              "rays": 360,
+              "before": 46,
+              "after": 0
+            },
+            "low_southeast_2": {
+              "rays": 360,
+              "before": 41,
+              "after": 0
+            }
+          }
+        }
+      },
+      "grade": {
+        "archive": "fd20893e618a3961876d8a1f6c4ecb7e415331ddd8088b454fa2dda1304fa6bb",
+        "before": {
+          "samples": 32544,
+          "missing": 46,
+          "across": 96.9685,
+          "along": 97.4314
+        },
+        "after": {
+          "samples": 32544,
+          "missing": 0,
+          "across": 3.5971,
+          "along": 1.4565
+        },
+        "pocket_samples": 20433
+      },
+      "seams": {
+        "scale": 4,
+        "views": {
+          "SpurRise": {
+            "samples": 186624,
+            "misses": 0,
+            "max_step": 11.352
+          },
+          "EastLip": {
+            "samples": 167808,
+            "misses": 0,
+            "max_step": 6.835
+          },
+          "WestSix": {
+            "samples": 510720,
+            "max_depth": 3975.476,
+            "misses": 0,
+            "max_step": 13.2301
+          }
+        }
+      },
+      "measured": {
+        "stage": "5d9dea3208ad416df0d340e5b7695014e3fbfd7df10eb3fd4c426134ed79c1e8",
+        "poses": 26,
+        "blocked": []
+      },
+      "boom": {
+        "variant": "day",
+        "archive_sha256": "5d9dea3208ad416df0d340e5b7695014e3fbfd7df10eb3fd4c426134ed79c1e8",
+        "routes_sha256": "589151e295ee4fa251a28991aa7ca12bada82d48e8cb82ff52a8d9a147002500",
+        "normal": {
+          "changed": 0,
+          "poses": 45774,
+          "axis": 16,
+          "near": 6,
+          "solid_axis": 0,
+          "solid_near": 0,
+          "solid_poses": 0
+        },
+        "low": {
+          "before": {
+            "poses": 15258,
+            "axis": 149,
+            "near": 82,
+            "solid_axis": 12,
+            "solid_near": 3,
+            "solid_poses": 13
+          },
+          "after": {
+            "poses": 15258,
+            "axis": 135,
+            "near": 79,
+            "solid_axis": 0,
+            "solid_near": 0,
+            "solid_poses": 0
+          },
+          "changed": 140,
+          "remaining": []
+        },
+        "camp": {
+          "changed": 64,
+          "floor_checked": true,
+          "collision_sha256": "fd20893e618a3961876d8a1f6c4ecb7e415331ddd8088b454fa2dda1304fa6bb",
+          "before": {
+            "poses": 172,
+            "center": 0,
+            "volume": 3,
+            "contacts": [
+              {
+                "pose": [
+                  "low_12deg",
+                  1,
+                  600,
+                  -3.822553729274344
+                ],
+                "center": [],
+                "volume": [
+                  "1/13",
+                  "1/24",
+                  "1/113",
+                  "ground_collision"
+                ]
+              },
+              {
+                "pose": [
+                  "low_12deg",
+                  1,
+                  650,
+                  -3.5281233412879502
+                ],
+                "center": [],
+                "volume": [
+                  "1/13",
+                  "1/24",
+                  "1/113",
+                  "ground_collision"
+                ]
+              },
+              {
+                "pose": [
+                  "low_12deg",
+                  1,
+                  700,
+                  -3.275828959798398
+                ],
+                "center": [],
+                "volume": [
+                  "1/13",
+                  "1/24",
+                  "1/113",
+                  "ground_collision"
+                ]
+              }
+            ]
+          },
+          "after": {
+            "poses": 172,
+            "center": 0,
+            "volume": 0,
+            "contacts": []
+          },
+          "method": "Two-sided center segment and 36 by 28 clearance pyramid, independent of the indexed sweep."
+        },
+        "measured": {
+          "VerdantLevel": {
+            "report_sha256": "777624d99f213da217c7535d13e34173e920698a318a3caf51364fdc5300c49b",
+            "same_archive": false,
+            "native": {
+              "poses": 6,
+              "axis": 4,
+              "near": 2,
+              "solid_axis": 4,
+              "solid_near": 2,
+              "solid_poses": 4
+            },
+            "modeled": {
+              "poses": 6,
+              "axis": 0,
+              "near": 0,
+              "solid_axis": 0,
+              "solid_near": 0,
+              "solid_poses": 0
+            },
+            "views": [
+              {
+                "name": "FiveBank",
+                "frame": 1395,
+                "native_boom": 341.099,
+                "modeled_boom": 341.099,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenLip",
+                "frame": 1521,
+                "native_boom": 489.999,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/51",
+                    "face": 32,
+                    "near": false,
+                    "depth": 255.565
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenBank",
+                "frame": 1679,
+                "native_boom": 490.0,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/51",
+                    "face": 32,
+                    "near": true,
+                    "depth": 37.516
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightLeft",
+                "frame": 1879,
+                "native_boom": 490.0,
+                "modeled_boom": 310.0,
+                "native_hits": [
+                  {
+                    "mesh": "8/0",
+                    "face": 172,
+                    "near": true,
+                    "depth": 20.935
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightRight",
+                "frame": 2034,
+                "native_boom": 257.359,
+                "modeled_boom": 257.359,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "DropLip",
+                "frame": 2245,
+                "native_boom": 490.001,
+                "modeled_boom": 185.0,
+                "native_hits": [
+                  {
+                    "mesh": "1/77",
+                    "face": 1791,
+                    "near": false,
+                    "depth": 46.282
+                  }
+                ],
+                "modeled_hits": []
+              }
+            ]
+          },
+          "VerdantZoom": {
+            "report_sha256": "a2fb87badee9f68cb5a64f49e46a61418910b3125a646a018989bfd74e215b71",
+            "same_archive": false,
+            "native": {
+              "poses": 6,
+              "axis": 4,
+              "near": 2,
+              "solid_axis": 4,
+              "solid_near": 2,
+              "solid_poses": 4
+            },
+            "modeled": {
+              "poses": 6,
+              "axis": 0,
+              "near": 0,
+              "solid_axis": 0,
+              "solid_near": 0,
+              "solid_poses": 0
+            },
+            "views": [
+              {
+                "name": "FiveBank",
+                "frame": 1394,
+                "native_boom": 341.23,
+                "modeled_boom": 341.23,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenLip",
+                "frame": 1521,
+                "native_boom": 490.001,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/51",
+                    "face": 32,
+                    "near": false,
+                    "depth": 256.73
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenBank",
+                "frame": 1677,
+                "native_boom": 489.999,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/51",
+                    "face": 32,
+                    "near": true,
+                    "depth": 39.775
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightLeft",
+                "frame": 1887,
+                "native_boom": 490.002,
+                "modeled_boom": 310.0,
+                "native_hits": [
+                  {
+                    "mesh": "8/0",
+                    "face": 172,
+                    "near": true,
+                    "depth": 24.557
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightRight",
+                "frame": 2033,
+                "native_boom": 257.595,
+                "modeled_boom": 257.595,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "DropLip",
+                "frame": 2253,
+                "native_boom": 489.999,
+                "modeled_boom": 185.0,
+                "native_hits": [
+                  {
+                    "mesh": "1/77",
+                    "face": 1791,
+                    "near": false,
+                    "depth": 46.292
+                  }
+                ],
+                "modeled_hits": []
+              }
+            ]
+          }
+        },
+        "limits": "Static geometry only. Solid counts use visible front-facing opaque depth-writing layers or uncullable opaque faces. Other counts include backfaces and alpha layers. Lens replay uses recorded native camera vectors and an inferred rendered translation. It assumes the live view passes the gameplay and matrix alignment guards."
+      }
+    },
+    "night": {
+      "variant": "night",
+      "folder": "sylvan-field-night",
+      "source": "845b1b5e60047124d156f6f86c3cd83c4b395a945844892db5799752a21afaee",
+      "stage": "4225287b301c033bdd1897d466de99773c56b8029e2b6f44205fe37e03c14a77",
+      "unmodified": {
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0000303.arc": "a4de07c311f25640f006e9110f96aaf091f4b1383744fc27c2e623a5cf74a083",
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0000723.arc": "f4cd5e4dc1eb3db293e663a4fb243862a14360f1454ee2667cc80b8a83dbe402",
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0010106.arc": "c6ba2fd53b9cf26b382a900b6968e0cc06173d17a5d49c7b8508e288da1e39f4"
+      },
+      "ground": {
+        "bridge_faces": 1,
+        "vertices": 35,
+        "faces": 59,
+        "max_shift": 87.3735,
+        "min_normal_y": 0.83251,
+        "bounds": 58,
+        "unchanged": 526,
+        "source": "9742d1f57a011b392f408067a20bf93900d66c089894a179b897d2d19e1f56fc",
+        "sha256": "fd20893e618a3961876d8a1f6c4ecb7e415331ddd8088b454fa2dda1304fa6bb",
+        "floor_sha256": "9cb7ca6b56a4e73dcc18400b8989fbf0345494f3ab70c5bebcabf4d08dff6699"
+      },
+      "module": {
+        "folder": "verdant-view-night",
+        "source": "be4f44f12d134170d45c04af9b6b89e2864caf521d369fad72ca091418c7270d",
+        "extension": "11d92da182343cd0a0c3aee1dd80373e4ddb48155d2703b3cbd70c8c9b5e3a7a",
+        "dll": "84885f54369bce7c574663cd040158597aac67a2e7c14bcdcb7d61e121ad5e19",
+        "original": "c6fbc38d14a1baeed08bea6b6ebdc87ea919a273ecb8562823fc4f173bd42dbc",
+        "stream": "0adf5c2eaf05a7fd5818b50537ff4fe112d3b063acd016d715e30a330fd07da1"
+      },
+      "entries": 605,
+      "changed": [
+        "stage\\m01n\\m01a00n\\m01a00n",
+        "stage\\m01n\\m01a06n\\m01a06n",
+        "stage\\m01n\\m01a08n\\m01a08n",
+        "stage\\m01n\\m01a09n\\m01a09n",
+        "stage\\m01n\\m01a01n\\m01a01n"
+      ],
+      "sky": {
+        "1": {
+          "room": 1,
+          "variant": "night",
+          "source": "e3c448124dbf54d2c80e8390185ad6762fd0217cf53fe07a65bf25079cabae9c",
+          "result": "6c92bb7e3075e4a30037698ecd762d6fafca5b649c99b78f4e2b9ec58b149685",
+          "changed_bytes": 6474,
+          "unique_positions": 277,
+          "opposite_pairs": 196,
+          "panels": {
+            "16": {
+              "vertices": 111,
+              "generated": false,
+              "faces": 0,
+              "minimum_normal_dot": 1.0
+            },
+            "18": {
+              "vertices": 20,
+              "generated": false,
+              "faces": 12,
+              "minimum_normal_dot": 0.833404
+            },
+            "20": {
+              "vertices": 100,
+              "generated": false,
+              "faces": 168,
+              "minimum_normal_dot": 0.783897
+            },
+            "23": {
+              "vertices": 3,
+              "generated": false,
+              "faces": 0,
+              "minimum_normal_dot": 1.0
+            },
+            "48": {
+              "vertices": 138,
+              "generated": false,
+              "faces": 177,
+              "minimum_normal_dot": 0.400977
+            },
+            "50": {
+              "vertices": 26,
+              "generated": false,
+              "faces": 0,
+              "minimum_normal_dot": 1.0
+            },
+            "68": {
+              "vertices": 8,
+              "generated": false,
+              "faces": 13,
+              "minimum_normal_dot": 0.860892
+            },
+            "112": {
+              "vertices": 195,
+              "generated": true,
+              "faces": 83,
+              "minimum_normal_dot": 0.656126
+            },
+            "113": {
+              "vertices": 207,
+              "generated": true,
+              "faces": 113,
+              "minimum_normal_dot": 0.434472
+            },
+            "114": {
+              "vertices": 234,
+              "generated": true,
+              "faces": 110,
+              "minimum_normal_dot": 0.656126
+            },
+            "115": {
+              "vertices": 168,
+              "generated": true,
+              "faces": 86,
+              "minimum_normal_dot": 0.434472
+            }
+          }
+        },
+        "8": {
+          "room": 8,
+          "variant": "night",
+          "source": "7384eea75903eac79a3900828fc71c2567eea6e64ad51ed0361e947862567b21",
+          "result": "39d22180999d06b16d7bfafc453d144f53baeae3abd633db0a8c6182d3f9246e",
+          "changed_bytes": 656,
+          "unique_positions": 91,
+          "opposite_pairs": 0,
+          "panels": {
+            "24": {
+              "vertices": 24,
+              "generated": false,
+              "faces": 41,
+              "minimum_normal_dot": 0.769682
+            },
+            "26": {
+              "vertices": 5,
+              "generated": false,
+              "faces": 0,
+              "minimum_normal_dot": 1.0
+            },
+            "29": {
+              "vertices": 18,
+              "generated": false,
+              "faces": 13,
+              "minimum_normal_dot": 0.307793
+            },
+            "30": {
+              "vertices": 68,
+              "generated": false,
+              "faces": 122,
+              "minimum_normal_dot": 0.45389
+            },
+            "34": {
+              "vertices": 17,
+              "generated": false,
+              "faces": 20,
+              "minimum_normal_dot": 0.665058
+            },
+            "35": {
+              "vertices": 16,
+              "generated": false,
+              "faces": 34,
+              "minimum_normal_dot": 0.599546
+            },
+            "36": {
+              "vertices": 3,
+              "generated": false,
+              "faces": 0,
+              "minimum_normal_dot": 1.0
+            },
+            "38": {
+              "vertices": 33,
+              "generated": false,
+              "faces": 50,
+              "minimum_normal_dot": 0.307793
+            },
+            "45": {
+              "vertices": 33,
+              "generated": false,
+              "faces": 27,
+              "minimum_normal_dot": 0.669247
+            },
+            "71": {
+              "vertices": 4,
+              "generated": false,
+              "faces": 0,
+              "minimum_normal_dot": 1.0
+            }
+          }
+        },
+        "9": {
+          "room": 9,
+          "variant": "night",
+          "source": "23d6e81dd3fea8bc702ee580bbadc32f5c00867122b1b5604b428afdfcec7a83",
+          "result": "d6a416b4fe9f2cd52ca9ab31eb34cba7cba8cdffcc4f918fbb53a2f4dd7352e1",
+          "changed_bytes": 394,
+          "unique_positions": 79,
+          "opposite_pairs": 0,
+          "panels": {
+            "17": {
+              "vertices": 15,
+              "generated": false,
+              "faces": 7,
+              "minimum_normal_dot": 0.990305
+            },
+            "31": {
+              "vertices": 20,
+              "generated": false,
+              "faces": 17,
+              "minimum_normal_dot": 0.941846
+            },
+            "33": {
+              "vertices": 27,
+              "generated": false,
+              "faces": 45,
+              "minimum_normal_dot": 0.902274
+            },
+            "34": {
+              "vertices": 39,
+              "generated": false,
+              "faces": 60,
+              "minimum_normal_dot": 0.668724
+            },
+            "36": {
+              "vertices": 18,
+              "generated": false,
+              "faces": 27,
+              "minimum_normal_dot": 0.666659
+            },
+            "37": {
+              "vertices": 13,
+              "generated": false,
+              "faces": 0,
+              "minimum_normal_dot": 1.0
+            }
+          }
+        }
+      },
+      "west": {
+        "variant": "night",
+        "area1": {
+          "72": 45,
+          "73": 136,
+          "80": 136,
+          "90": 15,
+          "92": 46,
+          "93": 46,
+          "119": 140,
+          "120": 217,
+          "121": 136,
+          "123": 4,
+          "129": 4,
+          "124": 168,
+          "125": 344,
+          "126": 88,
+          "130": 106
+        },
+        "area6": {
+          "2": 1,
+          "10": 16,
+          "15": 1,
+          "17": 26,
+          "23": 21,
+          "26": 6,
+          "70": 93,
+          "71": 40
+        }
+      },
+      "turf": {
+        "ground_faces": 2,
+        "leaf_faces": 8,
+        "apron_recession": 48.0,
+        "native_corners": 6
+      },
+      "rim": {
+        "variant": "night",
+        "room": 0,
+        "source": "7d092f5ac387254f874e7e4ec0ae7769b3a61767bd50a6f161dbb74804df8c9d",
+        "result": "2cceec7b6fe303cd0842078c08421c28adcda4178000f38f405fccfdf5686575",
+        "changed_bytes": 92,
+        "unique_positions": 10,
+        "layers": {
+          "82": {
+            "vertices": 13,
+            "faces": 28,
+            "minimum_normal_dot": 0.712251
+          },
+          "83": {
+            "vertices": 7,
+            "faces": 13,
+            "minimum_normal_dot": 0.712251
+          },
+          "85": {
+            "vertices": 3,
+            "faces": 5,
+            "minimum_normal_dot": 0.712251
+          }
+        },
+        "old_highest_rim": 22741.314453125,
+        "new_highest_rim": -38000.0,
+        "coverage": {
+          "pixels": {
+            "SevenLip": {
+              "rays": 4,
+              "before": 4,
+              "after": 0
+            },
+            "UpperSix": {
+              "rays": 4,
+              "before": 4,
+              "after": 0
+            }
+          },
+          "headings": {
+            "SevenLip_-3": {
+              "rays": 360,
+              "before": 163,
+              "after": 0
+            },
+            "SevenLip_0": {
+              "rays": 360,
+              "before": 148,
+              "after": 0
+            },
+            "SevenLip_2": {
+              "rays": 360,
+              "before": 125,
+              "after": 0
+            },
+            "UpperSix_-3": {
+              "rays": 360,
+              "before": 169,
+              "after": 0
+            },
+            "UpperSix_0": {
+              "rays": 360,
+              "before": 153,
+              "after": 0
+            },
+            "UpperSix_2": {
+              "rays": 360,
+              "before": 133,
+              "after": 0
+            },
+            "low_southeast_-3": {
+              "rays": 360,
+              "before": 165,
+              "after": 0
+            },
+            "low_southeast_0": {
+              "rays": 360,
+              "before": 151,
+              "after": 0
+            },
+            "low_southeast_2": {
+              "rays": 360,
+              "before": 140,
+              "after": 0
+            }
+          }
+        }
+      },
+      "grade": {
+        "archive": "fd20893e618a3961876d8a1f6c4ecb7e415331ddd8088b454fa2dda1304fa6bb",
+        "before": {
+          "samples": 32544,
+          "missing": 46,
+          "across": 96.9685,
+          "along": 97.4314
+        },
+        "after": {
+          "samples": 32544,
+          "missing": 0,
+          "across": 3.5971,
+          "along": 1.4565
+        },
+        "pocket_samples": 20433
+      },
+      "seams": {
+        "scale": 4,
+        "views": {
+          "SpurRise": {
+            "samples": 186624,
+            "misses": 0,
+            "max_step": 11.352
+          },
+          "EastLip": {
+            "samples": 167808,
+            "misses": 0,
+            "max_step": 6.835
+          },
+          "WestSix": {
+            "samples": 510720,
+            "max_depth": 3975.476,
+            "misses": 0,
+            "max_step": 13.2301
+          }
+        }
+      },
+      "measured": {
+        "stage": "4225287b301c033bdd1897d466de99773c56b8029e2b6f44205fe37e03c14a77",
+        "poses": 26,
+        "blocked": []
+      },
+      "boom": {
+        "variant": "night",
+        "archive_sha256": "4225287b301c033bdd1897d466de99773c56b8029e2b6f44205fe37e03c14a77",
+        "routes_sha256": "589151e295ee4fa251a28991aa7ca12bada82d48e8cb82ff52a8d9a147002500",
+        "normal": {
+          "changed": 0,
+          "poses": 45774,
+          "axis": 16,
+          "near": 6,
+          "solid_axis": 0,
+          "solid_near": 0,
+          "solid_poses": 0
+        },
+        "low": {
+          "before": {
+            "poses": 15258,
+            "axis": 149,
+            "near": 82,
+            "solid_axis": 12,
+            "solid_near": 3,
+            "solid_poses": 13
+          },
+          "after": {
+            "poses": 15258,
+            "axis": 135,
+            "near": 79,
+            "solid_axis": 0,
+            "solid_near": 0,
+            "solid_poses": 0
+          },
+          "changed": 140,
+          "remaining": []
+        },
+        "camp": {
+          "changed": 64,
+          "floor_checked": true,
+          "collision_sha256": "fd20893e618a3961876d8a1f6c4ecb7e415331ddd8088b454fa2dda1304fa6bb",
+          "before": {
+            "poses": 172,
+            "center": 0,
+            "volume": 3,
+            "contacts": [
+              {
+                "pose": [
+                  "low_12deg",
+                  1,
+                  600,
+                  -3.822553729274344
+                ],
+                "center": [],
+                "volume": [
+                  "1/46",
+                  "1/63",
+                  "1/122",
+                  "ground_collision"
+                ]
+              },
+              {
+                "pose": [
+                  "low_12deg",
+                  1,
+                  650,
+                  -3.5281233412879502
+                ],
+                "center": [],
+                "volume": [
+                  "1/46",
+                  "1/63",
+                  "1/122",
+                  "ground_collision"
+                ]
+              },
+              {
+                "pose": [
+                  "low_12deg",
+                  1,
+                  700,
+                  -3.275828959798398
+                ],
+                "center": [],
+                "volume": [
+                  "1/46",
+                  "1/63",
+                  "1/122",
+                  "ground_collision"
+                ]
+              }
+            ]
+          },
+          "after": {
+            "poses": 172,
+            "center": 0,
+            "volume": 0,
+            "contacts": []
+          },
+          "method": "Two-sided center segment and 36 by 28 clearance pyramid, independent of the indexed sweep."
+        },
+        "measured": {
+          "VerdantLevel": {
+            "report_sha256": "777624d99f213da217c7535d13e34173e920698a318a3caf51364fdc5300c49b",
+            "same_archive": false,
+            "native": {
+              "poses": 6,
+              "axis": 4,
+              "near": 2,
+              "solid_axis": 4,
+              "solid_near": 2,
+              "solid_poses": 4
+            },
+            "modeled": {
+              "poses": 6,
+              "axis": 0,
+              "near": 0,
+              "solid_axis": 0,
+              "solid_near": 0,
+              "solid_poses": 0
+            },
+            "views": [
+              {
+                "name": "FiveBank",
+                "frame": 1395,
+                "native_boom": 341.099,
+                "modeled_boom": 341.099,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenLip",
+                "frame": 1521,
+                "native_boom": 489.999,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/54",
+                    "face": 32,
+                    "near": false,
+                    "depth": 255.565
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenBank",
+                "frame": 1679,
+                "native_boom": 490.0,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/54",
+                    "face": 32,
+                    "near": true,
+                    "depth": 37.516
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightLeft",
+                "frame": 1879,
+                "native_boom": 490.0,
+                "modeled_boom": 310.0,
+                "native_hits": [
+                  {
+                    "mesh": "8/76",
+                    "face": 172,
+                    "near": true,
+                    "depth": 20.935
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightRight",
+                "frame": 2034,
+                "native_boom": 257.359,
+                "modeled_boom": 257.359,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "DropLip",
+                "frame": 2245,
+                "native_boom": 490.001,
+                "modeled_boom": 185.0,
+                "native_hits": [
+                  {
+                    "mesh": "1/86",
+                    "face": 1791,
+                    "near": false,
+                    "depth": 46.282
+                  }
+                ],
+                "modeled_hits": []
+              }
+            ]
+          },
+          "VerdantZoom": {
+            "report_sha256": "a2fb87badee9f68cb5a64f49e46a61418910b3125a646a018989bfd74e215b71",
+            "same_archive": false,
+            "native": {
+              "poses": 6,
+              "axis": 4,
+              "near": 2,
+              "solid_axis": 4,
+              "solid_near": 2,
+              "solid_poses": 4
+            },
+            "modeled": {
+              "poses": 6,
+              "axis": 0,
+              "near": 0,
+              "solid_axis": 0,
+              "solid_near": 0,
+              "solid_poses": 0
+            },
+            "views": [
+              {
+                "name": "FiveBank",
+                "frame": 1394,
+                "native_boom": 341.23,
+                "modeled_boom": 341.23,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenLip",
+                "frame": 1521,
+                "native_boom": 490.001,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/54",
+                    "face": 32,
+                    "near": false,
+                    "depth": 256.73
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenBank",
+                "frame": 1677,
+                "native_boom": 489.999,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/54",
+                    "face": 32,
+                    "near": true,
+                    "depth": 39.775
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightLeft",
+                "frame": 1887,
+                "native_boom": 490.002,
+                "modeled_boom": 310.0,
+                "native_hits": [
+                  {
+                    "mesh": "8/76",
+                    "face": 172,
+                    "near": true,
+                    "depth": 24.557
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightRight",
+                "frame": 2033,
+                "native_boom": 257.595,
+                "modeled_boom": 257.595,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "DropLip",
+                "frame": 2253,
+                "native_boom": 489.999,
+                "modeled_boom": 185.0,
+                "native_hits": [
+                  {
+                    "mesh": "1/86",
+                    "face": 1791,
+                    "near": false,
+                    "depth": 46.292
+                  }
+                ],
+                "modeled_hits": []
+              }
+            ]
+          }
+        },
+        "limits": "Static geometry only. Solid counts use visible front-facing opaque depth-writing layers or uncullable opaque faces. Other counts include backfaces and alpha layers. Lens replay uses recorded native camera vectors and an inferred rendered translation. It assumes the live view passes the gameplay and matrix alignment guards."
+      }
+    },
+    "sync": {
+      "variant": "sync",
+      "folder": "sylvan-field-sync",
+      "source": "57108d9627e601b642f071ff8607e9bbd5c7d0e681a4d2ed2dfcdf10d8ad2bc9",
+      "stage": "56ce915652e8b5966a3f4f6e1b529f69f86a39bd9ea45b3cd08d916095c199e8",
+      "unmodified": {
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0000303.arc": "a4de07c311f25640f006e9110f96aaf091f4b1383744fc27c2e623a5cf74a083",
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0000723.arc": "f4cd5e4dc1eb3db293e663a4fb243862a14360f1454ee2667cc80b8a83dbe402",
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0010106.arc": "c6ba2fd53b9cf26b382a900b6968e0cc06173d17a5d49c7b8508e288da1e39f4"
+      },
+      "ground": {
+        "bridge_faces": 1,
+        "vertices": 35,
+        "faces": 59,
+        "max_shift": 87.3735,
+        "min_normal_y": 0.83251,
+        "bounds": 58,
+        "unchanged": 526,
+        "source": "9742d1f57a011b392f408067a20bf93900d66c089894a179b897d2d19e1f56fc",
+        "sha256": "fd20893e618a3961876d8a1f6c4ecb7e415331ddd8088b454fa2dda1304fa6bb",
+        "floor_sha256": "9cb7ca6b56a4e73dcc18400b8989fbf0345494f3ab70c5bebcabf4d08dff6699"
+      },
+      "module": {
+        "folder": "verdant-view-sync",
+        "source": "efeefe1c6a61a2a9dbc3fc3d843b2d985aa9b336b44dfd62e2ed02abb457e0fd",
+        "extension": "11d92da182343cd0a0c3aee1dd80373e4ddb48155d2703b3cbd70c8c9b5e3a7a",
+        "dll": "09e29c297eb8eeefb0e8c42a4e4e12fadd5d949f4463b4121aad5383890729c0",
+        "original": "a977fd3765ae44ce824054d38a4caa259c7f927c9a36ac55876de36ac78002c3",
+        "stream": "0adf5c2eaf05a7fd5818b50537ff4fe112d3b063acd016d715e30a330fd07da1"
+      },
+      "entries": 605,
+      "changed": [
+        "stage\\m01n\\m01a00n\\m01a00n",
+        "stage\\m01n\\m01a06n\\m01a06n",
+        "stage\\m01n\\m01a08n\\m01a08n",
+        "stage\\m01n\\m01a09n\\m01a09n",
+        "stage\\m01n\\m01a01n\\m01a01n"
+      ],
+      "sky": {
+        "1": {
+          "room": 1,
+          "variant": "sync",
+          "source": "6bad3b6609d8ba316a87976f078febb8418ec8443adca466549faab4f093b6a8",
+          "result": "e8327b5bf6848d6d360d04205d1fd296b98f603ea1248d9f71bbbb907eb069a1",
+          "changed_bytes": 6474,
+          "unique_positions": 277,
+          "opposite_pairs": 196,
+          "panels": {
+            "16": {
+              "vertices": 111,
+              "generated": false,
+              "faces": 0,
+              "minimum_normal_dot": 1.0
+            },
+            "18": {
+              "vertices": 20,
+              "generated": false,
+              "faces": 12,
+              "minimum_normal_dot": 0.833404
+            },
+            "20": {
+              "vertices": 100,
+              "generated": false,
+              "faces": 168,
+              "minimum_normal_dot": 0.783897
+            },
+            "23": {
+              "vertices": 3,
+              "generated": false,
+              "faces": 0,
+              "minimum_normal_dot": 1.0
+            },
+            "48": {
+              "vertices": 138,
+              "generated": false,
+              "faces": 177,
+              "minimum_normal_dot": 0.400977
+            },
+            "50": {
+              "vertices": 26,
+              "generated": false,
+              "faces": 0,
+              "minimum_normal_dot": 1.0
+            },
+            "68": {
+              "vertices": 8,
+              "generated": false,
+              "faces": 13,
+              "minimum_normal_dot": 0.860892
+            },
+            "112": {
+              "vertices": 195,
+              "generated": true,
+              "faces": 83,
+              "minimum_normal_dot": 0.656126
+            },
+            "113": {
+              "vertices": 207,
+              "generated": true,
+              "faces": 113,
+              "minimum_normal_dot": 0.434472
+            },
+            "114": {
+              "vertices": 234,
+              "generated": true,
+              "faces": 110,
+              "minimum_normal_dot": 0.656126
+            },
+            "115": {
+              "vertices": 168,
+              "generated": true,
+              "faces": 86,
+              "minimum_normal_dot": 0.434472
+            }
+          }
+        },
+        "8": {
+          "room": 8,
+          "variant": "sync",
+          "source": "7384eea75903eac79a3900828fc71c2567eea6e64ad51ed0361e947862567b21",
+          "result": "39d22180999d06b16d7bfafc453d144f53baeae3abd633db0a8c6182d3f9246e",
+          "changed_bytes": 656,
+          "unique_positions": 91,
+          "opposite_pairs": 0,
+          "panels": {
+            "24": {
+              "vertices": 24,
+              "generated": false,
+              "faces": 41,
+              "minimum_normal_dot": 0.769682
+            },
+            "26": {
+              "vertices": 5,
+              "generated": false,
+              "faces": 0,
+              "minimum_normal_dot": 1.0
+            },
+            "29": {
+              "vertices": 18,
+              "generated": false,
+              "faces": 13,
+              "minimum_normal_dot": 0.307793
+            },
+            "30": {
+              "vertices": 68,
+              "generated": false,
+              "faces": 122,
+              "minimum_normal_dot": 0.45389
+            },
+            "34": {
+              "vertices": 17,
+              "generated": false,
+              "faces": 20,
+              "minimum_normal_dot": 0.665058
+            },
+            "35": {
+              "vertices": 16,
+              "generated": false,
+              "faces": 34,
+              "minimum_normal_dot": 0.599546
+            },
+            "36": {
+              "vertices": 3,
+              "generated": false,
+              "faces": 0,
+              "minimum_normal_dot": 1.0
+            },
+            "38": {
+              "vertices": 33,
+              "generated": false,
+              "faces": 50,
+              "minimum_normal_dot": 0.307793
+            },
+            "45": {
+              "vertices": 33,
+              "generated": false,
+              "faces": 27,
+              "minimum_normal_dot": 0.669247
+            },
+            "71": {
+              "vertices": 4,
+              "generated": false,
+              "faces": 0,
+              "minimum_normal_dot": 1.0
+            }
+          }
+        },
+        "9": {
+          "room": 9,
+          "variant": "sync",
+          "source": "23d6e81dd3fea8bc702ee580bbadc32f5c00867122b1b5604b428afdfcec7a83",
+          "result": "d6a416b4fe9f2cd52ca9ab31eb34cba7cba8cdffcc4f918fbb53a2f4dd7352e1",
+          "changed_bytes": 394,
+          "unique_positions": 79,
+          "opposite_pairs": 0,
+          "panels": {
+            "17": {
+              "vertices": 15,
+              "generated": false,
+              "faces": 7,
+              "minimum_normal_dot": 0.990305
+            },
+            "31": {
+              "vertices": 20,
+              "generated": false,
+              "faces": 17,
+              "minimum_normal_dot": 0.941846
+            },
+            "33": {
+              "vertices": 27,
+              "generated": false,
+              "faces": 45,
+              "minimum_normal_dot": 0.902274
+            },
+            "34": {
+              "vertices": 39,
+              "generated": false,
+              "faces": 60,
+              "minimum_normal_dot": 0.668724
+            },
+            "36": {
+              "vertices": 18,
+              "generated": false,
+              "faces": 27,
+              "minimum_normal_dot": 0.666659
+            },
+            "37": {
+              "vertices": 13,
+              "generated": false,
+              "faces": 0,
+              "minimum_normal_dot": 1.0
+            }
+          }
+        }
+      },
+      "west": {
+        "variant": "sync",
+        "area1": {
+          "72": 45,
+          "73": 136,
+          "80": 136,
+          "90": 15,
+          "92": 46,
+          "93": 46,
+          "119": 140,
+          "120": 217,
+          "121": 136,
+          "123": 4,
+          "129": 4,
+          "124": 168,
+          "125": 344,
+          "126": 88,
+          "130": 106
+        },
+        "area6": {
+          "2": 1,
+          "10": 16,
+          "15": 1,
+          "17": 26,
+          "23": 21,
+          "26": 6,
+          "70": 93,
+          "71": 40
+        }
+      },
+      "turf": {
+        "ground_faces": 2,
+        "leaf_faces": 8,
+        "apron_recession": 48.0,
+        "native_corners": 6
+      },
+      "rim": {
+        "variant": "sync",
+        "room": 0,
+        "source": "7d092f5ac387254f874e7e4ec0ae7769b3a61767bd50a6f161dbb74804df8c9d",
+        "result": "2cceec7b6fe303cd0842078c08421c28adcda4178000f38f405fccfdf5686575",
+        "changed_bytes": 92,
+        "unique_positions": 10,
+        "layers": {
+          "82": {
+            "vertices": 13,
+            "faces": 28,
+            "minimum_normal_dot": 0.712251
+          },
+          "83": {
+            "vertices": 7,
+            "faces": 13,
+            "minimum_normal_dot": 0.712251
+          },
+          "85": {
+            "vertices": 3,
+            "faces": 5,
+            "minimum_normal_dot": 0.712251
+          }
+        },
+        "old_highest_rim": 22741.314453125,
+        "new_highest_rim": -38000.0,
+        "coverage": {
+          "pixels": {
+            "SevenLip": {
+              "rays": 4,
+              "before": 4,
+              "after": 0
+            },
+            "UpperSix": {
+              "rays": 4,
+              "before": 4,
+              "after": 0
+            }
+          },
+          "headings": {
+            "SevenLip_-3": {
+              "rays": 360,
+              "before": 163,
+              "after": 0
+            },
+            "SevenLip_0": {
+              "rays": 360,
+              "before": 148,
+              "after": 0
+            },
+            "SevenLip_2": {
+              "rays": 360,
+              "before": 125,
+              "after": 0
+            },
+            "UpperSix_-3": {
+              "rays": 360,
+              "before": 169,
+              "after": 0
+            },
+            "UpperSix_0": {
+              "rays": 360,
+              "before": 153,
+              "after": 0
+            },
+            "UpperSix_2": {
+              "rays": 360,
+              "before": 133,
+              "after": 0
+            },
+            "low_southeast_-3": {
+              "rays": 360,
+              "before": 165,
+              "after": 0
+            },
+            "low_southeast_0": {
+              "rays": 360,
+              "before": 151,
+              "after": 0
+            },
+            "low_southeast_2": {
+              "rays": 360,
+              "before": 140,
+              "after": 0
+            }
+          }
+        }
+      },
+      "grade": {
+        "archive": "fd20893e618a3961876d8a1f6c4ecb7e415331ddd8088b454fa2dda1304fa6bb",
+        "before": {
+          "samples": 32544,
+          "missing": 46,
+          "across": 96.9685,
+          "along": 97.4314
+        },
+        "after": {
+          "samples": 32544,
+          "missing": 0,
+          "across": 3.5971,
+          "along": 1.4565
+        },
+        "pocket_samples": 20433
+      },
+      "seams": {
+        "scale": 4,
+        "views": {
+          "SpurRise": {
+            "samples": 186624,
+            "misses": 0,
+            "max_step": 11.352
+          },
+          "EastLip": {
+            "samples": 167808,
+            "misses": 0,
+            "max_step": 6.835
+          },
+          "WestSix": {
+            "samples": 510720,
+            "max_depth": 3975.476,
+            "misses": 0,
+            "max_step": 13.2301
+          }
+        }
+      },
+      "measured": {
+        "stage": "56ce915652e8b5966a3f4f6e1b529f69f86a39bd9ea45b3cd08d916095c199e8",
+        "poses": 26,
+        "blocked": []
+      },
+      "boom": {
+        "variant": "sync",
+        "archive_sha256": "56ce915652e8b5966a3f4f6e1b529f69f86a39bd9ea45b3cd08d916095c199e8",
+        "routes_sha256": "589151e295ee4fa251a28991aa7ca12bada82d48e8cb82ff52a8d9a147002500",
+        "normal": {
+          "changed": 0,
+          "poses": 45774,
+          "axis": 16,
+          "near": 6,
+          "solid_axis": 0,
+          "solid_near": 0,
+          "solid_poses": 0
+        },
+        "low": {
+          "before": {
+            "poses": 15258,
+            "axis": 149,
+            "near": 82,
+            "solid_axis": 12,
+            "solid_near": 3,
+            "solid_poses": 13
+          },
+          "after": {
+            "poses": 15258,
+            "axis": 135,
+            "near": 79,
+            "solid_axis": 0,
+            "solid_near": 0,
+            "solid_poses": 0
+          },
+          "changed": 140,
+          "remaining": []
+        },
+        "camp": {
+          "changed": 64,
+          "floor_checked": true,
+          "collision_sha256": "fd20893e618a3961876d8a1f6c4ecb7e415331ddd8088b454fa2dda1304fa6bb",
+          "before": {
+            "poses": 172,
+            "center": 0,
+            "volume": 3,
+            "contacts": [
+              {
+                "pose": [
+                  "low_12deg",
+                  1,
+                  600,
+                  -3.822553729274344
+                ],
+                "center": [],
+                "volume": [
+                  "1/46",
+                  "1/63",
+                  "1/122",
+                  "ground_collision"
+                ]
+              },
+              {
+                "pose": [
+                  "low_12deg",
+                  1,
+                  650,
+                  -3.5281233412879502
+                ],
+                "center": [],
+                "volume": [
+                  "1/46",
+                  "1/63",
+                  "1/122",
+                  "ground_collision"
+                ]
+              },
+              {
+                "pose": [
+                  "low_12deg",
+                  1,
+                  700,
+                  -3.275828959798398
+                ],
+                "center": [],
+                "volume": [
+                  "1/46",
+                  "1/63",
+                  "1/122",
+                  "ground_collision"
+                ]
+              }
+            ]
+          },
+          "after": {
+            "poses": 172,
+            "center": 0,
+            "volume": 0,
+            "contacts": []
+          },
+          "method": "Two-sided center segment and 36 by 28 clearance pyramid, independent of the indexed sweep."
+        },
+        "measured": {
+          "VerdantLevel": {
+            "report_sha256": "777624d99f213da217c7535d13e34173e920698a318a3caf51364fdc5300c49b",
+            "same_archive": false,
+            "native": {
+              "poses": 6,
+              "axis": 4,
+              "near": 2,
+              "solid_axis": 4,
+              "solid_near": 2,
+              "solid_poses": 4
+            },
+            "modeled": {
+              "poses": 6,
+              "axis": 0,
+              "near": 0,
+              "solid_axis": 0,
+              "solid_near": 0,
+              "solid_poses": 0
+            },
+            "views": [
+              {
+                "name": "FiveBank",
+                "frame": 1395,
+                "native_boom": 341.099,
+                "modeled_boom": 341.099,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenLip",
+                "frame": 1521,
+                "native_boom": 489.999,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/54",
+                    "face": 32,
+                    "near": false,
+                    "depth": 255.565
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenBank",
+                "frame": 1679,
+                "native_boom": 490.0,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/54",
+                    "face": 32,
+                    "near": true,
+                    "depth": 37.516
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightLeft",
+                "frame": 1879,
+                "native_boom": 490.0,
+                "modeled_boom": 310.0,
+                "native_hits": [
+                  {
+                    "mesh": "8/76",
+                    "face": 172,
+                    "near": true,
+                    "depth": 20.935
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightRight",
+                "frame": 2034,
+                "native_boom": 257.359,
+                "modeled_boom": 257.359,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "DropLip",
+                "frame": 2245,
+                "native_boom": 490.001,
+                "modeled_boom": 185.0,
+                "native_hits": [
+                  {
+                    "mesh": "1/86",
+                    "face": 1791,
+                    "near": false,
+                    "depth": 46.282
+                  }
+                ],
+                "modeled_hits": []
+              }
+            ]
+          },
+          "VerdantZoom": {
+            "report_sha256": "a2fb87badee9f68cb5a64f49e46a61418910b3125a646a018989bfd74e215b71",
+            "same_archive": false,
+            "native": {
+              "poses": 6,
+              "axis": 4,
+              "near": 2,
+              "solid_axis": 4,
+              "solid_near": 2,
+              "solid_poses": 4
+            },
+            "modeled": {
+              "poses": 6,
+              "axis": 0,
+              "near": 0,
+              "solid_axis": 0,
+              "solid_near": 0,
+              "solid_poses": 0
+            },
+            "views": [
+              {
+                "name": "FiveBank",
+                "frame": 1394,
+                "native_boom": 341.23,
+                "modeled_boom": 341.23,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenLip",
+                "frame": 1521,
+                "native_boom": 490.001,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/54",
+                    "face": 32,
+                    "near": false,
+                    "depth": 256.73
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenBank",
+                "frame": 1677,
+                "native_boom": 489.999,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/54",
+                    "face": 32,
+                    "near": true,
+                    "depth": 39.775
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightLeft",
+                "frame": 1887,
+                "native_boom": 490.002,
+                "modeled_boom": 310.0,
+                "native_hits": [
+                  {
+                    "mesh": "8/76",
+                    "face": 172,
+                    "near": true,
+                    "depth": 24.557
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightRight",
+                "frame": 2033,
+                "native_boom": 257.595,
+                "modeled_boom": 257.595,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "DropLip",
+                "frame": 2253,
+                "native_boom": 489.999,
+                "modeled_boom": 185.0,
+                "native_hits": [
+                  {
+                    "mesh": "1/86",
+                    "face": 1791,
+                    "near": false,
+                    "depth": 46.292
+                  }
+                ],
+                "modeled_hits": []
+              }
+            ]
+          }
+        },
+        "limits": "Static geometry only. Solid counts use visible front-facing opaque depth-writing layers or uncullable opaque faces. Other counts include backfaces and alpha layers. Lens replay uses recorded native camera vectors and an inferred rendered translation. It assumes the live view passes the gameplay and matrix alignment guards."
+      }
+    }
+  },
+  "launcher": "09271cf6712c2d14b5fdff3c5fef47ac1133d405bc7e24a0c75dd6caaa904383"
+}

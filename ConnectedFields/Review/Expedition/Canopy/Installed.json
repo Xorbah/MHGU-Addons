@@ -1,0 +1,2190 @@
+{
+  "builds": {
+    "day": {
+      "stage": "c95168afb46b8f5133bd43f2c631462349ba055a96d8f714eb3ce5004c276385",
+      "source": "3379a0b381bdedf57021cb5552260d1cfb51d91ea78358123c520f92517dbaae",
+      "variant": "day",
+      "folder": "canopy-field-day",
+      "changed": [
+        "stage\\m01d\\m01a01d\\m01a01d",
+        "stage\\m01d\\m01a03d\\m01a03d",
+        "stage\\m01d\\m01a05d\\m01a05d",
+        "stage\\m01d\\m01a11d\\m01a11d"
+      ],
+      "entries": 568,
+      "deck_triangles": 2524,
+      "ends": [
+        {
+          "trail": [
+            0,
+            1
+          ],
+          "area": 0,
+          "trail_surface": 1042,
+          "local_floor": 307,
+          "sprays": 3
+        },
+        {
+          "trail": [
+            0,
+            1
+          ],
+          "area": 1,
+          "trail_surface": 840,
+          "local_floor": 330,
+          "sprays": 10
+        },
+        {
+          "trail": [
+            1,
+            2
+          ],
+          "area": 1,
+          "trail_surface": 1232,
+          "local_floor": 836,
+          "sprays": 9
+        },
+        {
+          "trail": [
+            1,
+            2
+          ],
+          "area": 2,
+          "trail_surface": 1483,
+          "local_floor": 381,
+          "sprays": 4
+        },
+        {
+          "trail": [
+            1,
+            6
+          ],
+          "area": 1,
+          "trail_surface": 1006,
+          "local_floor": 430,
+          "sprays": 1
+        },
+        {
+          "trail": [
+            1,
+            6
+          ],
+          "area": 6,
+          "trail_surface": 1135,
+          "local_floor": 697,
+          "sprays": 18
+        },
+        {
+          "trail": [
+            2,
+            3
+          ],
+          "area": 2,
+          "trail_surface": 1018,
+          "local_floor": 559,
+          "sprays": 20
+        },
+        {
+          "trail": [
+            2,
+            3
+          ],
+          "area": 3,
+          "trail_surface": 1278,
+          "local_floor": 772,
+          "sprays": 13
+        },
+        {
+          "trail": [
+            2,
+            4
+          ],
+          "area": 2,
+          "trail_surface": 1381,
+          "local_floor": 623,
+          "sprays": 15
+        },
+        {
+          "trail": [
+            2,
+            4
+          ],
+          "area": 4,
+          "trail_surface": 1146,
+          "local_floor": 925,
+          "sprays": 14
+        },
+        {
+          "trail": [
+            2,
+            6
+          ],
+          "area": 2,
+          "trail_surface": 1240,
+          "local_floor": 635,
+          "sprays": 14
+        },
+        {
+          "trail": [
+            2,
+            6
+          ],
+          "area": 6,
+          "trail_surface": 1148,
+          "local_floor": 658,
+          "sprays": 16
+        },
+        {
+          "trail": [
+            3,
+            7
+          ],
+          "area": 3,
+          "trail_surface": 1606,
+          "local_floor": 502,
+          "sprays": 10
+        },
+        {
+          "trail": [
+            3,
+            7
+          ],
+          "area": 7,
+          "trail_surface": 957,
+          "local_floor": 554,
+          "sprays": 18
+        },
+        {
+          "trail": [
+            4,
+            5
+          ],
+          "area": 4,
+          "trail_surface": 1435,
+          "local_floor": 1186,
+          "sprays": 19
+        },
+        {
+          "trail": [
+            4,
+            5
+          ],
+          "area": 5,
+          "trail_surface": 1153,
+          "local_floor": 560,
+          "sprays": 21
+        },
+        {
+          "trail": [
+            4,
+            6
+          ],
+          "area": 4,
+          "trail_surface": 1175,
+          "local_floor": 615,
+          "sprays": 18
+        },
+        {
+          "trail": [
+            4,
+            6
+          ],
+          "area": 6,
+          "trail_surface": 1175,
+          "local_floor": 680,
+          "sprays": 17
+        },
+        {
+          "trail": [
+            4,
+            7
+          ],
+          "area": 4,
+          "trail_surface": 1203,
+          "local_floor": 686,
+          "sprays": 10
+        },
+        {
+          "trail": [
+            4,
+            7
+          ],
+          "area": 7,
+          "trail_surface": 1266,
+          "local_floor": 794,
+          "sprays": 14
+        },
+        {
+          "trail": [
+            5,
+            6
+          ],
+          "area": 5,
+          "trail_surface": 922,
+          "local_floor": 437,
+          "sprays": 13
+        },
+        {
+          "trail": [
+            5,
+            6
+          ],
+          "area": 6,
+          "trail_surface": 1342,
+          "local_floor": 847,
+          "sprays": 21
+        },
+        {
+          "trail": [
+            5,
+            8
+          ],
+          "area": 5,
+          "trail_surface": 955,
+          "local_floor": 643,
+          "sprays": 9
+        },
+        {
+          "trail": [
+            5,
+            8
+          ],
+          "area": 8,
+          "trail_surface": 1066,
+          "local_floor": 842,
+          "sprays": 16
+        },
+        {
+          "trail": [
+            7,
+            8
+          ],
+          "area": 7,
+          "trail_surface": 965,
+          "local_floor": 554,
+          "sprays": 10
+        },
+        {
+          "trail": [
+            7,
+            8
+          ],
+          "area": 8,
+          "trail_surface": 1636,
+          "local_floor": 934,
+          "sprays": 14
+        },
+        {
+          "trail": [
+            8,
+            9
+          ],
+          "area": 8,
+          "trail_surface": 933,
+          "local_floor": 361,
+          "sprays": 9
+        },
+        {
+          "trail": [
+            8,
+            9
+          ],
+          "area": 9,
+          "trail_surface": 1142,
+          "local_floor": 796,
+          "sprays": 11
+        },
+        {
+          "trail": [
+            9,
+            10
+          ],
+          "area": 9,
+          "trail_surface": 1072,
+          "local_floor": 744,
+          "sprays": 15
+        },
+        {
+          "trail": [
+            9,
+            10
+          ],
+          "area": 10,
+          "trail_surface": 1073,
+          "local_floor": 581,
+          "sprays": 7
+        },
+        {
+          "trail": [
+            9,
+            11
+          ],
+          "area": 9,
+          "trail_surface": 1254,
+          "local_floor": 482,
+          "sprays": 13
+        },
+        {
+          "trail": [
+            9,
+            11
+          ],
+          "area": 11,
+          "trail_surface": 1286,
+          "local_floor": 958,
+          "sprays": 12
+        },
+        {
+          "trail": [
+            10,
+            3
+          ],
+          "area": 10,
+          "trail_surface": 1158,
+          "local_floor": 764,
+          "sprays": 17
+        },
+        {
+          "trail": [
+            10,
+            3
+          ],
+          "area": 3,
+          "trail_surface": 1454,
+          "local_floor": 807,
+          "sprays": 16
+        },
+        {
+          "trail": [
+            10,
+            11
+          ],
+          "area": 10,
+          "trail_surface": 960,
+          "local_floor": 473,
+          "sprays": 15
+        },
+        {
+          "trail": [
+            10,
+            11
+          ],
+          "area": 11,
+          "trail_surface": 1171,
+          "local_floor": 616,
+          "sprays": 15
+        }
+      ],
+      "batches": [
+        {
+          "material": "fronds",
+          "vertices": 38381,
+          "triangles": 65877
+        },
+        {
+          "material": "bush",
+          "vertices": 3816,
+          "triangles": 3816
+        },
+        {
+          "material": "bank",
+          "vertices": 96,
+          "triangles": 132
+        },
+        {
+          "material": "bush",
+          "vertices": 112,
+          "triangles": 112
+        }
+      ],
+      "backing": {
+        "pairs": 5907,
+        "recessed_faces": 334,
+        "posts": 419,
+        "copies": {
+          "17": 789,
+          "18": 768,
+          "19": 619,
+          "51": 419
+        },
+        "max_shift": 97.0,
+        "worst_after": -8.021
+      },
+      "clearance": {
+        "panels": {
+          "4": {
+            "vertices": 237,
+            "faces": 108,
+            "min_dot": 0.2773
+          },
+          "7": {
+            "vertices": 150,
+            "faces": 71,
+            "min_dot": 0.9452
+          },
+          "11": {
+            "vertices": 237,
+            "faces": 108,
+            "min_dot": 0.2773
+          },
+          "14": {
+            "vertices": 150,
+            "faces": 71,
+            "min_dot": 0.9452
+          },
+          "20": {
+            "vertices": 6,
+            "faces": 6,
+            "min_dot": 1.0
+          },
+          "21": {
+            "vertices": 32,
+            "faces": 26,
+            "min_dot": 0.6355
+          },
+          "49": {
+            "vertices": 74,
+            "faces": 43,
+            "min_dot": 0.5075
+          }
+        },
+        "footprints": [
+          {
+            "slot": 4,
+            "samples": 9,
+            "min_clearance": 58.0
+          },
+          {
+            "slot": 7,
+            "samples": 9,
+            "min_clearance": 58.0
+          }
+        ]
+      },
+      "skirts": {
+        "material": "XfB_N_W_0__m00_3",
+        "template": 59,
+        "surfaces": {
+          "SpurRise": {
+            "vertices": 48,
+            "triangles": 66,
+            "min": [
+              15210.402,
+              -75.0,
+              -8313.868
+            ],
+            "max": [
+              15815.768,
+              78.834,
+              -8136.217
+            ],
+            "probes": [
+              {
+                "pixel": [
+                  482,
+                  180
+                ],
+                "depth": 1701.415
+              },
+              {
+                "pixel": [
+                  551,
+                  170
+                ],
+                "depth": 1785.304
+              }
+            ],
+            "ferns": {
+              "sprays": 7,
+              "height_range": [
+                36,
+                62
+              ],
+              "native_ground_error": 1.0307,
+              "deck_clearance": 13.8205
+            }
+          },
+          "EastLip": {
+            "vertices": 48,
+            "triangles": 66,
+            "min": [
+              20502.111,
+              7.827,
+              -11866.022
+            ],
+            "max": [
+              21246.992,
+              140.042,
+              -11580.933
+            ],
+            "probes": [
+              {
+                "pixel": [
+                  260,
+                  206
+                ],
+                "depth": 1375.859
+              },
+              {
+                "pixel": [
+                  332,
+                  192
+                ],
+                "depth": 1481.105
+              },
+              {
+                "pixel": [
+                  359,
+                  190
+                ],
+                "depth": 1490.204
+              }
+            ],
+            "ferns": {
+              "sprays": 7,
+              "height_range": [
+                36,
+                58
+              ],
+              "native_ground_error": 0.0,
+              "deck_clearance": 30.5892
+            }
+          }
+        }
+      },
+      "camera": {
+        "after": {
+          "poses": 172,
+          "center": 0,
+          "volume": 3,
+          "sweeps": {
+            "normal": {
+              "poses": 40,
+              "center": 0,
+              "center_parts": {},
+              "volume": 0,
+              "volume_parts": {}
+            },
+            "low": {
+              "poses": 20,
+              "center": 0,
+              "center_parts": {},
+              "volume": 0,
+              "volume_parts": {}
+            },
+            "raised_focus": {
+              "poses": 40,
+              "center": 0,
+              "center_parts": {},
+              "volume": 0,
+              "volume_parts": {}
+            },
+            "low_12deg": {
+              "poses": 36,
+              "center": 0,
+              "center_parts": {},
+              "volume": 3,
+              "volume_parts": {
+                "ground_collision": 3,
+                "1/13": 3,
+                "1/24": 3,
+                "1/113": 3
+              }
+            },
+            "low_16deg": {
+              "poses": 36,
+              "center": 0,
+              "center_parts": {},
+              "volume": 0,
+              "volume_parts": {}
+            }
+          }
+        },
+        "low_12deg_contacts": [
+          {
+            "approach": 1,
+            "distance": 600,
+            "eye_above_feet": 60,
+            "parts": [
+              "ground_collision",
+              "1/13",
+              "1/24",
+              "1/113"
+            ],
+            "eye_clearance": 27.1138,
+            "lower_right_clearance": -0.4755
+          },
+          {
+            "approach": 1,
+            "distance": 650,
+            "eye_above_feet": 60,
+            "parts": [
+              "ground_collision",
+              "1/13",
+              "1/24",
+              "1/113"
+            ],
+            "eye_clearance": 21.1587,
+            "lower_right_clearance": -6.4437
+          },
+          {
+            "approach": 1,
+            "distance": 700,
+            "eye_above_feet": 60,
+            "parts": [
+              "ground_collision",
+              "1/13",
+              "1/24",
+              "1/113"
+            ],
+            "eye_clearance": 15.2054,
+            "lower_right_clearance": -9.5043
+          }
+        ],
+        "floor_checked": true,
+        "other_rooms_checked": true,
+        "additional_corner_layers": [],
+        "scope": "Two-sided static intersection of the center segment and 36 x 28 clearance pyramid. No camera response or visible pixels inferred."
+      },
+      "sightlines": {
+        "before": {
+          "follow": {
+            "poses": 15258,
+            "axis": 18,
+            "solid_axis": 15,
+            "near": 5,
+            "solid_near": 3
+          },
+          "turn": {
+            "poses": 30516,
+            "axis": 38,
+            "solid_axis": 29,
+            "near": 13,
+            "solid_near": 9
+          },
+          "low": {
+            "poses": 15258,
+            "axis": 185,
+            "solid_axis": 50,
+            "near": 96,
+            "solid_near": 18
+          },
+          "recorded": {
+            "poses": 30,
+            "axis": 8,
+            "solid_axis": 8,
+            "near": 1,
+            "solid_near": 0
+          }
+        },
+        "after": {
+          "follow": {
+            "poses": 15258,
+            "axis": 3,
+            "solid_axis": 0,
+            "near": 2,
+            "solid_near": 0
+          },
+          "turn": {
+            "poses": 30516,
+            "axis": 13,
+            "solid_axis": 0,
+            "near": 4,
+            "solid_near": 0
+          },
+          "low": {
+            "poses": 15258,
+            "axis": 165,
+            "solid_axis": 28,
+            "near": 96,
+            "solid_near": 16
+          },
+          "recorded": {
+            "poses": 30,
+            "axis": 1,
+            "solid_axis": 0,
+            "near": 0,
+            "solid_near": 0
+          }
+        },
+        "assumptions": {
+          "boom": 490.0,
+          "focus_height": 170.0,
+          "near": 16.0,
+          "vertical_fov": 50.0,
+          "aspect": 1.7777777777777777,
+          "pitch": 9.866,
+          "turns": [
+            -30,
+            30
+          ],
+          "low_pitch": 0,
+          "lateral_fraction": [
+            0.15,
+            0.5,
+            0.85
+          ],
+          "sample": "Every joint and half-panel, both sides of the drop, looking both ways.",
+          "near_plane": "Exact rectangle at depth 16, not a swept boom or pyramid."
+        }
+      }
+    },
+    "night": {
+      "stage": "6ec5b23c88029337d7b425b27e00e01e66f4c1d418976767cc5a1ead477fab67",
+      "source": "366150e63f4922423b21a070d679a5c3b567aee4c037e20fd373a33962316a43",
+      "variant": "night",
+      "folder": "canopy-field-night",
+      "changed": [
+        "stage\\m01n\\m01a01n\\m01a01n",
+        "stage\\m01n\\m01a03n\\m01a03n",
+        "stage\\m01n\\m01a05n\\m01a05n",
+        "stage\\m01n\\m01a11n\\m01a11n"
+      ],
+      "entries": 605,
+      "deck_triangles": 2524,
+      "ends": [
+        {
+          "trail": [
+            0,
+            1
+          ],
+          "area": 0,
+          "trail_surface": 1042,
+          "local_floor": 252,
+          "sprays": 3
+        },
+        {
+          "trail": [
+            0,
+            1
+          ],
+          "area": 1,
+          "trail_surface": 840,
+          "local_floor": 330,
+          "sprays": 10
+        },
+        {
+          "trail": [
+            1,
+            2
+          ],
+          "area": 1,
+          "trail_surface": 1232,
+          "local_floor": 836,
+          "sprays": 9
+        },
+        {
+          "trail": [
+            1,
+            2
+          ],
+          "area": 2,
+          "trail_surface": 1483,
+          "local_floor": 381,
+          "sprays": 4
+        },
+        {
+          "trail": [
+            1,
+            6
+          ],
+          "area": 1,
+          "trail_surface": 1006,
+          "local_floor": 430,
+          "sprays": 1
+        },
+        {
+          "trail": [
+            1,
+            6
+          ],
+          "area": 6,
+          "trail_surface": 1135,
+          "local_floor": 722,
+          "sprays": 18
+        },
+        {
+          "trail": [
+            2,
+            3
+          ],
+          "area": 2,
+          "trail_surface": 1018,
+          "local_floor": 559,
+          "sprays": 20
+        },
+        {
+          "trail": [
+            2,
+            3
+          ],
+          "area": 3,
+          "trail_surface": 1278,
+          "local_floor": 772,
+          "sprays": 13
+        },
+        {
+          "trail": [
+            2,
+            4
+          ],
+          "area": 2,
+          "trail_surface": 1381,
+          "local_floor": 623,
+          "sprays": 15
+        },
+        {
+          "trail": [
+            2,
+            4
+          ],
+          "area": 4,
+          "trail_surface": 1146,
+          "local_floor": 1192,
+          "sprays": 14
+        },
+        {
+          "trail": [
+            2,
+            6
+          ],
+          "area": 2,
+          "trail_surface": 1240,
+          "local_floor": 635,
+          "sprays": 14
+        },
+        {
+          "trail": [
+            2,
+            6
+          ],
+          "area": 6,
+          "trail_surface": 1148,
+          "local_floor": 671,
+          "sprays": 16
+        },
+        {
+          "trail": [
+            3,
+            7
+          ],
+          "area": 3,
+          "trail_surface": 1606,
+          "local_floor": 502,
+          "sprays": 10
+        },
+        {
+          "trail": [
+            3,
+            7
+          ],
+          "area": 7,
+          "trail_surface": 957,
+          "local_floor": 554,
+          "sprays": 18
+        },
+        {
+          "trail": [
+            4,
+            5
+          ],
+          "area": 4,
+          "trail_surface": 1435,
+          "local_floor": 1324,
+          "sprays": 19
+        },
+        {
+          "trail": [
+            4,
+            5
+          ],
+          "area": 5,
+          "trail_surface": 1153,
+          "local_floor": 560,
+          "sprays": 21
+        },
+        {
+          "trail": [
+            4,
+            6
+          ],
+          "area": 4,
+          "trail_surface": 1175,
+          "local_floor": 688,
+          "sprays": 18
+        },
+        {
+          "trail": [
+            4,
+            6
+          ],
+          "area": 6,
+          "trail_surface": 1175,
+          "local_floor": 680,
+          "sprays": 17
+        },
+        {
+          "trail": [
+            4,
+            7
+          ],
+          "area": 4,
+          "trail_surface": 1203,
+          "local_floor": 877,
+          "sprays": 10
+        },
+        {
+          "trail": [
+            4,
+            7
+          ],
+          "area": 7,
+          "trail_surface": 1266,
+          "local_floor": 794,
+          "sprays": 14
+        },
+        {
+          "trail": [
+            5,
+            6
+          ],
+          "area": 5,
+          "trail_surface": 922,
+          "local_floor": 437,
+          "sprays": 13
+        },
+        {
+          "trail": [
+            5,
+            6
+          ],
+          "area": 6,
+          "trail_surface": 1342,
+          "local_floor": 847,
+          "sprays": 21
+        },
+        {
+          "trail": [
+            5,
+            8
+          ],
+          "area": 5,
+          "trail_surface": 955,
+          "local_floor": 643,
+          "sprays": 9
+        },
+        {
+          "trail": [
+            5,
+            8
+          ],
+          "area": 8,
+          "trail_surface": 1066,
+          "local_floor": 842,
+          "sprays": 16
+        },
+        {
+          "trail": [
+            7,
+            8
+          ],
+          "area": 7,
+          "trail_surface": 965,
+          "local_floor": 554,
+          "sprays": 10
+        },
+        {
+          "trail": [
+            7,
+            8
+          ],
+          "area": 8,
+          "trail_surface": 1636,
+          "local_floor": 934,
+          "sprays": 14
+        },
+        {
+          "trail": [
+            8,
+            9
+          ],
+          "area": 8,
+          "trail_surface": 933,
+          "local_floor": 361,
+          "sprays": 9
+        },
+        {
+          "trail": [
+            8,
+            9
+          ],
+          "area": 9,
+          "trail_surface": 1142,
+          "local_floor": 796,
+          "sprays": 11
+        },
+        {
+          "trail": [
+            9,
+            10
+          ],
+          "area": 9,
+          "trail_surface": 1072,
+          "local_floor": 744,
+          "sprays": 15
+        },
+        {
+          "trail": [
+            9,
+            10
+          ],
+          "area": 10,
+          "trail_surface": 1073,
+          "local_floor": 581,
+          "sprays": 7
+        },
+        {
+          "trail": [
+            9,
+            11
+          ],
+          "area": 9,
+          "trail_surface": 1254,
+          "local_floor": 482,
+          "sprays": 13
+        },
+        {
+          "trail": [
+            9,
+            11
+          ],
+          "area": 11,
+          "trail_surface": 1286,
+          "local_floor": 958,
+          "sprays": 12
+        },
+        {
+          "trail": [
+            10,
+            3
+          ],
+          "area": 10,
+          "trail_surface": 1158,
+          "local_floor": 764,
+          "sprays": 17
+        },
+        {
+          "trail": [
+            10,
+            3
+          ],
+          "area": 3,
+          "trail_surface": 1454,
+          "local_floor": 807,
+          "sprays": 16
+        },
+        {
+          "trail": [
+            10,
+            11
+          ],
+          "area": 10,
+          "trail_surface": 960,
+          "local_floor": 473,
+          "sprays": 15
+        },
+        {
+          "trail": [
+            10,
+            11
+          ],
+          "area": 11,
+          "trail_surface": 1171,
+          "local_floor": 616,
+          "sprays": 15
+        }
+      ],
+      "batches": [
+        {
+          "material": "fronds",
+          "vertices": 39282,
+          "triangles": 66529
+        },
+        {
+          "material": "bush",
+          "vertices": 3816,
+          "triangles": 3816
+        },
+        {
+          "material": "bank",
+          "vertices": 96,
+          "triangles": 132
+        },
+        {
+          "material": "bush",
+          "vertices": 112,
+          "triangles": 112
+        }
+      ],
+      "backing": {
+        "pairs": 5907,
+        "recessed_faces": 334,
+        "posts": 419,
+        "copies": {
+          "17": 789,
+          "18": 768,
+          "19": 619,
+          "51": 419
+        },
+        "max_shift": 97.0,
+        "worst_after": -8.021
+      },
+      "clearance": {
+        "panels": {
+          "4": {
+            "vertices": 237,
+            "faces": 108,
+            "min_dot": 0.2773
+          },
+          "7": {
+            "vertices": 150,
+            "faces": 71,
+            "min_dot": 0.9452
+          },
+          "11": {
+            "vertices": 237,
+            "faces": 108,
+            "min_dot": 0.2773
+          },
+          "14": {
+            "vertices": 150,
+            "faces": 71,
+            "min_dot": 0.9452
+          },
+          "20": {
+            "vertices": 6,
+            "faces": 6,
+            "min_dot": 1.0
+          },
+          "21": {
+            "vertices": 32,
+            "faces": 26,
+            "min_dot": 0.6355
+          },
+          "49": {
+            "vertices": 74,
+            "faces": 43,
+            "min_dot": 0.5075
+          }
+        },
+        "footprints": [
+          {
+            "slot": 4,
+            "samples": 9,
+            "min_clearance": 58.0
+          },
+          {
+            "slot": 7,
+            "samples": 9,
+            "min_clearance": 58.0
+          }
+        ]
+      },
+      "skirts": {
+        "material": "XfB_N_W_0__m00_3",
+        "template": 48,
+        "surfaces": {
+          "SpurRise": {
+            "vertices": 48,
+            "triangles": 66,
+            "min": [
+              15210.402,
+              -75.0,
+              -8313.868
+            ],
+            "max": [
+              15815.768,
+              78.834,
+              -8136.217
+            ],
+            "probes": [
+              {
+                "pixel": [
+                  482,
+                  180
+                ],
+                "depth": 1701.415
+              },
+              {
+                "pixel": [
+                  551,
+                  170
+                ],
+                "depth": 1785.304
+              }
+            ],
+            "ferns": {
+              "sprays": 7,
+              "height_range": [
+                36,
+                62
+              ],
+              "native_ground_error": 1.0307,
+              "deck_clearance": 13.8205
+            }
+          },
+          "EastLip": {
+            "vertices": 48,
+            "triangles": 66,
+            "min": [
+              20502.111,
+              7.827,
+              -11866.022
+            ],
+            "max": [
+              21246.992,
+              140.042,
+              -11580.933
+            ],
+            "probes": [
+              {
+                "pixel": [
+                  260,
+                  206
+                ],
+                "depth": 1375.859
+              },
+              {
+                "pixel": [
+                  332,
+                  192
+                ],
+                "depth": 1481.105
+              },
+              {
+                "pixel": [
+                  359,
+                  190
+                ],
+                "depth": 1490.204
+              }
+            ],
+            "ferns": {
+              "sprays": 7,
+              "height_range": [
+                36,
+                58
+              ],
+              "native_ground_error": 0.0,
+              "deck_clearance": 30.5892
+            }
+          }
+        }
+      },
+      "camera": {
+        "after": {
+          "poses": 172,
+          "center": 0,
+          "volume": 3,
+          "sweeps": {
+            "normal": {
+              "poses": 40,
+              "center": 0,
+              "center_parts": {},
+              "volume": 0,
+              "volume_parts": {}
+            },
+            "low": {
+              "poses": 20,
+              "center": 0,
+              "center_parts": {},
+              "volume": 0,
+              "volume_parts": {}
+            },
+            "raised_focus": {
+              "poses": 40,
+              "center": 0,
+              "center_parts": {},
+              "volume": 0,
+              "volume_parts": {}
+            },
+            "low_12deg": {
+              "poses": 36,
+              "center": 0,
+              "center_parts": {},
+              "volume": 3,
+              "volume_parts": {
+                "ground_collision": 3,
+                "1/46": 3,
+                "1/63": 3,
+                "1/122": 3
+              }
+            },
+            "low_16deg": {
+              "poses": 36,
+              "center": 0,
+              "center_parts": {},
+              "volume": 0,
+              "volume_parts": {}
+            }
+          }
+        },
+        "low_12deg_contacts": [
+          {
+            "approach": 1,
+            "distance": 600,
+            "eye_above_feet": 60,
+            "parts": [
+              "ground_collision",
+              "1/46",
+              "1/63",
+              "1/122"
+            ],
+            "eye_clearance": 27.1138,
+            "lower_right_clearance": -0.4755
+          },
+          {
+            "approach": 1,
+            "distance": 650,
+            "eye_above_feet": 60,
+            "parts": [
+              "ground_collision",
+              "1/46",
+              "1/63",
+              "1/122"
+            ],
+            "eye_clearance": 21.1587,
+            "lower_right_clearance": -6.4437
+          },
+          {
+            "approach": 1,
+            "distance": 700,
+            "eye_above_feet": 60,
+            "parts": [
+              "ground_collision",
+              "1/46",
+              "1/63",
+              "1/122"
+            ],
+            "eye_clearance": 15.2054,
+            "lower_right_clearance": -9.5043
+          }
+        ],
+        "floor_checked": true,
+        "other_rooms_checked": true,
+        "additional_corner_layers": [],
+        "scope": "Two-sided static intersection of the center segment and 36 x 28 clearance pyramid. No camera response or visible pixels inferred."
+      },
+      "sightlines": {
+        "before": {
+          "follow": {
+            "poses": 15258,
+            "axis": 18,
+            "solid_axis": 15,
+            "near": 5,
+            "solid_near": 3
+          },
+          "turn": {
+            "poses": 30516,
+            "axis": 38,
+            "solid_axis": 29,
+            "near": 13,
+            "solid_near": 9
+          },
+          "low": {
+            "poses": 15258,
+            "axis": 185,
+            "solid_axis": 50,
+            "near": 96,
+            "solid_near": 18
+          },
+          "recorded": {
+            "poses": 30,
+            "axis": 8,
+            "solid_axis": 8,
+            "near": 1,
+            "solid_near": 0
+          }
+        },
+        "after": {
+          "follow": {
+            "poses": 15258,
+            "axis": 3,
+            "solid_axis": 0,
+            "near": 2,
+            "solid_near": 0
+          },
+          "turn": {
+            "poses": 30516,
+            "axis": 13,
+            "solid_axis": 0,
+            "near": 4,
+            "solid_near": 0
+          },
+          "low": {
+            "poses": 15258,
+            "axis": 165,
+            "solid_axis": 28,
+            "near": 96,
+            "solid_near": 16
+          },
+          "recorded": {
+            "poses": 30,
+            "axis": 1,
+            "solid_axis": 0,
+            "near": 0,
+            "solid_near": 0
+          }
+        },
+        "assumptions": {
+          "boom": 490.0,
+          "focus_height": 170.0,
+          "near": 16.0,
+          "vertical_fov": 50.0,
+          "aspect": 1.7777777777777777,
+          "pitch": 9.866,
+          "turns": [
+            -30,
+            30
+          ],
+          "low_pitch": 0,
+          "lateral_fraction": [
+            0.15,
+            0.5,
+            0.85
+          ],
+          "sample": "Every joint and half-panel, both sides of the drop, looking both ways.",
+          "near_plane": "Exact rectangle at depth 16, not a swept boom or pyramid."
+        }
+      }
+    },
+    "sync": {
+      "stage": "1774afb1f47748f9b8e7828a62ab68012ef856de3e69881da385eb51ecb34e0f",
+      "source": "66786d9489b6e477cd7396793522b1dcaa7d6bece6a8b135bb02baa976d55316",
+      "variant": "sync",
+      "folder": "canopy-field-sync",
+      "changed": [
+        "stage\\m01n\\m01a01n\\m01a01n",
+        "stage\\m01n\\m01a03n\\m01a03n",
+        "stage\\m01n\\m01a11n\\m01a11n"
+      ],
+      "entries": 605,
+      "deck_triangles": 2524,
+      "ends": [
+        {
+          "trail": [
+            0,
+            1
+          ],
+          "area": 0,
+          "trail_surface": 1042,
+          "local_floor": 252,
+          "sprays": 3
+        },
+        {
+          "trail": [
+            0,
+            1
+          ],
+          "area": 1,
+          "trail_surface": 840,
+          "local_floor": 330,
+          "sprays": 10
+        },
+        {
+          "trail": [
+            1,
+            2
+          ],
+          "area": 1,
+          "trail_surface": 1232,
+          "local_floor": 836,
+          "sprays": 9
+        },
+        {
+          "trail": [
+            1,
+            2
+          ],
+          "area": 2,
+          "trail_surface": 1483,
+          "local_floor": 381,
+          "sprays": 4
+        },
+        {
+          "trail": [
+            1,
+            6
+          ],
+          "area": 1,
+          "trail_surface": 980,
+          "local_floor": 430,
+          "sprays": 1
+        },
+        {
+          "trail": [
+            1,
+            6
+          ],
+          "area": 6,
+          "trail_surface": 1135,
+          "local_floor": 722,
+          "sprays": 18
+        },
+        {
+          "trail": [
+            2,
+            3
+          ],
+          "area": 2,
+          "trail_surface": 1018,
+          "local_floor": 559,
+          "sprays": 20
+        },
+        {
+          "trail": [
+            2,
+            3
+          ],
+          "area": 3,
+          "trail_surface": 1278,
+          "local_floor": 772,
+          "sprays": 13
+        },
+        {
+          "trail": [
+            2,
+            4
+          ],
+          "area": 2,
+          "trail_surface": 1381,
+          "local_floor": 623,
+          "sprays": 15
+        },
+        {
+          "trail": [
+            2,
+            4
+          ],
+          "area": 4,
+          "trail_surface": 1146,
+          "local_floor": 1192,
+          "sprays": 14
+        },
+        {
+          "trail": [
+            2,
+            6
+          ],
+          "area": 2,
+          "trail_surface": 1240,
+          "local_floor": 635,
+          "sprays": 14
+        },
+        {
+          "trail": [
+            2,
+            6
+          ],
+          "area": 6,
+          "trail_surface": 1148,
+          "local_floor": 671,
+          "sprays": 16
+        },
+        {
+          "trail": [
+            3,
+            7
+          ],
+          "area": 3,
+          "trail_surface": 1606,
+          "local_floor": 502,
+          "sprays": 10
+        },
+        {
+          "trail": [
+            3,
+            7
+          ],
+          "area": 7,
+          "trail_surface": 957,
+          "local_floor": 554,
+          "sprays": 18
+        },
+        {
+          "trail": [
+            4,
+            5
+          ],
+          "area": 4,
+          "trail_surface": 1435,
+          "local_floor": 1324,
+          "sprays": 19
+        },
+        {
+          "trail": [
+            4,
+            5
+          ],
+          "area": 5,
+          "trail_surface": 1153,
+          "local_floor": 560,
+          "sprays": 21
+        },
+        {
+          "trail": [
+            4,
+            6
+          ],
+          "area": 4,
+          "trail_surface": 1175,
+          "local_floor": 688,
+          "sprays": 18
+        },
+        {
+          "trail": [
+            4,
+            6
+          ],
+          "area": 6,
+          "trail_surface": 1175,
+          "local_floor": 680,
+          "sprays": 17
+        },
+        {
+          "trail": [
+            4,
+            7
+          ],
+          "area": 4,
+          "trail_surface": 1203,
+          "local_floor": 877,
+          "sprays": 10
+        },
+        {
+          "trail": [
+            4,
+            7
+          ],
+          "area": 7,
+          "trail_surface": 1266,
+          "local_floor": 794,
+          "sprays": 14
+        },
+        {
+          "trail": [
+            5,
+            6
+          ],
+          "area": 5,
+          "trail_surface": 922,
+          "local_floor": 437,
+          "sprays": 13
+        },
+        {
+          "trail": [
+            5,
+            6
+          ],
+          "area": 6,
+          "trail_surface": 1342,
+          "local_floor": 847,
+          "sprays": 21
+        },
+        {
+          "trail": [
+            5,
+            8
+          ],
+          "area": 5,
+          "trail_surface": 955,
+          "local_floor": 643,
+          "sprays": 9
+        },
+        {
+          "trail": [
+            5,
+            8
+          ],
+          "area": 8,
+          "trail_surface": 1066,
+          "local_floor": 842,
+          "sprays": 16
+        },
+        {
+          "trail": [
+            7,
+            8
+          ],
+          "area": 7,
+          "trail_surface": 965,
+          "local_floor": 554,
+          "sprays": 10
+        },
+        {
+          "trail": [
+            7,
+            8
+          ],
+          "area": 8,
+          "trail_surface": 1636,
+          "local_floor": 934,
+          "sprays": 14
+        },
+        {
+          "trail": [
+            8,
+            9
+          ],
+          "area": 8,
+          "trail_surface": 933,
+          "local_floor": 361,
+          "sprays": 9
+        },
+        {
+          "trail": [
+            8,
+            9
+          ],
+          "area": 9,
+          "trail_surface": 1142,
+          "local_floor": 796,
+          "sprays": 11
+        },
+        {
+          "trail": [
+            9,
+            10
+          ],
+          "area": 9,
+          "trail_surface": 1072,
+          "local_floor": 744,
+          "sprays": 15
+        },
+        {
+          "trail": [
+            9,
+            10
+          ],
+          "area": 10,
+          "trail_surface": 1073,
+          "local_floor": 581,
+          "sprays": 7
+        },
+        {
+          "trail": [
+            9,
+            11
+          ],
+          "area": 9,
+          "trail_surface": 1254,
+          "local_floor": 482,
+          "sprays": 13
+        },
+        {
+          "trail": [
+            9,
+            11
+          ],
+          "area": 11,
+          "trail_surface": 1286,
+          "local_floor": 958,
+          "sprays": 12
+        },
+        {
+          "trail": [
+            10,
+            3
+          ],
+          "area": 10,
+          "trail_surface": 1158,
+          "local_floor": 764,
+          "sprays": 17
+        },
+        {
+          "trail": [
+            10,
+            3
+          ],
+          "area": 3,
+          "trail_surface": 1454,
+          "local_floor": 807,
+          "sprays": 16
+        },
+        {
+          "trail": [
+            10,
+            11
+          ],
+          "area": 10,
+          "trail_surface": 960,
+          "local_floor": 473,
+          "sprays": 15
+        },
+        {
+          "trail": [
+            10,
+            11
+          ],
+          "area": 11,
+          "trail_surface": 1171,
+          "local_floor": 616,
+          "sprays": 15
+        }
+      ],
+      "batches": [
+        {
+          "material": "fronds",
+          "vertices": 39267,
+          "triangles": 66503
+        },
+        {
+          "material": "bush",
+          "vertices": 3816,
+          "triangles": 3816
+        },
+        {
+          "material": "bank",
+          "vertices": 96,
+          "triangles": 132
+        },
+        {
+          "material": "bush",
+          "vertices": 112,
+          "triangles": 112
+        }
+      ],
+      "backing": {
+        "pairs": 5907,
+        "recessed_faces": 334,
+        "posts": 419,
+        "copies": {
+          "17": 789,
+          "18": 768,
+          "19": 619,
+          "51": 419
+        },
+        "max_shift": 97.0,
+        "worst_after": -8.021
+      },
+      "clearance": {
+        "panels": {
+          "4": {
+            "vertices": 237,
+            "faces": 108,
+            "min_dot": 0.2773
+          },
+          "7": {
+            "vertices": 150,
+            "faces": 71,
+            "min_dot": 0.9452
+          },
+          "11": {
+            "vertices": 237,
+            "faces": 108,
+            "min_dot": 0.2773
+          },
+          "14": {
+            "vertices": 150,
+            "faces": 71,
+            "min_dot": 0.9452
+          },
+          "20": {
+            "vertices": 6,
+            "faces": 6,
+            "min_dot": 1.0
+          },
+          "21": {
+            "vertices": 32,
+            "faces": 26,
+            "min_dot": 0.6355
+          },
+          "49": {
+            "vertices": 74,
+            "faces": 43,
+            "min_dot": 0.5075
+          }
+        },
+        "footprints": [
+          {
+            "slot": 4,
+            "samples": 9,
+            "min_clearance": 58.0
+          },
+          {
+            "slot": 7,
+            "samples": 9,
+            "min_clearance": 58.0
+          }
+        ]
+      },
+      "skirts": {
+        "material": "XfB_N_W_0__m00_3",
+        "template": 48,
+        "surfaces": {
+          "SpurRise": {
+            "vertices": 48,
+            "triangles": 66,
+            "min": [
+              15210.402,
+              -75.0,
+              -8313.868
+            ],
+            "max": [
+              15815.768,
+              78.834,
+              -8136.217
+            ],
+            "probes": [
+              {
+                "pixel": [
+                  482,
+                  180
+                ],
+                "depth": 1701.415
+              },
+              {
+                "pixel": [
+                  551,
+                  170
+                ],
+                "depth": 1785.304
+              }
+            ],
+            "ferns": {
+              "sprays": 7,
+              "height_range": [
+                36,
+                62
+              ],
+              "native_ground_error": 1.0307,
+              "deck_clearance": 13.8205
+            }
+          },
+          "EastLip": {
+            "vertices": 48,
+            "triangles": 66,
+            "min": [
+              20502.111,
+              7.827,
+              -11866.022
+            ],
+            "max": [
+              21246.992,
+              140.042,
+              -11580.933
+            ],
+            "probes": [
+              {
+                "pixel": [
+                  260,
+                  206
+                ],
+                "depth": 1375.859
+              },
+              {
+                "pixel": [
+                  332,
+                  192
+                ],
+                "depth": 1481.105
+              },
+              {
+                "pixel": [
+                  359,
+                  190
+                ],
+                "depth": 1490.204
+              }
+            ],
+            "ferns": {
+              "sprays": 7,
+              "height_range": [
+                36,
+                58
+              ],
+              "native_ground_error": 0.0,
+              "deck_clearance": 30.5892
+            }
+          }
+        }
+      },
+      "camera": {
+        "after": {
+          "poses": 172,
+          "center": 0,
+          "volume": 3,
+          "sweeps": {
+            "normal": {
+              "poses": 40,
+              "center": 0,
+              "center_parts": {},
+              "volume": 0,
+              "volume_parts": {}
+            },
+            "low": {
+              "poses": 20,
+              "center": 0,
+              "center_parts": {},
+              "volume": 0,
+              "volume_parts": {}
+            },
+            "raised_focus": {
+              "poses": 40,
+              "center": 0,
+              "center_parts": {},
+              "volume": 0,
+              "volume_parts": {}
+            },
+            "low_12deg": {
+              "poses": 36,
+              "center": 0,
+              "center_parts": {},
+              "volume": 3,
+              "volume_parts": {
+                "ground_collision": 3,
+                "1/46": 3,
+                "1/63": 3,
+                "1/122": 3
+              }
+            },
+            "low_16deg": {
+              "poses": 36,
+              "center": 0,
+              "center_parts": {},
+              "volume": 0,
+              "volume_parts": {}
+            }
+          }
+        },
+        "low_12deg_contacts": [
+          {
+            "approach": 1,
+            "distance": 600,
+            "eye_above_feet": 60,
+            "parts": [
+              "ground_collision",
+              "1/46",
+              "1/63",
+              "1/122"
+            ],
+            "eye_clearance": 27.1138,
+            "lower_right_clearance": -0.4755
+          },
+          {
+            "approach": 1,
+            "distance": 650,
+            "eye_above_feet": 60,
+            "parts": [
+              "ground_collision",
+              "1/46",
+              "1/63",
+              "1/122"
+            ],
+            "eye_clearance": 21.1587,
+            "lower_right_clearance": -6.4437
+          },
+          {
+            "approach": 1,
+            "distance": 700,
+            "eye_above_feet": 60,
+            "parts": [
+              "ground_collision",
+              "1/46",
+              "1/63",
+              "1/122"
+            ],
+            "eye_clearance": 15.2054,
+            "lower_right_clearance": -9.5043
+          }
+        ],
+        "floor_checked": true,
+        "other_rooms_checked": true,
+        "additional_corner_layers": [],
+        "scope": "Two-sided static intersection of the center segment and 36 x 28 clearance pyramid. No camera response or visible pixels inferred."
+      },
+      "sightlines": {
+        "before": {
+          "follow": {
+            "poses": 15258,
+            "axis": 18,
+            "solid_axis": 15,
+            "near": 5,
+            "solid_near": 3
+          },
+          "turn": {
+            "poses": 30516,
+            "axis": 38,
+            "solid_axis": 29,
+            "near": 13,
+            "solid_near": 9
+          },
+          "low": {
+            "poses": 15258,
+            "axis": 185,
+            "solid_axis": 50,
+            "near": 96,
+            "solid_near": 18
+          },
+          "recorded": {
+            "poses": 30,
+            "axis": 1,
+            "solid_axis": 0,
+            "near": 0,
+            "solid_near": 0
+          }
+        },
+        "after": {
+          "follow": {
+            "poses": 15258,
+            "axis": 3,
+            "solid_axis": 0,
+            "near": 2,
+            "solid_near": 0
+          },
+          "turn": {
+            "poses": 30516,
+            "axis": 13,
+            "solid_axis": 0,
+            "near": 4,
+            "solid_near": 0
+          },
+          "low": {
+            "poses": 15258,
+            "axis": 165,
+            "solid_axis": 28,
+            "near": 96,
+            "solid_near": 16
+          },
+          "recorded": {
+            "poses": 30,
+            "axis": 1,
+            "solid_axis": 0,
+            "near": 0,
+            "solid_near": 0
+          }
+        },
+        "assumptions": {
+          "boom": 490.0,
+          "focus_height": 170.0,
+          "near": 16.0,
+          "vertical_fov": 50.0,
+          "aspect": 1.7777777777777777,
+          "pitch": 9.866,
+          "turns": [
+            -30,
+            30
+          ],
+          "low_pitch": 0,
+          "lateral_fraction": [
+            0.15,
+            0.5,
+            0.85
+          ],
+          "sample": "Every joint and half-panel, both sides of the drop, looking both ways.",
+          "near_plane": "Exact rectangle at depth 16, not a swept boom or pyramid."
+        }
+      }
+    }
+  }
+}

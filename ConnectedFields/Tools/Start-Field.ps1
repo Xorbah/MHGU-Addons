@@ -17,9 +17,9 @@ if ($Night -and ($Hunter -notin 'Solo','Host','Guest')) { throw 'Night quests us
 if ($Harvest -and ($Hunter -ne 'Solo')) { throw 'Use the village Harvest Tour with a solo expedition.' }
 $assets = if ($Night) { Join-Path $lab 'frontier-night' } else { Join-Path $lab 'frontier' }
 $homeDir = $assets
-# Fern dresses each existing stage separately, preserving the Sync Trial camera repairs.
+# Thicket softens Area 6 grass and updates the paired night trial.
 $variant = if ($LocalCorrection) { 'sync' } elseif ($Night) { 'night' } else { 'day' }
-$modDir = Join-Path $lab "fern-field-$variant\mods"
+$modDir = Join-Path $lab "cedar-field-$variant\mods"
 $modName = 'Connected Frontier'
 $slot = 'm01'
 $huntId = if ($Night) { '303' } else { '206' }
@@ -41,7 +41,7 @@ foreach ($required in "$assets\engine_modules\CircularHUD\circular.frag","$asset
 }
 $save = Join-Path $homeDir 'save'
 $config = Join-Path $homeDir 'mhgurecomp.ini'
-$modules = if ($LocalCorrection) { Join-Path $lab 'cairn-release\engine_modules' } else { Join-Path $assets 'engine_modules' }
+$modules = if ($variant -eq 'sync') { Join-Path $lab 'elm-paired-sync\engine_modules' } else { Join-Path $lab "verdant-view-$variant\engine_modules" }
 $stage = Join-Path $modDir "$modName\romfs\nativeNX"
 function Assert-FieldBuild([string]$Path,[string]$Expected) {
     $hash = [Security.Cryptography.SHA256]::Create()
@@ -60,13 +60,19 @@ foreach ($dir in $homeDir,$save,"$save\save_0") {
     if ([IO.File]::GetAttributes($dir) -band [IO.FileAttributes]::ReparsePoint) { throw "Use a separate, local trial folder for $dir." }
 }
 $expectedStage = @{
-    day = '3379A0B381BDEDF57021CB5552260D1CFB51D91EA78358123C520F92517DBAAE'
-    night = '366150E63F4922423B21A070D679A5C3B567AEE4C037E20FD373A33962316A43'
-    sync = '66786D9489B6E477CD7396793522B1DCAA7D6BECE6A8B135BB02BAA976D55316'
+    day = '7B19B824D4D309505C90FA8FFF2D7F6C678DF590B67C41E6E912D5CA939B08D5'
+    night = '1D9E52FAA0DC1C8CB6FB512EFCA120E5A25C9F497C7857F9DD19BA38912696C1'
+    sync = '19F3D4BDF3062F1F7296B7DC0CDEE1E0C737414BE0C467488DE0DE916EF42931'
 }
 Assert-FieldBuild "$stage\arc\stage\m01$light\a01.arc" $expectedStage[$variant]
+Assert-FieldBuild "$stage\loc\arc\stage\map_com\m01.arc" 'FD20893E618A3961876D8A1F6C4ECB7E415331DDD8088B454FA2DDA1304FA6BB'
+$expectedView = @{
+    day = 'A0DF059FF5E631A2AB8B93E722D7FD0B8C5990C9A8D07B184F8CAEB52EF27100'
+    night = '84885F54369BCE7C574663CD040158597AAC67A2E7C14BCDCB7D61E121AD5E19'
+    sync = 'F02F47BC0922FD0B7FD24F9C89FB973E68DF485AE07976A7FE0EDA1332B22E0E'
+}
+Assert-FieldBuild "$modules\CircularHUD\CircularHUD.dll" $expectedView[$variant]
 if ($LocalCorrection) {
-    Assert-FieldBuild "$modules\CircularHUD\CircularHUD.dll" 'A977FD3765AE44CE824054D38A4CAA259C7F927C9A36AC55876DE36AC78002C3'
     foreach ($file in 'circular.frag','circular.vert','textures.comp','frontier.bin') {
         if (![IO.File]::Exists("$modules\CircularHUD\$file")) { throw "Incomplete trial HUD at $modules" }
     }

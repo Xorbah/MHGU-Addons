@@ -1,0 +1,46 @@
+{
+  "day": {
+    "before": {
+      "stage": "3379a0b381bdedf57021cb5552260d1cfb51d91ea78358123c520f92517dbaae",
+      "poses": 26,
+      "blocked": [
+        "CampLower",
+        "Ridge78"
+      ]
+    },
+    "after": {
+      "stage": "c95168afb46b8f5133bd43f2c631462349ba055a96d8f714eb3ce5004c276385",
+      "poses": 26,
+      "blocked": []
+    }
+  },
+  "night": {
+    "before": {
+      "stage": "366150e63f4922423b21a070d679a5c3b567aee4c037e20fd373a33962316a43",
+      "poses": 26,
+      "blocked": [
+        "CampLower",
+        "Ridge78"
+      ]
+    },
+    "after": {
+      "stage": "6ec5b23c88029337d7b425b27e00e01e66f4c1d418976767cc5a1ead477fab67",
+      "poses": 26,
+      "blocked": []
+    }
+  },
+  "sync": {
+    "before": {
+      "stage": "66786d9489b6e477cd7396793522b1dcaa7d6bece6a8b135bb02baa976d55316",
+      "poses": 26,
+      "blocked": [
+        "Ridge78"
+      ]
+    },
+    "after": {
+      "stage": "1774afb1f47748f9b8e7828a62ab68012ef856de3e69881da385eb51ecb34e0f",
+      "poses": 26,
+      "blocked": []
+    }
+  }
+}

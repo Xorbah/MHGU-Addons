@@ -1,0 +1,3939 @@
+{
+  "previous": "cf4fb55e57ef1a42b9a8e3a5ecf3217b545823168df7456ae99f3c4e16377526",
+  "builds": {
+    "day": {
+      "variant": "day",
+      "level": {
+        "panels": {
+          "65": {
+            "vertices": 6,
+            "faces": 6,
+            "minimum_normal_dot": 0.994598
+          },
+          "67": {
+            "vertices": 96,
+            "faces": 56,
+            "minimum_normal_dot": 0.965654
+          },
+          "68": {
+            "vertices": 60,
+            "faces": 34,
+            "minimum_normal_dot": 0.971967
+          },
+          "72": {
+            "vertices": 6,
+            "faces": 6,
+            "minimum_normal_dot": 0.994598
+          },
+          "74": {
+            "vertices": 96,
+            "faces": 56,
+            "minimum_normal_dot": 0.965654
+          },
+          "75": {
+            "vertices": 60,
+            "faces": 34,
+            "minimum_normal_dot": 0.971967
+          },
+          "81": {
+            "vertices": 3,
+            "faces": 3,
+            "minimum_normal_dot": 0.969076
+          },
+          "112": {
+            "vertices": 60,
+            "faces": 32,
+            "minimum_normal_dot": 0.965654
+          },
+          "114": {
+            "vertices": 1,
+            "faces": 3,
+            "minimum_normal_dot": 0.969076
+          }
+        },
+        "opposite_pairs": 96,
+        "moved_vertices": 388,
+        "affected_faces": 230,
+        "changed_bytes": 2077,
+        "posts": 28,
+        "lowered_by": {
+          "10-3 bend": 20.0,
+          "7-8 approach": 22.0,
+          "5-8 approach": 55.0,
+          "7-8 lining": 20.0
+        },
+        "protected": "All native geometry, the complete walking deck and the vertical 10-3 step"
+      },
+      "rock": {
+        "variant": "day",
+        "room": 7,
+        "removed": {
+          "8": [
+            0,
+            1,
+            2,
+            3,
+            9,
+            10,
+            11,
+            12,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "19": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "20": [
+            13,
+            19,
+            20,
+            21,
+            22,
+            42,
+            43,
+            44,
+            58,
+            59,
+            60
+          ]
+        },
+        "opaque_faces": 18,
+        "alpha_faces": 13,
+        "changed_bytes": 31
+      },
+      "cuts": {
+        "variant": "day",
+        "room": 1,
+        "panels": {
+          "67": {
+            "vertices": 10,
+            "faces": 8,
+            "minimum_normal_dot": 0.614708
+          },
+          "74": {
+            "vertices": 10,
+            "faces": 8,
+            "minimum_normal_dot": 0.614708
+          },
+          "81": {
+            "folded_apices": 2,
+            "triangles": [
+              4627,
+              4631
+            ]
+          },
+          "114": {
+            "folded_apices": 1,
+            "triangles": [
+              9611
+            ]
+          }
+        },
+        "opposite_pairs": 8,
+        "changed_bytes": 251
+      },
+      "horizon": {
+        "variant": "day",
+        "panels": {
+          "104": {
+            "vertices": 45,
+            "faces": 24,
+            "minimum_normal_dot": 0.597546
+          },
+          "106": {
+            "vertices": 45,
+            "faces": 24,
+            "minimum_normal_dot": 0.597546
+          }
+        },
+        "posts": 8,
+        "opposite_pairs": 24,
+        "changed_bytes": 602,
+        "moved_vertices": 90,
+        "affected_faces": 48,
+        "cap_height": 1460
+      },
+      "sky": {
+        "3": {
+          "variant": "day",
+          "room": 3,
+          "source": "e74a8eace56b065192105b6769b7a9bfa2658a9189bee276a5f7420b8143063b",
+          "result": "905b00edd7372c40ed5c35f589c577884a2ec9da250efc9150eb824f7e89e3cc",
+          "removed_faces": 17,
+          "changed_bytes": 17,
+          "meshes": {
+            "3": {
+              "material": "XfB_W_0__m00_15",
+              "removed": [
+                332,
+                333,
+                771,
+                1714,
+                1715,
+                1716,
+                1717
+              ],
+              "raw_strips": [
+                333,
+                334,
+                780,
+                1724,
+                1725,
+                1726,
+                1727
+              ],
+              "surviving": 1711
+            },
+            "19": {
+              "material": "XfB_W_0__m00_14",
+              "removed": [
+                241,
+                242,
+                243,
+                244,
+                245,
+                246
+              ],
+              "raw_strips": [
+                241,
+                242,
+                243,
+                244,
+                245,
+                246
+              ],
+              "surviving": 666
+            },
+            "38": {
+              "material": "XfB_W_0__m00_50",
+              "removed": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "raw_strips": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "surviving": 32
+            }
+          },
+          "checked_meshes": 47
+        },
+        "8": {
+          "variant": "day",
+          "room": 8,
+          "source": "3039d36b0bc671b3b21dd00feebc2f2dad473694344f61e45155430b7aaae676",
+          "result": "0a43efa35a336eacd00b042ee6ec2cdcdd57b1b7bf44d57bd782e27ff5fb9140",
+          "removed_faces": 15,
+          "changed_bytes": 17,
+          "meshes": {
+            "25": {
+              "material": "XfB_W_0__m00_16",
+              "removed": [
+                592,
+                595
+              ],
+              "raw_strips": [
+                592,
+                595
+              ],
+              "surviving": 698
+            },
+            "31": {
+              "material": "XfB_W_0__m00_4",
+              "removed": [
+                53,
+                60,
+                90,
+                91,
+                92,
+                93,
+                94,
+                95,
+                96,
+                97
+              ],
+              "raw_strips": [
+                53,
+                60,
+                90,
+                91,
+                92,
+                93,
+                94,
+                95,
+                96,
+                97
+              ],
+              "surviving": 101
+            },
+            "3": {
+              "material": "XfBAW_29__m00_4",
+              "removed": [
+                49,
+                61,
+                62
+              ],
+              "raw_strips": [
+                49,
+                61,
+                62
+              ],
+              "surviving": 66
+            }
+          },
+          "checked_meshes": 70
+        }
+      },
+      "edges": {
+        "SpurRise": {
+          "vertices": 236,
+          "triangles": 386,
+          "ferns": {
+            "sprays": 7,
+            "height_range": [
+              36,
+              62
+            ],
+            "native_ground_error": 1.0307,
+            "deck_clearance": 13.8205
+          }
+        },
+        "EastLip": {
+          "vertices": 222,
+          "triangles": 360,
+          "ferns": {
+            "sprays": 7,
+            "height_range": [
+              36,
+              58
+            ],
+            "native_ground_error": 0.0,
+            "deck_clearance": 30.5892
+          }
+        },
+        "WestSix": {
+          "native_edges": 11,
+          "minimum_burial": 13.0,
+          "deck_overlap_pairs": 0,
+          "apron_faces": 2,
+          "bank_faces": 370,
+          "leaf_faces": 240
+        },
+        "materials": [
+          {
+            "material": "meadow",
+            "vertices": 114,
+            "triangles": 180
+          },
+          {
+            "material": "spur",
+            "vertices": 128,
+            "triangles": 206
+          },
+          {
+            "material": "meadow",
+            "vertices": 114,
+            "triangles": 180
+          },
+          {
+            "material": "east",
+            "vertices": 114,
+            "triangles": 180
+          },
+          {
+            "material": "west",
+            "vertices": 126,
+            "triangles": 180
+          },
+          {
+            "material": "spur",
+            "vertices": 114,
+            "triangles": 150
+          },
+          {
+            "material": "meadow",
+            "vertices": 48,
+            "triangles": 40
+          }
+        ]
+      },
+      "ends": [
+        {
+          "trail": [
+            0,
+            1
+          ],
+          "area": 0,
+          "trail_surface": 1042,
+          "local_floor": 307,
+          "sprays": 3
+        },
+        {
+          "trail": [
+            0,
+            1
+          ],
+          "area": 1,
+          "trail_surface": 840,
+          "local_floor": 330,
+          "sprays": 10
+        },
+        {
+          "trail": [
+            1,
+            2
+          ],
+          "area": 1,
+          "trail_surface": 1232,
+          "local_floor": 836,
+          "sprays": 9
+        },
+        {
+          "trail": [
+            1,
+            2
+          ],
+          "area": 2,
+          "trail_surface": 1483,
+          "local_floor": 381,
+          "sprays": 4
+        },
+        {
+          "trail": [
+            1,
+            6
+          ],
+          "area": 1,
+          "trail_surface": 1006,
+          "local_floor": 430,
+          "sprays": 1
+        },
+        {
+          "trail": [
+            1,
+            6
+          ],
+          "area": 6,
+          "trail_surface": 1135,
+          "local_floor": 697,
+          "sprays": 18
+        },
+        {
+          "trail": [
+            2,
+            3
+          ],
+          "area": 2,
+          "trail_surface": 1018,
+          "local_floor": 559,
+          "sprays": 20
+        },
+        {
+          "trail": [
+            2,
+            3
+          ],
+          "area": 3,
+          "trail_surface": 1278,
+          "local_floor": 772,
+          "sprays": 13
+        },
+        {
+          "trail": [
+            2,
+            4
+          ],
+          "area": 2,
+          "trail_surface": 1381,
+          "local_floor": 623,
+          "sprays": 15
+        },
+        {
+          "trail": [
+            2,
+            4
+          ],
+          "area": 4,
+          "trail_surface": 1146,
+          "local_floor": 925,
+          "sprays": 14
+        },
+        {
+          "trail": [
+            2,
+            6
+          ],
+          "area": 2,
+          "trail_surface": 1240,
+          "local_floor": 635,
+          "sprays": 14
+        },
+        {
+          "trail": [
+            2,
+            6
+          ],
+          "area": 6,
+          "trail_surface": 1148,
+          "local_floor": 658,
+          "sprays": 16
+        },
+        {
+          "trail": [
+            3,
+            7
+          ],
+          "area": 3,
+          "trail_surface": 1606,
+          "local_floor": 502,
+          "sprays": 10
+        },
+        {
+          "trail": [
+            3,
+            7
+          ],
+          "area": 7,
+          "trail_surface": 957,
+          "local_floor": 554,
+          "sprays": 18
+        },
+        {
+          "trail": [
+            4,
+            5
+          ],
+          "area": 4,
+          "trail_surface": 1435,
+          "local_floor": 1186,
+          "sprays": 19
+        },
+        {
+          "trail": [
+            4,
+            5
+          ],
+          "area": 5,
+          "trail_surface": 1153,
+          "local_floor": 560,
+          "sprays": 21
+        },
+        {
+          "trail": [
+            4,
+            6
+          ],
+          "area": 4,
+          "trail_surface": 1175,
+          "local_floor": 615,
+          "sprays": 18
+        },
+        {
+          "trail": [
+            4,
+            6
+          ],
+          "area": 6,
+          "trail_surface": 1175,
+          "local_floor": 680,
+          "sprays": 17
+        },
+        {
+          "trail": [
+            4,
+            7
+          ],
+          "area": 4,
+          "trail_surface": 1203,
+          "local_floor": 686,
+          "sprays": 10
+        },
+        {
+          "trail": [
+            4,
+            7
+          ],
+          "area": 7,
+          "trail_surface": 1266,
+          "local_floor": 794,
+          "sprays": 14
+        },
+        {
+          "trail": [
+            5,
+            6
+          ],
+          "area": 5,
+          "trail_surface": 922,
+          "local_floor": 437,
+          "sprays": 13
+        },
+        {
+          "trail": [
+            5,
+            6
+          ],
+          "area": 6,
+          "trail_surface": 1342,
+          "local_floor": 847,
+          "sprays": 21
+        },
+        {
+          "trail": [
+            5,
+            8
+          ],
+          "area": 5,
+          "trail_surface": 955,
+          "local_floor": 643,
+          "sprays": 9
+        },
+        {
+          "trail": [
+            5,
+            8
+          ],
+          "area": 8,
+          "trail_surface": 1066,
+          "local_floor": 842,
+          "sprays": 16
+        },
+        {
+          "trail": [
+            7,
+            8
+          ],
+          "area": 7,
+          "trail_surface": 965,
+          "local_floor": 554,
+          "sprays": 10
+        },
+        {
+          "trail": [
+            7,
+            8
+          ],
+          "area": 8,
+          "trail_surface": 1636,
+          "local_floor": 934,
+          "sprays": 14
+        },
+        {
+          "trail": [
+            8,
+            9
+          ],
+          "area": 8,
+          "trail_surface": 933,
+          "local_floor": 361,
+          "sprays": 9
+        },
+        {
+          "trail": [
+            8,
+            9
+          ],
+          "area": 9,
+          "trail_surface": 1142,
+          "local_floor": 796,
+          "sprays": 11
+        },
+        {
+          "trail": [
+            9,
+            10
+          ],
+          "area": 9,
+          "trail_surface": 1072,
+          "local_floor": 744,
+          "sprays": 15
+        },
+        {
+          "trail": [
+            9,
+            10
+          ],
+          "area": 10,
+          "trail_surface": 1073,
+          "local_floor": 581,
+          "sprays": 7
+        },
+        {
+          "trail": [
+            9,
+            11
+          ],
+          "area": 9,
+          "trail_surface": 1254,
+          "local_floor": 482,
+          "sprays": 13
+        },
+        {
+          "trail": [
+            9,
+            11
+          ],
+          "area": 11,
+          "trail_surface": 1286,
+          "local_floor": 958,
+          "sprays": 12
+        },
+        {
+          "trail": [
+            10,
+            3
+          ],
+          "area": 10,
+          "trail_surface": 1158,
+          "local_floor": 764,
+          "sprays": 17
+        },
+        {
+          "trail": [
+            10,
+            3
+          ],
+          "area": 3,
+          "trail_surface": 1454,
+          "local_floor": 807,
+          "sprays": 16
+        },
+        {
+          "trail": [
+            10,
+            11
+          ],
+          "area": 10,
+          "trail_surface": 960,
+          "local_floor": 473,
+          "sprays": 15
+        },
+        {
+          "trail": [
+            10,
+            11
+          ],
+          "area": 11,
+          "trail_surface": 1171,
+          "local_floor": 616,
+          "sprays": 15
+        }
+      ],
+      "batches": [
+        {
+          "material": "fronds",
+          "vertices": 38381,
+          "triangles": 65877
+        },
+        {
+          "material": "bush",
+          "vertices": 3816,
+          "triangles": 3816
+        },
+        {
+          "material": "fronds",
+          "vertices": 456,
+          "triangles": 740
+        },
+        {
+          "material": "bush",
+          "vertices": 112,
+          "triangles": 112
+        },
+        {
+          "material": "moss",
+          "vertices": 4,
+          "triangles": 2
+        },
+        {
+          "material": "fronds",
+          "vertices": 186,
+          "triangles": 240
+        }
+      ],
+      "camera": {
+        "after": {
+          "poses": 172,
+          "center": 0,
+          "volume": 3,
+          "sweeps": {
+            "normal": {
+              "poses": 40,
+              "center": 0,
+              "center_parts": {},
+              "volume": 0,
+              "volume_parts": {}
+            },
+            "low": {
+              "poses": 20,
+              "center": 0,
+              "center_parts": {},
+              "volume": 0,
+              "volume_parts": {}
+            },
+            "raised_focus": {
+              "poses": 40,
+              "center": 0,
+              "center_parts": {},
+              "volume": 0,
+              "volume_parts": {}
+            },
+            "low_12deg": {
+              "poses": 36,
+              "center": 0,
+              "center_parts": {},
+              "volume": 3,
+              "volume_parts": {
+                "ground_collision": 3,
+                "1/13": 3,
+                "1/24": 3,
+                "1/113": 3
+              }
+            },
+            "low_16deg": {
+              "poses": 36,
+              "center": 0,
+              "center_parts": {},
+              "volume": 0,
+              "volume_parts": {}
+            }
+          }
+        },
+        "low_12deg_contacts": [
+          {
+            "approach": 1,
+            "distance": 600,
+            "eye_above_feet": 60,
+            "parts": [
+              "ground_collision",
+              "1/13",
+              "1/24",
+              "1/113"
+            ],
+            "eye_clearance": 27.1138,
+            "lower_right_clearance": -0.4755
+          },
+          {
+            "approach": 1,
+            "distance": 650,
+            "eye_above_feet": 60,
+            "parts": [
+              "ground_collision",
+              "1/13",
+              "1/24",
+              "1/113"
+            ],
+            "eye_clearance": 21.1587,
+            "lower_right_clearance": -6.4437
+          },
+          {
+            "approach": 1,
+            "distance": 700,
+            "eye_above_feet": 60,
+            "parts": [
+              "ground_collision",
+              "1/13",
+              "1/24",
+              "1/113"
+            ],
+            "eye_clearance": 15.2054,
+            "lower_right_clearance": -9.5043
+          }
+        ],
+        "floor_checked": true,
+        "other_rooms_checked": true,
+        "additional_corner_layers": [],
+        "scope": "Two-sided static intersection of the center segment and 36 x 28 clearance pyramid. No camera response or visible pixels inferred."
+      },
+      "folder": "verdant-stage-day",
+      "source": "c95168afb46b8f5133bd43f2c631462349ba055a96d8f714eb3ce5004c276385",
+      "stage": "8c127556aeb1ea3b033492067a98be5e4bca512de507f597d09308bfadd9427d",
+      "unmodified": {
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0000201.arc": "df911a3e4a647e84f80eab754996e45c090166f278130b0c0379fbc9eed133a0",
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0000206.arc": "3a95d4196c87800149cde28297f2728fc650d259f99270d78780f594102f447c",
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0010101.arc": "3de9b5cd6f85e272a6b4ce3fac4ae4a5098b831db684e80c1a7f0fc19f055104",
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/stage/map_com/m01.arc": "9742d1f57a011b392f408067a20bf93900d66c089894a179b897d2d19e1f56fc"
+      },
+      "deck_triangles": 2524,
+      "entries": 568,
+      "changed": [
+        "stage\\m01d\\m01a01d\\m01a01d",
+        "stage\\m01d\\m01a03d\\m01a03d",
+        "stage\\m01d\\m01a06d\\m01a06d",
+        "stage\\m01d\\m01a07d\\m01a07d",
+        "stage\\m01d\\m01a08d\\m01a08d"
+      ],
+      "measured": {
+        "stage": "8c127556aeb1ea3b033492067a98be5e4bca512de507f597d09308bfadd9427d",
+        "poses": 26,
+        "blocked": []
+      },
+      "seams": {
+        "scale": 4,
+        "footprint": {
+          "added_opaque_faces": 1116,
+          "overlap_pairs": 0,
+          "worst_above_deck": null
+        },
+        "views": {
+          "SpurRise": {
+            "samples": 186624,
+            "misses": 0,
+            "max_step": 11.352,
+            "contacts": {
+              "398,184": {
+                "mesh": "6/55",
+                "face": 15,
+                "depth": 1813.77
+              },
+              "415,182": {
+                "mesh": "6/55",
+                "face": 34,
+                "depth": 1793.68
+              },
+              "425,183": {
+                "mesh": "6/55",
+                "face": 35,
+                "depth": 1783.48
+              },
+              "429,179": {
+                "mesh": "6/55",
+                "face": 44,
+                "depth": 1768.79
+              },
+              "482,180": {
+                "mesh": "6/55",
+                "face": 85,
+                "depth": 1600.37
+              },
+              "551,170": {
+                "mesh": "6/55",
+                "face": 133,
+                "depth": 1384.31
+              }
+            }
+          },
+          "EastLip": {
+            "samples": 167808,
+            "misses": 0,
+            "max_step": 6.835,
+            "contacts": {
+              "113,232": {
+                "mesh": "6/57",
+                "face": 2,
+                "depth": 1207.29
+              },
+              "132,228": {
+                "mesh": "6/57",
+                "face": 1,
+                "depth": 1227.31
+              },
+              "157,225": {
+                "mesh": "6/57",
+                "face": 22,
+                "depth": 1254.98
+              },
+              "160,225": {
+                "mesh": "6/57",
+                "face": 22,
+                "depth": 1257.26
+              },
+              "260,206": {
+                "mesh": "6/57",
+                "face": 62,
+                "depth": 1341.69
+              },
+              "332,192": {
+                "mesh": "6/57",
+                "face": 92,
+                "depth": 1432.54
+              },
+              "359,190": {
+                "mesh": "6/57",
+                "face": 102,
+                "depth": 1439.59
+              }
+            }
+          },
+          "WestSix": {
+            "samples": 510720,
+            "misses": 0,
+            "max_step": 5.181
+          }
+        }
+      },
+      "sweeps": {
+        "follow": {
+          "poses": 15258,
+          "axis": 3,
+          "solid_axis": 0,
+          "near": 2,
+          "solid_near": 0
+        },
+        "turn": {
+          "poses": 30516,
+          "axis": 13,
+          "solid_axis": 0,
+          "near": 4,
+          "solid_near": 0
+        },
+        "low": {
+          "poses": 15258,
+          "axis": 149,
+          "solid_axis": 12,
+          "near": 82,
+          "solid_near": 3
+        },
+        "recorded": {
+          "poses": 30,
+          "axis": 1,
+          "solid_axis": 0,
+          "near": 0,
+          "solid_near": 0
+        }
+      },
+      "module": {
+        "folder": "verdant-view-day",
+        "source": "578aa7b35daba5bb9ecb0d708a29fb528185a125bdcd3ef2840dfba6bff0ad6b",
+        "extension": "11d92da182343cd0a0c3aee1dd80373e4ddb48155d2703b3cbd70c8c9b5e3a7a",
+        "dll": "a0df059ff5e631a2ab8b93e722d7fd0b8c5990c9a8d07b184f8caeb52ef27100",
+        "original": "02c6a3a73a42d8dbcbfcef62b540e714e3a7d7e06e970f142f9f8dc29adc909f",
+        "stream": "a82b80c46511936ba3a0603327374794ded540b7d5a821f120865b3e91bca656"
+      },
+      "boom": {
+        "variant": "day",
+        "archive_sha256": "8c127556aeb1ea3b033492067a98be5e4bca512de507f597d09308bfadd9427d",
+        "routes_sha256": "c5927ee5aea98087e59c76e7c82361be2ce923b5fce19ef0701402cfad4f9932",
+        "normal": {
+          "changed": 0,
+          "poses": 45774,
+          "axis": 16,
+          "near": 6,
+          "solid_axis": 0,
+          "solid_near": 0,
+          "solid_poses": 0
+        },
+        "low": {
+          "before": {
+            "poses": 15258,
+            "axis": 149,
+            "near": 82,
+            "solid_axis": 12,
+            "solid_near": 3,
+            "solid_poses": 13
+          },
+          "after": {
+            "poses": 15258,
+            "axis": 135,
+            "near": 79,
+            "solid_axis": 0,
+            "solid_near": 0,
+            "solid_poses": 0
+          },
+          "changed": 140,
+          "remaining": []
+        },
+        "camp": {
+          "changed": 64,
+          "floor_checked": true,
+          "collision_sha256": "9742d1f57a011b392f408067a20bf93900d66c089894a179b897d2d19e1f56fc",
+          "before": {
+            "poses": 172,
+            "center": 0,
+            "volume": 3,
+            "contacts": [
+              {
+                "pose": [
+                  "low_12deg",
+                  1,
+                  600,
+                  -3.822553729274344
+                ],
+                "center": [],
+                "volume": [
+                  "1/13",
+                  "1/24",
+                  "1/113",
+                  "ground_collision"
+                ]
+              },
+              {
+                "pose": [
+                  "low_12deg",
+                  1,
+                  650,
+                  -3.5281233412879502
+                ],
+                "center": [],
+                "volume": [
+                  "1/13",
+                  "1/24",
+                  "1/113",
+                  "ground_collision"
+                ]
+              },
+              {
+                "pose": [
+                  "low_12deg",
+                  1,
+                  700,
+                  -3.275828959798398
+                ],
+                "center": [],
+                "volume": [
+                  "1/13",
+                  "1/24",
+                  "1/113",
+                  "ground_collision"
+                ]
+              }
+            ]
+          },
+          "after": {
+            "poses": 172,
+            "center": 0,
+            "volume": 0,
+            "contacts": []
+          },
+          "method": "Two-sided center segment and 36 by 28 clearance pyramid, independent of the indexed sweep."
+        },
+        "measured": {
+          "VerdantLevel": {
+            "report_sha256": "777624d99f213da217c7535d13e34173e920698a318a3caf51364fdc5300c49b",
+            "same_archive": false,
+            "native": {
+              "poses": 6,
+              "axis": 4,
+              "near": 2,
+              "solid_axis": 4,
+              "solid_near": 2,
+              "solid_poses": 4
+            },
+            "modeled": {
+              "poses": 6,
+              "axis": 0,
+              "near": 0,
+              "solid_axis": 0,
+              "solid_near": 0,
+              "solid_poses": 0
+            },
+            "views": [
+              {
+                "name": "FiveBank",
+                "frame": 1395,
+                "native_boom": 341.099,
+                "modeled_boom": 341.099,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenLip",
+                "frame": 1521,
+                "native_boom": 489.999,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/51",
+                    "face": 32,
+                    "near": false,
+                    "depth": 255.565
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenBank",
+                "frame": 1679,
+                "native_boom": 490.0,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/51",
+                    "face": 32,
+                    "near": true,
+                    "depth": 37.516
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightLeft",
+                "frame": 1879,
+                "native_boom": 490.0,
+                "modeled_boom": 310.0,
+                "native_hits": [
+                  {
+                    "mesh": "8/0",
+                    "face": 172,
+                    "near": true,
+                    "depth": 20.935
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightRight",
+                "frame": 2034,
+                "native_boom": 257.359,
+                "modeled_boom": 257.359,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "DropLip",
+                "frame": 2245,
+                "native_boom": 490.001,
+                "modeled_boom": 185.0,
+                "native_hits": [
+                  {
+                    "mesh": "1/77",
+                    "face": 1791,
+                    "near": false,
+                    "depth": 46.282
+                  }
+                ],
+                "modeled_hits": []
+              }
+            ]
+          },
+          "VerdantZoom": {
+            "report_sha256": "a2fb87badee9f68cb5a64f49e46a61418910b3125a646a018989bfd74e215b71",
+            "same_archive": false,
+            "native": {
+              "poses": 6,
+              "axis": 4,
+              "near": 2,
+              "solid_axis": 4,
+              "solid_near": 2,
+              "solid_poses": 4
+            },
+            "modeled": {
+              "poses": 6,
+              "axis": 0,
+              "near": 0,
+              "solid_axis": 0,
+              "solid_near": 0,
+              "solid_poses": 0
+            },
+            "views": [
+              {
+                "name": "FiveBank",
+                "frame": 1394,
+                "native_boom": 341.23,
+                "modeled_boom": 341.23,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenLip",
+                "frame": 1521,
+                "native_boom": 490.001,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/51",
+                    "face": 32,
+                    "near": false,
+                    "depth": 256.73
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenBank",
+                "frame": 1677,
+                "native_boom": 489.999,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/51",
+                    "face": 32,
+                    "near": true,
+                    "depth": 39.775
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightLeft",
+                "frame": 1887,
+                "native_boom": 490.002,
+                "modeled_boom": 310.0,
+                "native_hits": [
+                  {
+                    "mesh": "8/0",
+                    "face": 172,
+                    "near": true,
+                    "depth": 24.557
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightRight",
+                "frame": 2033,
+                "native_boom": 257.595,
+                "modeled_boom": 257.595,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "DropLip",
+                "frame": 2253,
+                "native_boom": 489.999,
+                "modeled_boom": 185.0,
+                "native_hits": [
+                  {
+                    "mesh": "1/77",
+                    "face": 1791,
+                    "near": false,
+                    "depth": 46.292
+                  }
+                ],
+                "modeled_hits": []
+              }
+            ]
+          }
+        },
+        "limits": "Static geometry only. Solid counts use visible front-facing opaque depth-writing layers or uncullable opaque faces. Other counts include backfaces and alpha layers. Lens replay uses recorded native camera vectors and an inferred rendered translation. It assumes the live view passes the gameplay and matrix alignment guards."
+      }
+    },
+    "night": {
+      "variant": "night",
+      "level": {
+        "panels": {
+          "74": {
+            "vertices": 6,
+            "faces": 6,
+            "minimum_normal_dot": 0.994598
+          },
+          "76": {
+            "vertices": 96,
+            "faces": 56,
+            "minimum_normal_dot": 0.965654
+          },
+          "77": {
+            "vertices": 60,
+            "faces": 34,
+            "minimum_normal_dot": 0.971967
+          },
+          "81": {
+            "vertices": 6,
+            "faces": 6,
+            "minimum_normal_dot": 0.994598
+          },
+          "83": {
+            "vertices": 96,
+            "faces": 56,
+            "minimum_normal_dot": 0.965654
+          },
+          "84": {
+            "vertices": 60,
+            "faces": 34,
+            "minimum_normal_dot": 0.971967
+          },
+          "90": {
+            "vertices": 3,
+            "faces": 3,
+            "minimum_normal_dot": 0.969076
+          },
+          "121": {
+            "vertices": 60,
+            "faces": 32,
+            "minimum_normal_dot": 0.965654
+          },
+          "123": {
+            "vertices": 1,
+            "faces": 3,
+            "minimum_normal_dot": 0.969076
+          }
+        },
+        "opposite_pairs": 96,
+        "moved_vertices": 388,
+        "affected_faces": 230,
+        "changed_bytes": 2077,
+        "posts": 28,
+        "lowered_by": {
+          "10-3 bend": 20.0,
+          "7-8 approach": 22.0,
+          "5-8 approach": 55.0,
+          "7-8 lining": 20.0
+        },
+        "protected": "All native geometry, the complete walking deck and the vertical 10-3 step"
+      },
+      "rock": {
+        "variant": "night",
+        "room": 7,
+        "removed": {
+          "12": [
+            0,
+            1,
+            2,
+            3,
+            9,
+            10,
+            11,
+            12,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "22": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "23": [
+            13,
+            19,
+            20,
+            21,
+            22,
+            42,
+            43,
+            44,
+            58,
+            59,
+            60
+          ]
+        },
+        "opaque_faces": 18,
+        "alpha_faces": 13,
+        "changed_bytes": 39
+      },
+      "cuts": {
+        "variant": "night",
+        "room": 1,
+        "panels": {
+          "76": {
+            "vertices": 10,
+            "faces": 8,
+            "minimum_normal_dot": 0.614708
+          },
+          "83": {
+            "vertices": 10,
+            "faces": 8,
+            "minimum_normal_dot": 0.614708
+          },
+          "90": {
+            "folded_apices": 2,
+            "triangles": [
+              4627,
+              4631
+            ]
+          },
+          "123": {
+            "folded_apices": 1,
+            "triangles": [
+              9611
+            ]
+          }
+        },
+        "opposite_pairs": 8,
+        "changed_bytes": 251
+      },
+      "horizon": {
+        "variant": "night",
+        "panels": {
+          "113": {
+            "vertices": 45,
+            "faces": 24,
+            "minimum_normal_dot": 0.597546
+          },
+          "115": {
+            "vertices": 45,
+            "faces": 24,
+            "minimum_normal_dot": 0.597546
+          }
+        },
+        "posts": 8,
+        "opposite_pairs": 24,
+        "changed_bytes": 602,
+        "moved_vertices": 90,
+        "affected_faces": 48,
+        "cap_height": 1460
+      },
+      "sky": {
+        "3": {
+          "variant": "night",
+          "room": 3,
+          "source": "3c6affe027b6c7e0e63900bd6c60f7a42b25cb019cec6344b9d78d5dac468a78",
+          "result": "c3ed56d4fd5bdd936471743c6920024bdd061cc6cef214eab6a0b0f7febc7b66",
+          "removed_faces": 17,
+          "changed_bytes": 17,
+          "meshes": {
+            "3": {
+              "material": "XfB_W_0__m00_15",
+              "removed": [
+                332,
+                333,
+                771,
+                1714,
+                1715,
+                1716,
+                1717
+              ],
+              "raw_strips": [
+                333,
+                334,
+                780,
+                1724,
+                1725,
+                1726,
+                1727
+              ],
+              "surviving": 1711
+            },
+            "14": {
+              "material": "XfB_W_0__m00_14",
+              "removed": [
+                241,
+                242,
+                243,
+                244,
+                245,
+                246
+              ],
+              "raw_strips": [
+                241,
+                242,
+                243,
+                244,
+                245,
+                246
+              ],
+              "surviving": 666
+            },
+            "48": {
+              "material": "XfB_W_0__m00_50",
+              "removed": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "raw_strips": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "surviving": 32
+            }
+          },
+          "checked_meshes": 56
+        },
+        "8": {
+          "variant": "night",
+          "room": 8,
+          "source": "ecfc64b2fde0973ca36c42c458fc53a02fe1970eb8c6c21f381bf9e2602da548",
+          "result": "7384eea75903eac79a3900828fc71c2567eea6e64ad51ed0361e947862567b21",
+          "removed_faces": 15,
+          "changed_bytes": 15,
+          "meshes": {
+            "29": {
+              "material": "XfB_W_0__m00_16",
+              "removed": [
+                592,
+                595
+              ],
+              "raw_strips": [
+                592,
+                595
+              ],
+              "surviving": 698
+            },
+            "34": {
+              "material": "XfB_W_0__m00_4",
+              "removed": [
+                53,
+                60,
+                90,
+                91,
+                92,
+                93,
+                94,
+                95,
+                96,
+                97
+              ],
+              "raw_strips": [
+                53,
+                60,
+                90,
+                91,
+                92,
+                93,
+                94,
+                95,
+                96,
+                97
+              ],
+              "surviving": 101
+            },
+            "78": {
+              "material": "XfBAW_29__m00_4",
+              "removed": [
+                49,
+                61,
+                62
+              ],
+              "raw_strips": [
+                49,
+                61,
+                62
+              ],
+              "surviving": 66
+            }
+          },
+          "checked_meshes": 83
+        }
+      },
+      "edges": {
+        "SpurRise": {
+          "vertices": 236,
+          "triangles": 386,
+          "ferns": {
+            "sprays": 7,
+            "height_range": [
+              36,
+              62
+            ],
+            "native_ground_error": 1.0307,
+            "deck_clearance": 13.8205
+          }
+        },
+        "EastLip": {
+          "vertices": 222,
+          "triangles": 360,
+          "ferns": {
+            "sprays": 7,
+            "height_range": [
+              36,
+              58
+            ],
+            "native_ground_error": 0.0,
+            "deck_clearance": 30.5892
+          }
+        },
+        "WestSix": {
+          "native_edges": 11,
+          "minimum_burial": 13.0,
+          "deck_overlap_pairs": 0,
+          "apron_faces": 2,
+          "bank_faces": 370,
+          "leaf_faces": 240
+        },
+        "materials": [
+          {
+            "material": "meadow",
+            "vertices": 114,
+            "triangles": 180
+          },
+          {
+            "material": "spur",
+            "vertices": 128,
+            "triangles": 206
+          },
+          {
+            "material": "meadow",
+            "vertices": 114,
+            "triangles": 180
+          },
+          {
+            "material": "east",
+            "vertices": 114,
+            "triangles": 180
+          },
+          {
+            "material": "west",
+            "vertices": 126,
+            "triangles": 180
+          },
+          {
+            "material": "spur",
+            "vertices": 114,
+            "triangles": 150
+          },
+          {
+            "material": "meadow",
+            "vertices": 48,
+            "triangles": 40
+          }
+        ]
+      },
+      "ends": [
+        {
+          "trail": [
+            0,
+            1
+          ],
+          "area": 0,
+          "trail_surface": 1042,
+          "local_floor": 252,
+          "sprays": 3
+        },
+        {
+          "trail": [
+            0,
+            1
+          ],
+          "area": 1,
+          "trail_surface": 840,
+          "local_floor": 330,
+          "sprays": 10
+        },
+        {
+          "trail": [
+            1,
+            2
+          ],
+          "area": 1,
+          "trail_surface": 1232,
+          "local_floor": 836,
+          "sprays": 9
+        },
+        {
+          "trail": [
+            1,
+            2
+          ],
+          "area": 2,
+          "trail_surface": 1483,
+          "local_floor": 381,
+          "sprays": 4
+        },
+        {
+          "trail": [
+            1,
+            6
+          ],
+          "area": 1,
+          "trail_surface": 1006,
+          "local_floor": 430,
+          "sprays": 1
+        },
+        {
+          "trail": [
+            1,
+            6
+          ],
+          "area": 6,
+          "trail_surface": 1135,
+          "local_floor": 722,
+          "sprays": 18
+        },
+        {
+          "trail": [
+            2,
+            3
+          ],
+          "area": 2,
+          "trail_surface": 1018,
+          "local_floor": 559,
+          "sprays": 20
+        },
+        {
+          "trail": [
+            2,
+            3
+          ],
+          "area": 3,
+          "trail_surface": 1278,
+          "local_floor": 772,
+          "sprays": 13
+        },
+        {
+          "trail": [
+            2,
+            4
+          ],
+          "area": 2,
+          "trail_surface": 1381,
+          "local_floor": 623,
+          "sprays": 15
+        },
+        {
+          "trail": [
+            2,
+            4
+          ],
+          "area": 4,
+          "trail_surface": 1146,
+          "local_floor": 1192,
+          "sprays": 14
+        },
+        {
+          "trail": [
+            2,
+            6
+          ],
+          "area": 2,
+          "trail_surface": 1240,
+          "local_floor": 635,
+          "sprays": 14
+        },
+        {
+          "trail": [
+            2,
+            6
+          ],
+          "area": 6,
+          "trail_surface": 1148,
+          "local_floor": 671,
+          "sprays": 16
+        },
+        {
+          "trail": [
+            3,
+            7
+          ],
+          "area": 3,
+          "trail_surface": 1606,
+          "local_floor": 502,
+          "sprays": 10
+        },
+        {
+          "trail": [
+            3,
+            7
+          ],
+          "area": 7,
+          "trail_surface": 957,
+          "local_floor": 554,
+          "sprays": 18
+        },
+        {
+          "trail": [
+            4,
+            5
+          ],
+          "area": 4,
+          "trail_surface": 1435,
+          "local_floor": 1324,
+          "sprays": 19
+        },
+        {
+          "trail": [
+            4,
+            5
+          ],
+          "area": 5,
+          "trail_surface": 1153,
+          "local_floor": 560,
+          "sprays": 21
+        },
+        {
+          "trail": [
+            4,
+            6
+          ],
+          "area": 4,
+          "trail_surface": 1175,
+          "local_floor": 688,
+          "sprays": 18
+        },
+        {
+          "trail": [
+            4,
+            6
+          ],
+          "area": 6,
+          "trail_surface": 1175,
+          "local_floor": 680,
+          "sprays": 17
+        },
+        {
+          "trail": [
+            4,
+            7
+          ],
+          "area": 4,
+          "trail_surface": 1203,
+          "local_floor": 877,
+          "sprays": 10
+        },
+        {
+          "trail": [
+            4,
+            7
+          ],
+          "area": 7,
+          "trail_surface": 1266,
+          "local_floor": 794,
+          "sprays": 14
+        },
+        {
+          "trail": [
+            5,
+            6
+          ],
+          "area": 5,
+          "trail_surface": 922,
+          "local_floor": 437,
+          "sprays": 13
+        },
+        {
+          "trail": [
+            5,
+            6
+          ],
+          "area": 6,
+          "trail_surface": 1342,
+          "local_floor": 847,
+          "sprays": 21
+        },
+        {
+          "trail": [
+            5,
+            8
+          ],
+          "area": 5,
+          "trail_surface": 955,
+          "local_floor": 643,
+          "sprays": 9
+        },
+        {
+          "trail": [
+            5,
+            8
+          ],
+          "area": 8,
+          "trail_surface": 1066,
+          "local_floor": 842,
+          "sprays": 16
+        },
+        {
+          "trail": [
+            7,
+            8
+          ],
+          "area": 7,
+          "trail_surface": 965,
+          "local_floor": 554,
+          "sprays": 10
+        },
+        {
+          "trail": [
+            7,
+            8
+          ],
+          "area": 8,
+          "trail_surface": 1636,
+          "local_floor": 934,
+          "sprays": 14
+        },
+        {
+          "trail": [
+            8,
+            9
+          ],
+          "area": 8,
+          "trail_surface": 933,
+          "local_floor": 361,
+          "sprays": 9
+        },
+        {
+          "trail": [
+            8,
+            9
+          ],
+          "area": 9,
+          "trail_surface": 1142,
+          "local_floor": 796,
+          "sprays": 11
+        },
+        {
+          "trail": [
+            9,
+            10
+          ],
+          "area": 9,
+          "trail_surface": 1072,
+          "local_floor": 744,
+          "sprays": 15
+        },
+        {
+          "trail": [
+            9,
+            10
+          ],
+          "area": 10,
+          "trail_surface": 1073,
+          "local_floor": 581,
+          "sprays": 7
+        },
+        {
+          "trail": [
+            9,
+            11
+          ],
+          "area": 9,
+          "trail_surface": 1254,
+          "local_floor": 482,
+          "sprays": 13
+        },
+        {
+          "trail": [
+            9,
+            11
+          ],
+          "area": 11,
+          "trail_surface": 1286,
+          "local_floor": 958,
+          "sprays": 12
+        },
+        {
+          "trail": [
+            10,
+            3
+          ],
+          "area": 10,
+          "trail_surface": 1158,
+          "local_floor": 764,
+          "sprays": 17
+        },
+        {
+          "trail": [
+            10,
+            3
+          ],
+          "area": 3,
+          "trail_surface": 1454,
+          "local_floor": 807,
+          "sprays": 16
+        },
+        {
+          "trail": [
+            10,
+            11
+          ],
+          "area": 10,
+          "trail_surface": 960,
+          "local_floor": 473,
+          "sprays": 15
+        },
+        {
+          "trail": [
+            10,
+            11
+          ],
+          "area": 11,
+          "trail_surface": 1171,
+          "local_floor": 616,
+          "sprays": 15
+        }
+      ],
+      "batches": [
+        {
+          "material": "fronds",
+          "vertices": 39282,
+          "triangles": 66529
+        },
+        {
+          "material": "bush",
+          "vertices": 3816,
+          "triangles": 3816
+        },
+        {
+          "material": "fronds",
+          "vertices": 456,
+          "triangles": 740
+        },
+        {
+          "material": "bush",
+          "vertices": 112,
+          "triangles": 112
+        },
+        {
+          "material": "moss",
+          "vertices": 4,
+          "triangles": 2
+        },
+        {
+          "material": "fronds",
+          "vertices": 186,
+          "triangles": 240
+        }
+      ],
+      "camera": {
+        "after": {
+          "poses": 172,
+          "center": 0,
+          "volume": 3,
+          "sweeps": {
+            "normal": {
+              "poses": 40,
+              "center": 0,
+              "center_parts": {},
+              "volume": 0,
+              "volume_parts": {}
+            },
+            "low": {
+              "poses": 20,
+              "center": 0,
+              "center_parts": {},
+              "volume": 0,
+              "volume_parts": {}
+            },
+            "raised_focus": {
+              "poses": 40,
+              "center": 0,
+              "center_parts": {},
+              "volume": 0,
+              "volume_parts": {}
+            },
+            "low_12deg": {
+              "poses": 36,
+              "center": 0,
+              "center_parts": {},
+              "volume": 3,
+              "volume_parts": {
+                "ground_collision": 3,
+                "1/46": 3,
+                "1/63": 3,
+                "1/122": 3
+              }
+            },
+            "low_16deg": {
+              "poses": 36,
+              "center": 0,
+              "center_parts": {},
+              "volume": 0,
+              "volume_parts": {}
+            }
+          }
+        },
+        "low_12deg_contacts": [
+          {
+            "approach": 1,
+            "distance": 600,
+            "eye_above_feet": 60,
+            "parts": [
+              "ground_collision",
+              "1/46",
+              "1/63",
+              "1/122"
+            ],
+            "eye_clearance": 27.1138,
+            "lower_right_clearance": -0.4755
+          },
+          {
+            "approach": 1,
+            "distance": 650,
+            "eye_above_feet": 60,
+            "parts": [
+              "ground_collision",
+              "1/46",
+              "1/63",
+              "1/122"
+            ],
+            "eye_clearance": 21.1587,
+            "lower_right_clearance": -6.4437
+          },
+          {
+            "approach": 1,
+            "distance": 700,
+            "eye_above_feet": 60,
+            "parts": [
+              "ground_collision",
+              "1/46",
+              "1/63",
+              "1/122"
+            ],
+            "eye_clearance": 15.2054,
+            "lower_right_clearance": -9.5043
+          }
+        ],
+        "floor_checked": true,
+        "other_rooms_checked": true,
+        "additional_corner_layers": [],
+        "scope": "Two-sided static intersection of the center segment and 36 x 28 clearance pyramid. No camera response or visible pixels inferred."
+      },
+      "folder": "verdant-stage-night",
+      "source": "6ec5b23c88029337d7b425b27e00e01e66f4c1d418976767cc5a1ead477fab67",
+      "stage": "845b1b5e60047124d156f6f86c3cd83c4b395a945844892db5799752a21afaee",
+      "unmodified": {
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0000303.arc": "a4de07c311f25640f006e9110f96aaf091f4b1383744fc27c2e623a5cf74a083",
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0000723.arc": "f4cd5e4dc1eb3db293e663a4fb243862a14360f1454ee2667cc80b8a83dbe402",
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0010106.arc": "c6ba2fd53b9cf26b382a900b6968e0cc06173d17a5d49c7b8508e288da1e39f4",
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/stage/map_com/m01.arc": "9742d1f57a011b392f408067a20bf93900d66c089894a179b897d2d19e1f56fc"
+      },
+      "deck_triangles": 2524,
+      "entries": 605,
+      "changed": [
+        "stage\\m01n\\m01a01n\\m01a01n",
+        "stage\\m01n\\m01a03n\\m01a03n",
+        "stage\\m01n\\m01a06n\\m01a06n",
+        "stage\\m01n\\m01a07n\\m01a07n",
+        "stage\\m01n\\m01a08n\\m01a08n"
+      ],
+      "measured": {
+        "stage": "845b1b5e60047124d156f6f86c3cd83c4b395a945844892db5799752a21afaee",
+        "poses": 26,
+        "blocked": []
+      },
+      "seams": {
+        "scale": 4,
+        "footprint": {
+          "added_opaque_faces": 1116,
+          "overlap_pairs": 0,
+          "worst_above_deck": null
+        },
+        "views": {
+          "SpurRise": {
+            "samples": 186624,
+            "misses": 0,
+            "max_step": 11.352,
+            "contacts": {
+              "398,184": {
+                "mesh": "6/66",
+                "face": 15,
+                "depth": 1813.77
+              },
+              "415,182": {
+                "mesh": "6/66",
+                "face": 34,
+                "depth": 1793.68
+              },
+              "425,183": {
+                "mesh": "6/66",
+                "face": 35,
+                "depth": 1783.48
+              },
+              "429,179": {
+                "mesh": "6/66",
+                "face": 44,
+                "depth": 1768.79
+              },
+              "482,180": {
+                "mesh": "6/66",
+                "face": 85,
+                "depth": 1600.37
+              },
+              "551,170": {
+                "mesh": "6/66",
+                "face": 133,
+                "depth": 1384.31
+              }
+            }
+          },
+          "EastLip": {
+            "samples": 167808,
+            "misses": 0,
+            "max_step": 6.835,
+            "contacts": {
+              "113,232": {
+                "mesh": "6/68",
+                "face": 2,
+                "depth": 1207.29
+              },
+              "132,228": {
+                "mesh": "6/68",
+                "face": 1,
+                "depth": 1227.31
+              },
+              "157,225": {
+                "mesh": "6/68",
+                "face": 22,
+                "depth": 1254.98
+              },
+              "160,225": {
+                "mesh": "6/68",
+                "face": 22,
+                "depth": 1257.26
+              },
+              "260,206": {
+                "mesh": "6/68",
+                "face": 62,
+                "depth": 1341.69
+              },
+              "332,192": {
+                "mesh": "6/68",
+                "face": 92,
+                "depth": 1432.54
+              },
+              "359,190": {
+                "mesh": "6/68",
+                "face": 102,
+                "depth": 1439.59
+              }
+            }
+          },
+          "WestSix": {
+            "samples": 510720,
+            "misses": 0,
+            "max_step": 5.181
+          }
+        }
+      },
+      "sweeps": {
+        "follow": {
+          "poses": 15258,
+          "axis": 3,
+          "solid_axis": 0,
+          "near": 2,
+          "solid_near": 0
+        },
+        "turn": {
+          "poses": 30516,
+          "axis": 13,
+          "solid_axis": 0,
+          "near": 4,
+          "solid_near": 0
+        },
+        "low": {
+          "poses": 15258,
+          "axis": 149,
+          "solid_axis": 12,
+          "near": 82,
+          "solid_near": 3
+        },
+        "recorded": {
+          "poses": 30,
+          "axis": 1,
+          "solid_axis": 0,
+          "near": 0,
+          "solid_near": 0
+        }
+      },
+      "module": {
+        "folder": "verdant-view-night",
+        "source": "be4f44f12d134170d45c04af9b6b89e2864caf521d369fad72ca091418c7270d",
+        "extension": "11d92da182343cd0a0c3aee1dd80373e4ddb48155d2703b3cbd70c8c9b5e3a7a",
+        "dll": "84885f54369bce7c574663cd040158597aac67a2e7c14bcdcb7d61e121ad5e19",
+        "original": "c6fbc38d14a1baeed08bea6b6ebdc87ea919a273ecb8562823fc4f173bd42dbc",
+        "stream": "0adf5c2eaf05a7fd5818b50537ff4fe112d3b063acd016d715e30a330fd07da1"
+      },
+      "boom": {
+        "variant": "night",
+        "archive_sha256": "845b1b5e60047124d156f6f86c3cd83c4b395a945844892db5799752a21afaee",
+        "routes_sha256": "c5927ee5aea98087e59c76e7c82361be2ce923b5fce19ef0701402cfad4f9932",
+        "normal": {
+          "changed": 0,
+          "poses": 45774,
+          "axis": 16,
+          "near": 6,
+          "solid_axis": 0,
+          "solid_near": 0,
+          "solid_poses": 0
+        },
+        "low": {
+          "before": {
+            "poses": 15258,
+            "axis": 149,
+            "near": 82,
+            "solid_axis": 12,
+            "solid_near": 3,
+            "solid_poses": 13
+          },
+          "after": {
+            "poses": 15258,
+            "axis": 135,
+            "near": 79,
+            "solid_axis": 0,
+            "solid_near": 0,
+            "solid_poses": 0
+          },
+          "changed": 140,
+          "remaining": []
+        },
+        "camp": {
+          "changed": 64,
+          "floor_checked": true,
+          "collision_sha256": "9742d1f57a011b392f408067a20bf93900d66c089894a179b897d2d19e1f56fc",
+          "before": {
+            "poses": 172,
+            "center": 0,
+            "volume": 3,
+            "contacts": [
+              {
+                "pose": [
+                  "low_12deg",
+                  1,
+                  600,
+                  -3.822553729274344
+                ],
+                "center": [],
+                "volume": [
+                  "1/46",
+                  "1/63",
+                  "1/122",
+                  "ground_collision"
+                ]
+              },
+              {
+                "pose": [
+                  "low_12deg",
+                  1,
+                  650,
+                  -3.5281233412879502
+                ],
+                "center": [],
+                "volume": [
+                  "1/46",
+                  "1/63",
+                  "1/122",
+                  "ground_collision"
+                ]
+              },
+              {
+                "pose": [
+                  "low_12deg",
+                  1,
+                  700,
+                  -3.275828959798398
+                ],
+                "center": [],
+                "volume": [
+                  "1/46",
+                  "1/63",
+                  "1/122",
+                  "ground_collision"
+                ]
+              }
+            ]
+          },
+          "after": {
+            "poses": 172,
+            "center": 0,
+            "volume": 0,
+            "contacts": []
+          },
+          "method": "Two-sided center segment and 36 by 28 clearance pyramid, independent of the indexed sweep."
+        },
+        "measured": {
+          "VerdantLevel": {
+            "report_sha256": "777624d99f213da217c7535d13e34173e920698a318a3caf51364fdc5300c49b",
+            "same_archive": false,
+            "native": {
+              "poses": 6,
+              "axis": 4,
+              "near": 2,
+              "solid_axis": 4,
+              "solid_near": 2,
+              "solid_poses": 4
+            },
+            "modeled": {
+              "poses": 6,
+              "axis": 0,
+              "near": 0,
+              "solid_axis": 0,
+              "solid_near": 0,
+              "solid_poses": 0
+            },
+            "views": [
+              {
+                "name": "FiveBank",
+                "frame": 1395,
+                "native_boom": 341.099,
+                "modeled_boom": 341.099,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenLip",
+                "frame": 1521,
+                "native_boom": 489.999,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/54",
+                    "face": 32,
+                    "near": false,
+                    "depth": 255.565
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenBank",
+                "frame": 1679,
+                "native_boom": 490.0,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/54",
+                    "face": 32,
+                    "near": true,
+                    "depth": 37.516
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightLeft",
+                "frame": 1879,
+                "native_boom": 490.0,
+                "modeled_boom": 310.0,
+                "native_hits": [
+                  {
+                    "mesh": "8/76",
+                    "face": 172,
+                    "near": true,
+                    "depth": 20.935
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightRight",
+                "frame": 2034,
+                "native_boom": 257.359,
+                "modeled_boom": 257.359,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "DropLip",
+                "frame": 2245,
+                "native_boom": 490.001,
+                "modeled_boom": 185.0,
+                "native_hits": [
+                  {
+                    "mesh": "1/86",
+                    "face": 1791,
+                    "near": false,
+                    "depth": 46.282
+                  }
+                ],
+                "modeled_hits": []
+              }
+            ]
+          },
+          "VerdantZoom": {
+            "report_sha256": "a2fb87badee9f68cb5a64f49e46a61418910b3125a646a018989bfd74e215b71",
+            "same_archive": false,
+            "native": {
+              "poses": 6,
+              "axis": 4,
+              "near": 2,
+              "solid_axis": 4,
+              "solid_near": 2,
+              "solid_poses": 4
+            },
+            "modeled": {
+              "poses": 6,
+              "axis": 0,
+              "near": 0,
+              "solid_axis": 0,
+              "solid_near": 0,
+              "solid_poses": 0
+            },
+            "views": [
+              {
+                "name": "FiveBank",
+                "frame": 1394,
+                "native_boom": 341.23,
+                "modeled_boom": 341.23,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenLip",
+                "frame": 1521,
+                "native_boom": 490.001,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/54",
+                    "face": 32,
+                    "near": false,
+                    "depth": 256.73
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenBank",
+                "frame": 1677,
+                "native_boom": 489.999,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/54",
+                    "face": 32,
+                    "near": true,
+                    "depth": 39.775
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightLeft",
+                "frame": 1887,
+                "native_boom": 490.002,
+                "modeled_boom": 310.0,
+                "native_hits": [
+                  {
+                    "mesh": "8/76",
+                    "face": 172,
+                    "near": true,
+                    "depth": 24.557
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightRight",
+                "frame": 2033,
+                "native_boom": 257.595,
+                "modeled_boom": 257.595,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "DropLip",
+                "frame": 2253,
+                "native_boom": 489.999,
+                "modeled_boom": 185.0,
+                "native_hits": [
+                  {
+                    "mesh": "1/86",
+                    "face": 1791,
+                    "near": false,
+                    "depth": 46.292
+                  }
+                ],
+                "modeled_hits": []
+              }
+            ]
+          }
+        },
+        "limits": "Static geometry only. Solid counts use visible front-facing opaque depth-writing layers or uncullable opaque faces. Other counts include backfaces and alpha layers. Lens replay uses recorded native camera vectors and an inferred rendered translation. It assumes the live view passes the gameplay and matrix alignment guards."
+      }
+    },
+    "sync": {
+      "variant": "sync",
+      "level": {
+        "panels": {
+          "74": {
+            "vertices": 6,
+            "faces": 6,
+            "minimum_normal_dot": 0.994598
+          },
+          "76": {
+            "vertices": 96,
+            "faces": 56,
+            "minimum_normal_dot": 0.965654
+          },
+          "77": {
+            "vertices": 60,
+            "faces": 34,
+            "minimum_normal_dot": 0.971967
+          },
+          "81": {
+            "vertices": 6,
+            "faces": 6,
+            "minimum_normal_dot": 0.994598
+          },
+          "83": {
+            "vertices": 96,
+            "faces": 56,
+            "minimum_normal_dot": 0.965654
+          },
+          "84": {
+            "vertices": 60,
+            "faces": 34,
+            "minimum_normal_dot": 0.971967
+          },
+          "90": {
+            "vertices": 3,
+            "faces": 3,
+            "minimum_normal_dot": 0.969076
+          },
+          "121": {
+            "vertices": 60,
+            "faces": 32,
+            "minimum_normal_dot": 0.965654
+          },
+          "123": {
+            "vertices": 1,
+            "faces": 3,
+            "minimum_normal_dot": 0.969076
+          }
+        },
+        "opposite_pairs": 96,
+        "moved_vertices": 388,
+        "affected_faces": 230,
+        "changed_bytes": 2077,
+        "posts": 28,
+        "lowered_by": {
+          "10-3 bend": 20.0,
+          "7-8 approach": 22.0,
+          "5-8 approach": 55.0,
+          "7-8 lining": 20.0
+        },
+        "protected": "All native geometry, the complete walking deck and the vertical 10-3 step"
+      },
+      "rock": {
+        "variant": "sync",
+        "room": 7,
+        "removed": {
+          "12": [
+            0,
+            1,
+            2,
+            3,
+            9,
+            10,
+            11,
+            12,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "22": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "23": [
+            13,
+            19,
+            20,
+            21,
+            22,
+            42,
+            43,
+            44,
+            58,
+            59,
+            60
+          ]
+        },
+        "opaque_faces": 18,
+        "alpha_faces": 13,
+        "changed_bytes": 39
+      },
+      "cuts": {
+        "variant": "sync",
+        "room": 1,
+        "panels": {
+          "76": {
+            "vertices": 10,
+            "faces": 8,
+            "minimum_normal_dot": 0.614708
+          },
+          "83": {
+            "vertices": 10,
+            "faces": 8,
+            "minimum_normal_dot": 0.614708
+          },
+          "90": {
+            "folded_apices": 2,
+            "triangles": [
+              4627,
+              4631
+            ]
+          },
+          "123": {
+            "folded_apices": 1,
+            "triangles": [
+              9605
+            ]
+          }
+        },
+        "opposite_pairs": 8,
+        "changed_bytes": 251
+      },
+      "horizon": {
+        "variant": "sync",
+        "panels": {
+          "113": {
+            "vertices": 45,
+            "faces": 24,
+            "minimum_normal_dot": 0.597546
+          },
+          "115": {
+            "vertices": 45,
+            "faces": 24,
+            "minimum_normal_dot": 0.597546
+          }
+        },
+        "posts": 8,
+        "opposite_pairs": 24,
+        "changed_bytes": 602,
+        "moved_vertices": 90,
+        "affected_faces": 48,
+        "cap_height": 1460
+      },
+      "sky": {
+        "3": {
+          "variant": "sync",
+          "room": 3,
+          "source": "3c6affe027b6c7e0e63900bd6c60f7a42b25cb019cec6344b9d78d5dac468a78",
+          "result": "c3ed56d4fd5bdd936471743c6920024bdd061cc6cef214eab6a0b0f7febc7b66",
+          "removed_faces": 17,
+          "changed_bytes": 17,
+          "meshes": {
+            "3": {
+              "material": "XfB_W_0__m00_15",
+              "removed": [
+                332,
+                333,
+                771,
+                1714,
+                1715,
+                1716,
+                1717
+              ],
+              "raw_strips": [
+                333,
+                334,
+                780,
+                1724,
+                1725,
+                1726,
+                1727
+              ],
+              "surviving": 1711
+            },
+            "14": {
+              "material": "XfB_W_0__m00_14",
+              "removed": [
+                241,
+                242,
+                243,
+                244,
+                245,
+                246
+              ],
+              "raw_strips": [
+                241,
+                242,
+                243,
+                244,
+                245,
+                246
+              ],
+              "surviving": 666
+            },
+            "48": {
+              "material": "XfB_W_0__m00_50",
+              "removed": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "raw_strips": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "surviving": 32
+            }
+          },
+          "checked_meshes": 56
+        },
+        "8": {
+          "variant": "sync",
+          "room": 8,
+          "source": "ecfc64b2fde0973ca36c42c458fc53a02fe1970eb8c6c21f381bf9e2602da548",
+          "result": "7384eea75903eac79a3900828fc71c2567eea6e64ad51ed0361e947862567b21",
+          "removed_faces": 15,
+          "changed_bytes": 15,
+          "meshes": {
+            "29": {
+              "material": "XfB_W_0__m00_16",
+              "removed": [
+                592,
+                595
+              ],
+              "raw_strips": [
+                592,
+                595
+              ],
+              "surviving": 698
+            },
+            "34": {
+              "material": "XfB_W_0__m00_4",
+              "removed": [
+                53,
+                60,
+                90,
+                91,
+                92,
+                93,
+                94,
+                95,
+                96,
+                97
+              ],
+              "raw_strips": [
+                53,
+                60,
+                90,
+                91,
+                92,
+                93,
+                94,
+                95,
+                96,
+                97
+              ],
+              "surviving": 101
+            },
+            "78": {
+              "material": "XfBAW_29__m00_4",
+              "removed": [
+                49,
+                61,
+                62
+              ],
+              "raw_strips": [
+                49,
+                61,
+                62
+              ],
+              "surviving": 66
+            }
+          },
+          "checked_meshes": 83
+        }
+      },
+      "edges": {
+        "SpurRise": {
+          "vertices": 236,
+          "triangles": 386,
+          "ferns": {
+            "sprays": 7,
+            "height_range": [
+              36,
+              62
+            ],
+            "native_ground_error": 1.0307,
+            "deck_clearance": 13.8205
+          }
+        },
+        "EastLip": {
+          "vertices": 222,
+          "triangles": 360,
+          "ferns": {
+            "sprays": 7,
+            "height_range": [
+              36,
+              58
+            ],
+            "native_ground_error": 0.0,
+            "deck_clearance": 30.5892
+          }
+        },
+        "WestSix": {
+          "native_edges": 11,
+          "minimum_burial": 13.0,
+          "deck_overlap_pairs": 0,
+          "apron_faces": 2,
+          "bank_faces": 370,
+          "leaf_faces": 240
+        },
+        "materials": [
+          {
+            "material": "meadow",
+            "vertices": 114,
+            "triangles": 180
+          },
+          {
+            "material": "spur",
+            "vertices": 128,
+            "triangles": 206
+          },
+          {
+            "material": "meadow",
+            "vertices": 114,
+            "triangles": 180
+          },
+          {
+            "material": "east",
+            "vertices": 114,
+            "triangles": 180
+          },
+          {
+            "material": "west",
+            "vertices": 126,
+            "triangles": 180
+          },
+          {
+            "material": "spur",
+            "vertices": 114,
+            "triangles": 150
+          },
+          {
+            "material": "meadow",
+            "vertices": 48,
+            "triangles": 40
+          }
+        ]
+      },
+      "ends": [
+        {
+          "trail": [
+            0,
+            1
+          ],
+          "area": 0,
+          "trail_surface": 1042,
+          "local_floor": 252,
+          "sprays": 3
+        },
+        {
+          "trail": [
+            0,
+            1
+          ],
+          "area": 1,
+          "trail_surface": 840,
+          "local_floor": 330,
+          "sprays": 10
+        },
+        {
+          "trail": [
+            1,
+            2
+          ],
+          "area": 1,
+          "trail_surface": 1232,
+          "local_floor": 836,
+          "sprays": 9
+        },
+        {
+          "trail": [
+            1,
+            2
+          ],
+          "area": 2,
+          "trail_surface": 1483,
+          "local_floor": 381,
+          "sprays": 4
+        },
+        {
+          "trail": [
+            1,
+            6
+          ],
+          "area": 1,
+          "trail_surface": 980,
+          "local_floor": 430,
+          "sprays": 1
+        },
+        {
+          "trail": [
+            1,
+            6
+          ],
+          "area": 6,
+          "trail_surface": 1135,
+          "local_floor": 722,
+          "sprays": 18
+        },
+        {
+          "trail": [
+            2,
+            3
+          ],
+          "area": 2,
+          "trail_surface": 1018,
+          "local_floor": 559,
+          "sprays": 20
+        },
+        {
+          "trail": [
+            2,
+            3
+          ],
+          "area": 3,
+          "trail_surface": 1278,
+          "local_floor": 772,
+          "sprays": 13
+        },
+        {
+          "trail": [
+            2,
+            4
+          ],
+          "area": 2,
+          "trail_surface": 1381,
+          "local_floor": 623,
+          "sprays": 15
+        },
+        {
+          "trail": [
+            2,
+            4
+          ],
+          "area": 4,
+          "trail_surface": 1146,
+          "local_floor": 1192,
+          "sprays": 14
+        },
+        {
+          "trail": [
+            2,
+            6
+          ],
+          "area": 2,
+          "trail_surface": 1240,
+          "local_floor": 635,
+          "sprays": 14
+        },
+        {
+          "trail": [
+            2,
+            6
+          ],
+          "area": 6,
+          "trail_surface": 1148,
+          "local_floor": 671,
+          "sprays": 16
+        },
+        {
+          "trail": [
+            3,
+            7
+          ],
+          "area": 3,
+          "trail_surface": 1606,
+          "local_floor": 502,
+          "sprays": 10
+        },
+        {
+          "trail": [
+            3,
+            7
+          ],
+          "area": 7,
+          "trail_surface": 957,
+          "local_floor": 554,
+          "sprays": 18
+        },
+        {
+          "trail": [
+            4,
+            5
+          ],
+          "area": 4,
+          "trail_surface": 1435,
+          "local_floor": 1324,
+          "sprays": 19
+        },
+        {
+          "trail": [
+            4,
+            5
+          ],
+          "area": 5,
+          "trail_surface": 1153,
+          "local_floor": 560,
+          "sprays": 21
+        },
+        {
+          "trail": [
+            4,
+            6
+          ],
+          "area": 4,
+          "trail_surface": 1175,
+          "local_floor": 688,
+          "sprays": 18
+        },
+        {
+          "trail": [
+            4,
+            6
+          ],
+          "area": 6,
+          "trail_surface": 1175,
+          "local_floor": 680,
+          "sprays": 17
+        },
+        {
+          "trail": [
+            4,
+            7
+          ],
+          "area": 4,
+          "trail_surface": 1203,
+          "local_floor": 877,
+          "sprays": 10
+        },
+        {
+          "trail": [
+            4,
+            7
+          ],
+          "area": 7,
+          "trail_surface": 1266,
+          "local_floor": 794,
+          "sprays": 14
+        },
+        {
+          "trail": [
+            5,
+            6
+          ],
+          "area": 5,
+          "trail_surface": 922,
+          "local_floor": 437,
+          "sprays": 13
+        },
+        {
+          "trail": [
+            5,
+            6
+          ],
+          "area": 6,
+          "trail_surface": 1342,
+          "local_floor": 847,
+          "sprays": 21
+        },
+        {
+          "trail": [
+            5,
+            8
+          ],
+          "area": 5,
+          "trail_surface": 955,
+          "local_floor": 643,
+          "sprays": 9
+        },
+        {
+          "trail": [
+            5,
+            8
+          ],
+          "area": 8,
+          "trail_surface": 1066,
+          "local_floor": 842,
+          "sprays": 16
+        },
+        {
+          "trail": [
+            7,
+            8
+          ],
+          "area": 7,
+          "trail_surface": 965,
+          "local_floor": 554,
+          "sprays": 10
+        },
+        {
+          "trail": [
+            7,
+            8
+          ],
+          "area": 8,
+          "trail_surface": 1636,
+          "local_floor": 934,
+          "sprays": 14
+        },
+        {
+          "trail": [
+            8,
+            9
+          ],
+          "area": 8,
+          "trail_surface": 933,
+          "local_floor": 361,
+          "sprays": 9
+        },
+        {
+          "trail": [
+            8,
+            9
+          ],
+          "area": 9,
+          "trail_surface": 1142,
+          "local_floor": 796,
+          "sprays": 11
+        },
+        {
+          "trail": [
+            9,
+            10
+          ],
+          "area": 9,
+          "trail_surface": 1072,
+          "local_floor": 744,
+          "sprays": 15
+        },
+        {
+          "trail": [
+            9,
+            10
+          ],
+          "area": 10,
+          "trail_surface": 1073,
+          "local_floor": 581,
+          "sprays": 7
+        },
+        {
+          "trail": [
+            9,
+            11
+          ],
+          "area": 9,
+          "trail_surface": 1254,
+          "local_floor": 482,
+          "sprays": 13
+        },
+        {
+          "trail": [
+            9,
+            11
+          ],
+          "area": 11,
+          "trail_surface": 1286,
+          "local_floor": 958,
+          "sprays": 12
+        },
+        {
+          "trail": [
+            10,
+            3
+          ],
+          "area": 10,
+          "trail_surface": 1158,
+          "local_floor": 764,
+          "sprays": 17
+        },
+        {
+          "trail": [
+            10,
+            3
+          ],
+          "area": 3,
+          "trail_surface": 1454,
+          "local_floor": 807,
+          "sprays": 16
+        },
+        {
+          "trail": [
+            10,
+            11
+          ],
+          "area": 10,
+          "trail_surface": 960,
+          "local_floor": 473,
+          "sprays": 15
+        },
+        {
+          "trail": [
+            10,
+            11
+          ],
+          "area": 11,
+          "trail_surface": 1171,
+          "local_floor": 616,
+          "sprays": 15
+        }
+      ],
+      "batches": [
+        {
+          "material": "fronds",
+          "vertices": 39267,
+          "triangles": 66503
+        },
+        {
+          "material": "bush",
+          "vertices": 3816,
+          "triangles": 3816
+        },
+        {
+          "material": "fronds",
+          "vertices": 456,
+          "triangles": 740
+        },
+        {
+          "material": "bush",
+          "vertices": 112,
+          "triangles": 112
+        },
+        {
+          "material": "moss",
+          "vertices": 4,
+          "triangles": 2
+        },
+        {
+          "material": "fronds",
+          "vertices": 186,
+          "triangles": 240
+        }
+      ],
+      "camera": {
+        "after": {
+          "poses": 172,
+          "center": 0,
+          "volume": 3,
+          "sweeps": {
+            "normal": {
+              "poses": 40,
+              "center": 0,
+              "center_parts": {},
+              "volume": 0,
+              "volume_parts": {}
+            },
+            "low": {
+              "poses": 20,
+              "center": 0,
+              "center_parts": {},
+              "volume": 0,
+              "volume_parts": {}
+            },
+            "raised_focus": {
+              "poses": 40,
+              "center": 0,
+              "center_parts": {},
+              "volume": 0,
+              "volume_parts": {}
+            },
+            "low_12deg": {
+              "poses": 36,
+              "center": 0,
+              "center_parts": {},
+              "volume": 3,
+              "volume_parts": {
+                "ground_collision": 3,
+                "1/46": 3,
+                "1/63": 3,
+                "1/122": 3
+              }
+            },
+            "low_16deg": {
+              "poses": 36,
+              "center": 0,
+              "center_parts": {},
+              "volume": 0,
+              "volume_parts": {}
+            }
+          }
+        },
+        "low_12deg_contacts": [
+          {
+            "approach": 1,
+            "distance": 600,
+            "eye_above_feet": 60,
+            "parts": [
+              "ground_collision",
+              "1/46",
+              "1/63",
+              "1/122"
+            ],
+            "eye_clearance": 27.1138,
+            "lower_right_clearance": -0.4755
+          },
+          {
+            "approach": 1,
+            "distance": 650,
+            "eye_above_feet": 60,
+            "parts": [
+              "ground_collision",
+              "1/46",
+              "1/63",
+              "1/122"
+            ],
+            "eye_clearance": 21.1587,
+            "lower_right_clearance": -6.4437
+          },
+          {
+            "approach": 1,
+            "distance": 700,
+            "eye_above_feet": 60,
+            "parts": [
+              "ground_collision",
+              "1/46",
+              "1/63",
+              "1/122"
+            ],
+            "eye_clearance": 15.2054,
+            "lower_right_clearance": -9.5043
+          }
+        ],
+        "floor_checked": true,
+        "other_rooms_checked": true,
+        "additional_corner_layers": [],
+        "scope": "Two-sided static intersection of the center segment and 36 x 28 clearance pyramid. No camera response or visible pixels inferred."
+      },
+      "folder": "verdant-stage-sync",
+      "source": "1774afb1f47748f9b8e7828a62ab68012ef856de3e69881da385eb51ecb34e0f",
+      "stage": "57108d9627e601b642f071ff8607e9bbd5c7d0e681a4d2ed2dfcdf10d8ad2bc9",
+      "unmodified": {
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0000303.arc": "a4de07c311f25640f006e9110f96aaf091f4b1383744fc27c2e623a5cf74a083",
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0000723.arc": "f4cd5e4dc1eb3db293e663a4fb243862a14360f1454ee2667cc80b8a83dbe402",
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/quest/q0010106.arc": "c6ba2fd53b9cf26b382a900b6968e0cc06173d17a5d49c7b8508e288da1e39f4",
+        "mods/Connected Frontier/romfs/nativeNX/loc/arc/stage/map_com/m01.arc": "9742d1f57a011b392f408067a20bf93900d66c089894a179b897d2d19e1f56fc"
+      },
+      "deck_triangles": 2524,
+      "entries": 605,
+      "changed": [
+        "stage\\m01n\\m01a01n\\m01a01n",
+        "stage\\m01n\\m01a03n\\m01a03n",
+        "stage\\m01n\\m01a06n\\m01a06n",
+        "stage\\m01n\\m01a07n\\m01a07n",
+        "stage\\m01n\\m01a08n\\m01a08n"
+      ],
+      "measured": {
+        "stage": "57108d9627e601b642f071ff8607e9bbd5c7d0e681a4d2ed2dfcdf10d8ad2bc9",
+        "poses": 26,
+        "blocked": []
+      },
+      "seams": {
+        "scale": 4,
+        "footprint": {
+          "added_opaque_faces": 1116,
+          "overlap_pairs": 0,
+          "worst_above_deck": null
+        },
+        "views": {
+          "SpurRise": {
+            "samples": 186624,
+            "misses": 0,
+            "max_step": 11.352,
+            "contacts": {
+              "398,184": {
+                "mesh": "6/66",
+                "face": 15,
+                "depth": 1813.77
+              },
+              "415,182": {
+                "mesh": "6/66",
+                "face": 34,
+                "depth": 1793.68
+              },
+              "425,183": {
+                "mesh": "6/66",
+                "face": 35,
+                "depth": 1783.48
+              },
+              "429,179": {
+                "mesh": "6/66",
+                "face": 44,
+                "depth": 1768.79
+              },
+              "482,180": {
+                "mesh": "6/66",
+                "face": 85,
+                "depth": 1600.37
+              },
+              "551,170": {
+                "mesh": "6/66",
+                "face": 133,
+                "depth": 1384.31
+              }
+            }
+          },
+          "EastLip": {
+            "samples": 167808,
+            "misses": 0,
+            "max_step": 6.835,
+            "contacts": {
+              "113,232": {
+                "mesh": "6/68",
+                "face": 2,
+                "depth": 1207.29
+              },
+              "132,228": {
+                "mesh": "6/68",
+                "face": 1,
+                "depth": 1227.31
+              },
+              "157,225": {
+                "mesh": "6/68",
+                "face": 22,
+                "depth": 1254.98
+              },
+              "160,225": {
+                "mesh": "6/68",
+                "face": 22,
+                "depth": 1257.26
+              },
+              "260,206": {
+                "mesh": "6/68",
+                "face": 62,
+                "depth": 1341.69
+              },
+              "332,192": {
+                "mesh": "6/68",
+                "face": 92,
+                "depth": 1432.54
+              },
+              "359,190": {
+                "mesh": "6/68",
+                "face": 102,
+                "depth": 1439.59
+              }
+            }
+          },
+          "WestSix": {
+            "samples": 510720,
+            "misses": 0,
+            "max_step": 5.181
+          }
+        }
+      },
+      "sweeps": {
+        "follow": {
+          "poses": 15258,
+          "axis": 3,
+          "solid_axis": 0,
+          "near": 2,
+          "solid_near": 0
+        },
+        "turn": {
+          "poses": 30516,
+          "axis": 13,
+          "solid_axis": 0,
+          "near": 4,
+          "solid_near": 0
+        },
+        "low": {
+          "poses": 15258,
+          "axis": 149,
+          "solid_axis": 12,
+          "near": 82,
+          "solid_near": 3
+        },
+        "recorded": {
+          "poses": 30,
+          "axis": 1,
+          "solid_axis": 0,
+          "near": 0,
+          "solid_near": 0
+        }
+      },
+      "module": {
+        "folder": "verdant-view-sync",
+        "source": "efeefe1c6a61a2a9dbc3fc3d843b2d985aa9b336b44dfd62e2ed02abb457e0fd",
+        "extension": "11d92da182343cd0a0c3aee1dd80373e4ddb48155d2703b3cbd70c8c9b5e3a7a",
+        "dll": "09e29c297eb8eeefb0e8c42a4e4e12fadd5d949f4463b4121aad5383890729c0",
+        "original": "a977fd3765ae44ce824054d38a4caa259c7f927c9a36ac55876de36ac78002c3",
+        "stream": "0adf5c2eaf05a7fd5818b50537ff4fe112d3b063acd016d715e30a330fd07da1"
+      },
+      "boom": {
+        "variant": "sync",
+        "archive_sha256": "57108d9627e601b642f071ff8607e9bbd5c7d0e681a4d2ed2dfcdf10d8ad2bc9",
+        "routes_sha256": "c5927ee5aea98087e59c76e7c82361be2ce923b5fce19ef0701402cfad4f9932",
+        "normal": {
+          "changed": 0,
+          "poses": 45774,
+          "axis": 16,
+          "near": 6,
+          "solid_axis": 0,
+          "solid_near": 0,
+          "solid_poses": 0
+        },
+        "low": {
+          "before": {
+            "poses": 15258,
+            "axis": 149,
+            "near": 82,
+            "solid_axis": 12,
+            "solid_near": 3,
+            "solid_poses": 13
+          },
+          "after": {
+            "poses": 15258,
+            "axis": 135,
+            "near": 79,
+            "solid_axis": 0,
+            "solid_near": 0,
+            "solid_poses": 0
+          },
+          "changed": 140,
+          "remaining": []
+        },
+        "camp": {
+          "changed": 64,
+          "floor_checked": true,
+          "collision_sha256": "9742d1f57a011b392f408067a20bf93900d66c089894a179b897d2d19e1f56fc",
+          "before": {
+            "poses": 172,
+            "center": 0,
+            "volume": 3,
+            "contacts": [
+              {
+                "pose": [
+                  "low_12deg",
+                  1,
+                  600,
+                  -3.822553729274344
+                ],
+                "center": [],
+                "volume": [
+                  "1/46",
+                  "1/63",
+                  "1/122",
+                  "ground_collision"
+                ]
+              },
+              {
+                "pose": [
+                  "low_12deg",
+                  1,
+                  650,
+                  -3.5281233412879502
+                ],
+                "center": [],
+                "volume": [
+                  "1/46",
+                  "1/63",
+                  "1/122",
+                  "ground_collision"
+                ]
+              },
+              {
+                "pose": [
+                  "low_12deg",
+                  1,
+                  700,
+                  -3.275828959798398
+                ],
+                "center": [],
+                "volume": [
+                  "1/46",
+                  "1/63",
+                  "1/122",
+                  "ground_collision"
+                ]
+              }
+            ]
+          },
+          "after": {
+            "poses": 172,
+            "center": 0,
+            "volume": 0,
+            "contacts": []
+          },
+          "method": "Two-sided center segment and 36 by 28 clearance pyramid, independent of the indexed sweep."
+        },
+        "measured": {
+          "VerdantLevel": {
+            "report_sha256": "777624d99f213da217c7535d13e34173e920698a318a3caf51364fdc5300c49b",
+            "same_archive": false,
+            "native": {
+              "poses": 6,
+              "axis": 4,
+              "near": 2,
+              "solid_axis": 4,
+              "solid_near": 2,
+              "solid_poses": 4
+            },
+            "modeled": {
+              "poses": 6,
+              "axis": 0,
+              "near": 0,
+              "solid_axis": 0,
+              "solid_near": 0,
+              "solid_poses": 0
+            },
+            "views": [
+              {
+                "name": "FiveBank",
+                "frame": 1395,
+                "native_boom": 341.099,
+                "modeled_boom": 341.099,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenLip",
+                "frame": 1521,
+                "native_boom": 489.999,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/54",
+                    "face": 32,
+                    "near": false,
+                    "depth": 255.565
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenBank",
+                "frame": 1679,
+                "native_boom": 490.0,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/54",
+                    "face": 32,
+                    "near": true,
+                    "depth": 37.516
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightLeft",
+                "frame": 1879,
+                "native_boom": 490.0,
+                "modeled_boom": 310.0,
+                "native_hits": [
+                  {
+                    "mesh": "8/76",
+                    "face": 172,
+                    "near": true,
+                    "depth": 20.935
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightRight",
+                "frame": 2034,
+                "native_boom": 257.359,
+                "modeled_boom": 257.359,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "DropLip",
+                "frame": 2245,
+                "native_boom": 490.001,
+                "modeled_boom": 185.0,
+                "native_hits": [
+                  {
+                    "mesh": "1/86",
+                    "face": 1791,
+                    "near": false,
+                    "depth": 46.282
+                  }
+                ],
+                "modeled_hits": []
+              }
+            ]
+          },
+          "VerdantZoom": {
+            "report_sha256": "a2fb87badee9f68cb5a64f49e46a61418910b3125a646a018989bfd74e215b71",
+            "same_archive": false,
+            "native": {
+              "poses": 6,
+              "axis": 4,
+              "near": 2,
+              "solid_axis": 4,
+              "solid_near": 2,
+              "solid_poses": 4
+            },
+            "modeled": {
+              "poses": 6,
+              "axis": 0,
+              "near": 0,
+              "solid_axis": 0,
+              "solid_near": 0,
+              "solid_poses": 0
+            },
+            "views": [
+              {
+                "name": "FiveBank",
+                "frame": 1394,
+                "native_boom": 341.23,
+                "modeled_boom": 341.23,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenLip",
+                "frame": 1521,
+                "native_boom": 490.001,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/54",
+                    "face": 32,
+                    "near": false,
+                    "depth": 256.73
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "SevenBank",
+                "frame": 1677,
+                "native_boom": 489.999,
+                "modeled_boom": 183.0,
+                "native_hits": [
+                  {
+                    "mesh": "7/54",
+                    "face": 32,
+                    "near": true,
+                    "depth": 39.775
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightLeft",
+                "frame": 1887,
+                "native_boom": 490.002,
+                "modeled_boom": 310.0,
+                "native_hits": [
+                  {
+                    "mesh": "8/76",
+                    "face": 172,
+                    "near": true,
+                    "depth": 24.557
+                  }
+                ],
+                "modeled_hits": []
+              },
+              {
+                "name": "EightRight",
+                "frame": 2033,
+                "native_boom": 257.595,
+                "modeled_boom": 257.595,
+                "native_hits": [],
+                "modeled_hits": []
+              },
+              {
+                "name": "DropLip",
+                "frame": 2253,
+                "native_boom": 489.999,
+                "modeled_boom": 185.0,
+                "native_hits": [
+                  {
+                    "mesh": "1/86",
+                    "face": 1791,
+                    "near": false,
+                    "depth": 46.292
+                  }
+                ],
+                "modeled_hits": []
+              }
+            ]
+          }
+        },
+        "limits": "Static geometry only. Solid counts use visible front-facing opaque depth-writing layers or uncullable opaque faces. Other counts include backfaces and alpha layers. Lens replay uses recorded native camera vectors and an inferred rendered translation. It assumes the live view passes the gameplay and matrix alignment guards."
+      }
+    }
+  },
+  "launcher": "deb2e71f2a8c1917f06562614b5ca14b12d5dd477ba297aeb685aa0db09add5f"
+}
