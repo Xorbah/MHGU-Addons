@@ -101,6 +101,9 @@ static uint32_t plant_key(float x,float z,unsigned yaw,unsigned area){
 }
 
 static bool power_ok(ShotPower p){
+    // Emergency Release uses the ordinary recovery and never distills.
+    // Keep the existing bounds for every other shot.
+    if(p.motion==95)return p.recovery==32 && p.distill==0;
     return p.motion>=100 && p.motion<=315 && p.distill<=1 &&
         (p.recovery==16||p.recovery==20||p.recovery==22||p.recovery==24||p.recovery==32);
 }

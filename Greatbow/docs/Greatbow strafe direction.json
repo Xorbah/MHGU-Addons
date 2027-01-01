@@ -1,0 +1,1284 @@
+{
+  "build": "1e5e2aadc939b6dc4ce7b4da84fd8a2720b454153b5f6f84fc85fcc249d5f328",
+  "recorder": "1c24d368a636baaabcd2d98e51ba524b25f994ff1b584f327cead14b5c944df5",
+  "revised_recorder": "4fddd53d02edd744f06fc45fba50ea4f57939d90f76411058d18584307056713",
+  "policy": "422601242e8c02a2a08dd3c54d2b8ecfcace395127bc57d534cdf366026ce3d6",
+  "native_contacts": 24,
+  "incident": {
+    "result": "outside_motion",
+    "heading": 55091,
+    "first_tick": 0,
+    "last_tick": 5,
+    "along": 0.0,
+    "opposite": 75.57,
+    "extra_travel": false,
+    "opposite_tick": 5,
+    "max_at_opposite": 32,
+    "shot": 6,
+    "case": "Rathian B",
+    "side": "right",
+    "reaction": {
+      "delay": 0.235,
+      "action": [
+        64,
+        25
+      ]
+    },
+    "lost": 22,
+    "samples": [
+      [
+        0,
+        55091,
+        [
+          1916,
+          -15,
+          2921
+        ]
+      ],
+      [
+        1,
+        55091,
+        [
+          1916,
+          -15,
+          2921
+        ]
+      ],
+      [
+        2,
+        55091,
+        [
+          1916,
+          -15,
+          2921
+        ]
+      ],
+      [
+        3,
+        55091,
+        [
+          1916,
+          -15,
+          2921
+        ]
+      ],
+      [
+        5,
+        55091,
+        [
+          1939,
+          -25,
+          2996
+        ]
+      ]
+    ]
+  },
+  "fixed": {
+    "results": {
+      "confirmed": 9
+    },
+    "conflicts": 0,
+    "switched": 0,
+    "runs": [
+      {
+        "case": "FixedL",
+        "side": "left",
+        "outcome": "third_faint",
+        "plants": 8,
+        "pivoted": 0,
+        "ready": [
+          3.0,
+          3.031,
+          3.015,
+          3.016,
+          3.016,
+          3.0,
+          2.985
+        ],
+        "root_drift": 0.0,
+        "settled_tip": 0.0,
+        "launches": [
+          {
+            "result": "confirmed",
+            "heading": 39688,
+            "first_tick": 0,
+            "last_tick": 20,
+            "along": 256.0,
+            "opposite": 0.0,
+            "extra_travel": false,
+            "opposite_tick": 0,
+            "max_at_opposite": 0,
+            "matching": 85,
+            "conflicting": 0,
+            "shot": 1,
+            "lost": 0,
+            "hit": true
+          },
+          {
+            "result": "confirmed",
+            "heading": 31496,
+            "first_tick": 1,
+            "last_tick": 20,
+            "along": 240.0,
+            "opposite": 0.0,
+            "extra_travel": false,
+            "opposite_tick": 1,
+            "max_at_opposite": 0,
+            "matching": 82,
+            "conflicting": 0,
+            "shot": 2,
+            "lost": 0,
+            "hit": true
+          },
+          {
+            "result": "confirmed",
+            "heading": 23304,
+            "first_tick": 0,
+            "last_tick": 20,
+            "along": 224.0,
+            "opposite": 0.0,
+            "extra_travel": false,
+            "opposite_tick": 0,
+            "max_at_opposite": 0,
+            "matching": 85,
+            "conflicting": 0,
+            "shot": 3,
+            "lost": 0,
+            "hit": true
+          },
+          {
+            "result": "confirmed",
+            "heading": 23304,
+            "first_tick": 0,
+            "last_tick": 20,
+            "along": 240.0,
+            "opposite": 0.0,
+            "extra_travel": false,
+            "opposite_tick": 0,
+            "max_at_opposite": 0,
+            "matching": 73,
+            "conflicting": 0,
+            "shot": 4,
+            "lost": 0,
+            "hit": true
+          },
+          {
+            "result": "confirmed",
+            "heading": 23304,
+            "first_tick": 0,
+            "last_tick": 19,
+            "along": 253.29,
+            "opposite": 0.0,
+            "extra_travel": false,
+            "opposite_tick": 0,
+            "max_at_opposite": 0,
+            "matching": 69,
+            "conflicting": 0,
+            "shot": 5,
+            "lost": 0,
+            "hit": false
+          },
+          {
+            "result": "confirmed",
+            "heading": 15112,
+            "first_tick": 0,
+            "last_tick": 20,
+            "along": 283.49,
+            "opposite": 0.0,
+            "extra_travel": true,
+            "opposite_tick": 0,
+            "max_at_opposite": 0,
+            "matching": 80,
+            "conflicting": 0,
+            "shot": 6,
+            "lost": 0,
+            "hit": true
+          },
+          {
+            "result": "confirmed",
+            "heading": 2187,
+            "first_tick": 0,
+            "last_tick": 20,
+            "along": 240.0,
+            "opposite": 0.0,
+            "extra_travel": false,
+            "opposite_tick": 0,
+            "max_at_opposite": 0,
+            "matching": 85,
+            "conflicting": 0,
+            "shot": 7,
+            "lost": 0,
+            "hit": false
+          }
+        ]
+      },
+      {
+        "case": "FixedR",
+        "side": "right",
+        "outcome": "third_faint",
+        "plants": 2,
+        "pivoted": 0,
+        "ready": [
+          3.015,
+          2.985
+        ],
+        "root_drift": 0.0,
+        "settled_tip": 0.0,
+        "launches": [
+          {
+            "result": "confirmed",
+            "heading": 15112,
+            "first_tick": 0,
+            "last_tick": 19,
+            "along": 240.0,
+            "opposite": 0.0,
+            "extra_travel": false,
+            "opposite_tick": 0,
+            "max_at_opposite": 0,
+            "matching": 80,
+            "conflicting": 0,
+            "shot": 1,
+            "lost": 22,
+            "hit": true
+          },
+          {
+            "result": "confirmed",
+            "heading": 39858,
+            "first_tick": 1,
+            "last_tick": 7,
+            "along": 64.0,
+            "opposite": 0.0,
+            "extra_travel": false,
+            "opposite_tick": 1,
+            "max_at_opposite": 0,
+            "matching": 25,
+            "conflicting": 0,
+            "shot": 2,
+            "lost": 25,
+            "hit": true
+          }
+        ]
+      }
+    ]
+  },
+  "pivot": {
+    "results": {
+      "confirmed": 9,
+      "short": 2,
+      "opposite": 1
+    },
+    "conflicts": 2,
+    "switched": 7,
+    "runs": [
+      {
+        "case": "PivotL",
+        "side": "left",
+        "outcome": "third_faint",
+        "plants": 5,
+        "pivoted": 5,
+        "ready": [
+          3.391,
+          3.031,
+          3.031,
+          3.016,
+          2.984
+        ],
+        "root_drift": 0.0,
+        "settled_tip": 0.0,
+        "launches": [
+          {
+            "result": "confirmed",
+            "heading": 6069,
+            "first_tick": 2,
+            "last_tick": 19,
+            "along": 240.0,
+            "opposite": 0.0,
+            "extra_travel": false,
+            "opposite_tick": 2,
+            "max_at_opposite": 0,
+            "matching": 44,
+            "conflicting": 0,
+            "shot": 1,
+            "lost": 0,
+            "hit": true,
+            "last_pivot": {
+              "command": "STICK_LEFT 7",
+              "before_release": 0.531,
+              "switched": false
+            }
+          },
+          {
+            "result": "confirmed",
+            "heading": 50301,
+            "first_tick": 1,
+            "last_tick": 20,
+            "along": 240.0,
+            "opposite": 0.0,
+            "extra_travel": false,
+            "opposite_tick": 1,
+            "max_at_opposite": 0,
+            "matching": 79,
+            "conflicting": 0,
+            "shot": 2,
+            "lost": 0,
+            "hit": true,
+            "last_pivot": {
+              "command": "STICK_LEFT 10",
+              "before_release": 0.14,
+              "switched": false
+            }
+          },
+          {
+            "result": "confirmed",
+            "heading": 54545,
+            "first_tick": 0,
+            "last_tick": 20,
+            "along": 224.0,
+            "opposite": 16.0,
+            "extra_travel": false,
+            "opposite_tick": 4,
+            "max_at_opposite": 16,
+            "matching": 32,
+            "conflicting": 2,
+            "tick_angle_strength_travel": [
+              [
+                0,
+                0,
+                0,
+                0.0
+              ],
+              [
+                1,
+                0,
+                127,
+                0.0
+              ],
+              [
+                2,
+                0,
+                127,
+                0.0
+              ],
+              [
+                3,
+                0,
+                127,
+                0.0
+              ],
+              [
+                4,
+                32768,
+                127,
+                -16.0
+              ],
+              [
+                5,
+                32768,
+                127,
+                0.0
+              ],
+              [
+                6,
+                32768,
+                127,
+                16.0
+              ],
+              [
+                7,
+                32768,
+                127,
+                32.0
+              ],
+              [
+                8,
+                32768,
+                127,
+                48.0
+              ],
+              [
+                9,
+                32768,
+                127,
+                64.0
+              ],
+              [
+                10,
+                32768,
+                127,
+                80.0
+              ],
+              [
+                11,
+                32768,
+                127,
+                96.0
+              ],
+              [
+                12,
+                32768,
+                127,
+                112.0
+              ],
+              [
+                13,
+                32768,
+                127,
+                128.0
+              ],
+              [
+                14,
+                32768,
+                127,
+                144.0
+              ],
+              [
+                15,
+                32768,
+                127,
+                160.0
+              ],
+              [
+                16,
+                32768,
+                127,
+                176.0
+              ],
+              [
+                17,
+                32768,
+                127,
+                192.0
+              ],
+              [
+                18,
+                32768,
+                127,
+                208.0
+              ],
+              [
+                19,
+                0,
+                0,
+                224.0
+              ],
+              [
+                20,
+                0,
+                0,
+                224.0
+              ]
+            ],
+            "shot": 3,
+            "lost": 0,
+            "hit": false,
+            "launch_frame": 19068,
+            "axis_commands": [
+              [
+                0,
+                "STICK_RIGHT 10"
+              ],
+              [
+                6,
+                "STICK_LEFT 9"
+              ],
+              [
+                11,
+                "STICK_LEFT 9"
+              ]
+            ],
+            "last_pivot": {
+              "command": "STICK_RIGHT 10",
+              "before_release": 0.156,
+              "switched": true
+            }
+          },
+          {
+            "result": "confirmed",
+            "heading": 28218,
+            "first_tick": 0,
+            "last_tick": 20,
+            "along": 240.0,
+            "opposite": 0.0,
+            "extra_travel": false,
+            "opposite_tick": 0,
+            "max_at_opposite": 0,
+            "matching": 63,
+            "conflicting": 0,
+            "shot": 4,
+            "lost": 0,
+            "hit": true,
+            "last_pivot": {
+              "command": "STICK_LEFT 9",
+              "before_release": 1.891,
+              "switched": false
+            }
+          },
+          {
+            "result": "short",
+            "heading": 5175,
+            "first_tick": 1,
+            "last_tick": 1,
+            "along": 0.0,
+            "opposite": 0.0,
+            "extra_travel": false,
+            "opposite_tick": 1,
+            "max_at_opposite": 0,
+            "matching": 0,
+            "conflicting": 0,
+            "shot": 5,
+            "lost": 22,
+            "hit": true,
+            "reaction": {
+              "delay": 0.047,
+              "action": [
+                64,
+                25
+              ]
+            },
+            "last_pivot": {
+              "command": "STICK_LEFT 8",
+              "before_release": 1.406,
+              "switched": false
+            }
+          }
+        ]
+      },
+      {
+        "case": "PivotR",
+        "side": "right",
+        "outcome": "third_faint",
+        "plants": 8,
+        "pivoted": 8,
+        "ready": [
+          3.015,
+          3.047,
+          2.985,
+          3.046,
+          3.0,
+          3.016,
+          3.015
+        ],
+        "root_drift": 0.0,
+        "settled_tip": 0.0,
+        "launches": [
+          {
+            "result": "confirmed",
+            "heading": 14442,
+            "first_tick": 1,
+            "last_tick": 20,
+            "along": 240.0,
+            "opposite": 0.0,
+            "extra_travel": false,
+            "opposite_tick": 1,
+            "max_at_opposite": 0,
+            "matching": 64,
+            "conflicting": 0,
+            "shot": 1,
+            "lost": 0,
+            "hit": false,
+            "last_pivot": {
+              "command": "STICK_LEFT 10",
+              "before_release": 0.218,
+              "switched": true
+            }
+          },
+          {
+            "result": "confirmed",
+            "heading": 19895,
+            "first_tick": 5,
+            "last_tick": 17,
+            "along": 160.0,
+            "opposite": 0.0,
+            "extra_travel": false,
+            "opposite_tick": 5,
+            "max_at_opposite": 0,
+            "matching": 35,
+            "conflicting": 0,
+            "shot": 2,
+            "lost": 12,
+            "hit": false,
+            "last_pivot": {
+              "command": "STICK_LEFT 10",
+              "before_release": 0.265,
+              "switched": true
+            }
+          },
+          {
+            "result": "confirmed",
+            "heading": 50707,
+            "first_tick": 0,
+            "last_tick": 19,
+            "along": 256.0,
+            "opposite": 0.0,
+            "extra_travel": false,
+            "opposite_tick": 0,
+            "max_at_opposite": 0,
+            "matching": 25,
+            "conflicting": 0,
+            "shot": 3,
+            "lost": 0,
+            "hit": false,
+            "last_pivot": {
+              "command": "STICK_LEFT 10",
+              "before_release": 0.218,
+              "switched": true
+            }
+          },
+          {
+            "result": "opposite",
+            "heading": 19611,
+            "first_tick": 0,
+            "last_tick": 18,
+            "along": 112.0,
+            "opposite": 64.0,
+            "extra_travel": false,
+            "opposite_tick": 7,
+            "max_at_opposite": 64,
+            "matching": 26,
+            "conflicting": 5,
+            "tick_angle_strength_travel": [
+              [
+                0,
+                0,
+                0,
+                0.0
+              ],
+              [
+                1,
+                32768,
+                127,
+                0.0
+              ],
+              [
+                3,
+                32768,
+                127,
+                0.0
+              ],
+              [
+                5,
+                32768,
+                127,
+                -32.0
+              ],
+              [
+                6,
+                32768,
+                127,
+                -48.0
+              ],
+              [
+                7,
+                0,
+                127,
+                -64.0
+              ],
+              [
+                8,
+                0,
+                127,
+                -48.0
+              ],
+              [
+                9,
+                0,
+                127,
+                -32.0
+              ],
+              [
+                10,
+                0,
+                127,
+                -16.0
+              ],
+              [
+                11,
+                0,
+                127,
+                0.0
+              ],
+              [
+                13,
+                0,
+                127,
+                32.0
+              ],
+              [
+                16,
+                0,
+                127,
+                80.0
+              ],
+              [
+                17,
+                0,
+                127,
+                96.0
+              ],
+              [
+                18,
+                0,
+                127,
+                112.0
+              ]
+            ],
+            "shot": 4,
+            "lost": 0,
+            "hit": false,
+            "launch_frame": 16553,
+            "axis_commands": [
+              [
+                0,
+                "STICK_LEFT 10"
+              ],
+              [
+                0,
+                "STICK_LEFT 10"
+              ],
+              [
+                4,
+                "STICK_RIGHT 9"
+              ],
+              [
+                7,
+                "STICK_RIGHT 9"
+              ],
+              [
+                9,
+                "STICK_RIGHT 9"
+              ]
+            ],
+            "last_pivot": {
+              "command": "STICK_LEFT 10",
+              "before_release": 0.343,
+              "switched": true
+            }
+          },
+          {
+            "result": "confirmed",
+            "heading": 22412,
+            "first_tick": 0,
+            "last_tick": 19,
+            "along": 256.0,
+            "opposite": 0.0,
+            "extra_travel": false,
+            "opposite_tick": 0,
+            "max_at_opposite": 0,
+            "matching": 50,
+            "conflicting": 0,
+            "shot": 5,
+            "lost": 0,
+            "hit": false,
+            "last_pivot": {
+              "command": "STICK_RIGHT 10",
+              "before_release": 0.625,
+              "switched": false
+            }
+          },
+          {
+            "result": "confirmed",
+            "heading": 20164,
+            "first_tick": 0,
+            "last_tick": 20,
+            "along": 240.0,
+            "opposite": 0.0,
+            "extra_travel": false,
+            "opposite_tick": 0,
+            "max_at_opposite": 0,
+            "matching": 89,
+            "conflicting": 0,
+            "shot": 6,
+            "lost": 0,
+            "hit": true,
+            "last_pivot": {
+              "command": "STICK_LEFT 10",
+              "before_release": 1.875,
+              "switched": true
+            }
+          },
+          {
+            "result": "short",
+            "heading": 19481,
+            "first_tick": 0,
+            "last_tick": 1,
+            "along": 0.0,
+            "opposite": 0.0,
+            "extra_travel": false,
+            "opposite_tick": 0,
+            "max_at_opposite": 0,
+            "matching": 0,
+            "conflicting": 0,
+            "shot": 7,
+            "lost": 22,
+            "hit": true,
+            "reaction": {
+              "delay": 0.031,
+              "action": [
+                64,
+                25
+              ]
+            },
+            "last_pivot": {
+              "command": "STICK_LEFT 10",
+              "before_release": 2.141,
+              "switched": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "revised": {
+    "results": {
+      "confirmed": 8,
+      "outside_motion": 1,
+      "no_request": 1,
+      "short": 1
+    },
+    "conflicts": 0,
+    "switched": 7,
+    "runs": [
+      {
+        "case": "PivotL",
+        "side": "left",
+        "outcome": "third_faint",
+        "plants": 5,
+        "pivoted": 5,
+        "ready": [
+          3.031,
+          3.0,
+          2.89,
+          3.016
+        ],
+        "root_drift": 0.0,
+        "settled_tip": 0.0,
+        "launches": [
+          {
+            "result": "confirmed",
+            "heading": 30155,
+            "first_tick": 0,
+            "last_tick": 19,
+            "along": 80.0,
+            "opposite": 0.0,
+            "extra_travel": false,
+            "opposite_tick": 0,
+            "max_at_opposite": 0,
+            "matching": 3,
+            "conflicting": 0,
+            "shot": 1,
+            "lost": 0,
+            "hit": true,
+            "last_pivot": {
+              "command": "STICK_LEFT 8",
+              "before_release": 1.266,
+              "switched": false
+            }
+          },
+          {
+            "result": "confirmed",
+            "heading": 27337,
+            "first_tick": 0,
+            "last_tick": 20,
+            "along": 256.76,
+            "opposite": 0.0,
+            "extra_travel": false,
+            "opposite_tick": 0,
+            "max_at_opposite": 0,
+            "matching": 47,
+            "conflicting": 0,
+            "shot": 2,
+            "lost": 0,
+            "hit": true,
+            "last_pivot": {
+              "command": "STICK_RIGHT 3",
+              "before_release": 0.11,
+              "switched": true
+            }
+          },
+          {
+            "result": "outside_motion",
+            "heading": 36110,
+            "first_tick": 1,
+            "last_tick": 20,
+            "along": 44.27,
+            "opposite": 111.93,
+            "extra_travel": false,
+            "opposite_tick": 9,
+            "max_at_opposite": 96,
+            "matching": 49,
+            "conflicting": 0,
+            "tick_angle_strength_travel": [
+              [
+                1,
+                0,
+                0,
+                0.0
+              ],
+              [
+                2,
+                0,
+                0,
+                -10.28
+              ],
+              [
+                2,
+                0,
+                0,
+                -31.67
+              ],
+              [
+                3,
+                0,
+                0,
+                -55.24
+              ],
+              [
+                3,
+                0,
+                0,
+                -71.41
+              ],
+              [
+                4,
+                32768,
+                127,
+                -71.41
+              ],
+              [
+                4,
+                32768,
+                127,
+                -80.09
+              ],
+              [
+                4,
+                32768,
+                127,
+                -86.35
+              ],
+              [
+                5,
+                32768,
+                127,
+                -94.97
+              ],
+              [
+                6,
+                32768,
+                127,
+                -97.53
+              ],
+              [
+                6,
+                32768,
+                127,
+                -102.28
+              ],
+              [
+                7,
+                32768,
+                127,
+                -101.85
+              ],
+              [
+                8,
+                32768,
+                127,
+                -97.17
+              ],
+              [
+                9,
+                32768,
+                127,
+                -101.18
+              ],
+              [
+                9,
+                32768,
+                127,
+                -111.93
+              ],
+              [
+                10,
+                32768,
+                127,
+                -108.22
+              ],
+              [
+                11,
+                32768,
+                127,
+                -92.22
+              ],
+              [
+                12,
+                32768,
+                127,
+                -75.75
+              ],
+              [
+                12,
+                32768,
+                127,
+                -67.73
+              ],
+              [
+                13,
+                32768,
+                127,
+                -51.73
+              ],
+              [
+                14,
+                32768,
+                127,
+                -35.73
+              ],
+              [
+                15,
+                32768,
+                127,
+                -19.73
+              ],
+              [
+                16,
+                32768,
+                127,
+                -3.73
+              ],
+              [
+                17,
+                32768,
+                127,
+                12.27
+              ],
+              [
+                18,
+                32768,
+                127,
+                28.27
+              ],
+              [
+                19,
+                32768,
+                127,
+                44.27
+              ],
+              [
+                19,
+                0,
+                0,
+                44.27
+              ],
+              [
+                20,
+                0,
+                0,
+                44.27
+              ]
+            ],
+            "shot": 3,
+            "lost": 0,
+            "hit": true,
+            "last_pivot": {
+              "command": "STICK_RIGHT 10",
+              "before_release": 1.156,
+              "switched": true
+            }
+          },
+          {
+            "result": "confirmed",
+            "heading": 37061,
+            "first_tick": 1,
+            "last_tick": 20,
+            "along": 240.0,
+            "opposite": 0.0,
+            "extra_travel": false,
+            "opposite_tick": 1,
+            "max_at_opposite": 0,
+            "matching": 39,
+            "conflicting": 0,
+            "shot": 4,
+            "lost": 2,
+            "hit": true,
+            "last_pivot": {
+              "command": "STICK_RIGHT 10",
+              "before_release": 0.938,
+              "switched": true
+            }
+          }
+        ]
+      },
+      {
+        "case": "PivotR",
+        "side": "right",
+        "outcome": "third_faint",
+        "plants": 7,
+        "pivoted": 7,
+        "ready": [
+          3.015,
+          3.031,
+          3.0,
+          3.015,
+          2.985,
+          3.016,
+          3.0
+        ],
+        "root_drift": 0.0,
+        "settled_tip": 0.0,
+        "launches": [
+          {
+            "result": "confirmed",
+            "heading": 11374,
+            "first_tick": 0,
+            "last_tick": 19,
+            "along": 256.0,
+            "opposite": 0.0,
+            "extra_travel": false,
+            "opposite_tick": 0,
+            "max_at_opposite": 0,
+            "matching": 51,
+            "conflicting": 0,
+            "shot": 1,
+            "lost": 0,
+            "hit": false,
+            "last_pivot": {
+              "command": "STICK_LEFT 3",
+              "before_release": 0.172,
+              "switched": true
+            }
+          },
+          {
+            "result": "no_request",
+            "matching": 0,
+            "conflicting": 0,
+            "shot": 2,
+            "lost": 0,
+            "hit": true,
+            "initial_action": [
+              128,
+              0
+            ],
+            "last_pivot": {
+              "command": "STICK_LEFT 9",
+              "before_release": 0.656,
+              "switched": true
+            }
+          },
+          {
+            "result": "confirmed",
+            "heading": 13403,
+            "first_tick": 0,
+            "last_tick": 20,
+            "along": 240.0,
+            "opposite": 0.0,
+            "extra_travel": false,
+            "opposite_tick": 0,
+            "max_at_opposite": 0,
+            "matching": 71,
+            "conflicting": 0,
+            "shot": 3,
+            "lost": 0,
+            "hit": true,
+            "last_pivot": {
+              "command": "STICK_RIGHT 3",
+              "before_release": 0.156,
+              "switched": false
+            }
+          },
+          {
+            "result": "confirmed",
+            "heading": 3746,
+            "first_tick": 0,
+            "last_tick": 20,
+            "along": 256.0,
+            "opposite": 0.0,
+            "extra_travel": false,
+            "opposite_tick": 0,
+            "max_at_opposite": 0,
+            "matching": 28,
+            "conflicting": 0,
+            "shot": 4,
+            "lost": 0,
+            "hit": true,
+            "last_pivot": {
+              "command": "STICK_LEFT 10",
+              "before_release": 1.875,
+              "switched": true
+            }
+          },
+          {
+            "result": "confirmed",
+            "heading": 59708,
+            "first_tick": 0,
+            "last_tick": 20,
+            "along": 256.0,
+            "opposite": 0.0,
+            "extra_travel": false,
+            "opposite_tick": 0,
+            "max_at_opposite": 0,
+            "matching": 55,
+            "conflicting": 0,
+            "shot": 5,
+            "lost": 0,
+            "hit": true,
+            "last_pivot": {
+              "command": "STICK_RIGHT 10",
+              "before_release": 1.766,
+              "switched": false
+            }
+          },
+          {
+            "result": "confirmed",
+            "heading": 62981,
+            "first_tick": 0,
+            "last_tick": 20,
+            "along": 256.0,
+            "opposite": 0.0,
+            "extra_travel": false,
+            "opposite_tick": 0,
+            "max_at_opposite": 0,
+            "matching": 56,
+            "conflicting": 0,
+            "shot": 6,
+            "lost": 0,
+            "hit": true,
+            "last_pivot": {
+              "command": "STICK_RIGHT 10",
+              "before_release": 0.734,
+              "switched": false
+            }
+          },
+          {
+            "result": "short",
+            "heading": 44798,
+            "first_tick": 0,
+            "last_tick": 2,
+            "along": 0.0,
+            "opposite": 0.0,
+            "extra_travel": false,
+            "opposite_tick": 0,
+            "max_at_opposite": 0,
+            "matching": 0,
+            "conflicting": 0,
+            "shot": 7,
+            "lost": 15,
+            "hit": true,
+            "reaction": {
+              "delay": 0.109,
+              "action": [
+                64,
+                2
+              ]
+            },
+            "last_pivot": {
+              "command": "STICK_LEFT 8",
+              "before_release": 1.875,
+              "switched": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

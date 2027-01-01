@@ -15,7 +15,7 @@
         "drinks": 5,
         "starts": 29,
         "releases": 22,
-        "hits": 9,
+        "hits": 10,
         "art_starts": 1,
         "art_releases": 1,
         "art_contacts": 0,
@@ -68,7 +68,7 @@
         "drinks": 12,
         "starts": 15,
         "releases": 8,
-        "hits": 2,
+        "hits": 3,
         "art_starts": 0,
         "art_releases": 0,
         "art_contacts": 0,
@@ -519,7 +519,7 @@
         "drinks": 16,
         "starts": 45,
         "releases": 30,
-        "hits": 11,
+        "hits": 12,
         "art_starts": 1,
         "art_releases": 1,
         "art_contacts": 0,
@@ -575,7 +575,7 @@
         "drinks": 14,
         "starts": 29,
         "releases": 14,
-        "hits": 5,
+        "hits": 6,
         "art_starts": 0,
         "art_releases": 0,
         "art_contacts": 0,
@@ -1394,6 +1394,19 @@
         "prepared": "5430220e7a5d96ed9a0765cf044d50a5b50eed07e421bbf352228ee60557d802",
         "field": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4"
       },
+      "contacts_by_release": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "immediate": 3,
       "motions": {
         "180": 6,
         "185": 3,
@@ -1597,6 +1610,12 @@
         "prepared": "5430220e7a5d96ed9a0765cf044d50a5b50eed07e421bbf352228ee60557d802",
         "field": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4"
       },
+      "contacts_by_release": [
+        0,
+        0,
+        1
+      ],
+      "immediate": 0,
       "motions": {
         "180": 3
       },
@@ -1668,9 +1687,9 @@
         "empty_tail": 0,
         "depleted_at": null,
         "nonpreferred_first_stack": 0,
-        "hit_releases": 0,
-        "contacts": 0,
-        "unmatched": 1,
+        "hit_releases": 1,
+        "contacts": 1,
+        "unmatched": 0,
         "sampled_slots": {
           "0": 2
         },
@@ -1778,6 +1797,11 @@
         "prepared": "5430220e7a5d96ed9a0765cf044d50a5b50eed07e421bbf352228ee60557d802",
         "field": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4"
       },
+      "contacts_by_release": [
+        1,
+        0
+      ],
+      "immediate": 1,
       "motions": {
         "165": 2
       },
@@ -1956,6 +1980,10 @@
         "prepared": "5430220e7a5d96ed9a0765cf044d50a5b50eed07e421bbf352228ee60557d802",
         "field": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4"
       },
+      "contacts_by_release": [
+        1
+      ],
+      "immediate": 0,
       "motions": {
         "175": 1
       },
@@ -2559,6 +2587,17 @@
         "prepared": "5430220e7a5d96ed9a0765cf044d50a5b50eed07e421bbf352228ee60557d802",
         "field": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4"
       },
+      "contacts_by_release": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        5
+      ],
+      "immediate": 0,
       "motions": {
         "132": 2,
         "180": 4,
@@ -2726,6 +2765,12 @@
         "prepared": "5430220e7a5d96ed9a0765cf044d50a5b50eed07e421bbf352228ee60557d802",
         "field": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4"
       },
+      "contacts_by_release": [
+        0,
+        0,
+        0
+      ],
+      "immediate": 0,
       "motions": {
         "180": 3
       },
@@ -3085,6 +3130,13 @@
         "prepared": "5430220e7a5d96ed9a0765cf044d50a5b50eed07e421bbf352228ee60557d802",
         "field": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4"
       },
+      "contacts_by_release": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "immediate": 0,
       "motions": {
         "180": 4
       },
@@ -3351,6 +3403,10 @@
         "prepared": "5430220e7a5d96ed9a0765cf044d50a5b50eed07e421bbf352228ee60557d802",
         "field": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4"
       },
+      "contacts_by_release": [
+        0
+      ],
+      "immediate": 0,
       "motions": {
         "185": 1
       },
@@ -3628,6 +3684,12 @@
         "prepared": "5430220e7a5d96ed9a0765cf044d50a5b50eed07e421bbf352228ee60557d802",
         "field": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4"
       },
+      "contacts_by_release": [
+        0,
+        0,
+        1
+      ],
+      "immediate": 0,
       "motions": {
         "175": 3
       },
@@ -3814,6 +3876,12 @@
         "prepared": "5430220e7a5d96ed9a0765cf044d50a5b50eed07e421bbf352228ee60557d802",
         "field": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4"
       },
+      "contacts_by_release": [
+        0,
+        0,
+        1
+      ],
+      "immediate": 0,
       "motions": {
         "190": 2,
         "180": 1
@@ -3971,9 +4039,9 @@
         "empty_tail": 0,
         "depleted_at": null,
         "nonpreferred_first_stack": 0,
-        "hit_releases": 4,
-        "contacts": 4,
-        "unmatched": 1,
+        "hit_releases": 5,
+        "contacts": 5,
+        "unmatched": 0,
         "sampled_slots": {
           "0": 9
         },
@@ -4087,6 +4155,18 @@
         "prepared": "5430220e7a5d96ed9a0765cf044d50a5b50eed07e421bbf352228ee60557d802",
         "field": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4"
       },
+      "contacts_by_release": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "immediate": 1,
       "motions": {
         "185": 9
       },
@@ -4392,6 +4472,14 @@
         "prepared": "5430220e7a5d96ed9a0765cf044d50a5b50eed07e421bbf352228ee60557d802",
         "field": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4"
       },
+      "contacts_by_release": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "immediate": 1,
       "motions": {
         "175": 5
       },
@@ -4767,6 +4855,14 @@
         "prepared": "5430220e7a5d96ed9a0765cf044d50a5b50eed07e421bbf352228ee60557d802",
         "field": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4"
       },
+      "contacts_by_release": [
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "immediate": 0,
       "motions": {
         "190": 3,
         "180": 1,
@@ -4935,6 +5031,10 @@
         "prepared": "5430220e7a5d96ed9a0765cf044d50a5b50eed07e421bbf352228ee60557d802",
         "field": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4"
       },
+      "contacts_by_release": [
+        1
+      ],
+      "immediate": 0,
       "motions": {
         "180": 1
       },
@@ -5098,6 +5198,12 @@
         "prepared": "5430220e7a5d96ed9a0765cf044d50a5b50eed07e421bbf352228ee60557d802",
         "field": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4"
       },
+      "contacts_by_release": [
+        0,
+        0,
+        1
+      ],
+      "immediate": 0,
       "motions": {
         "185": 2,
         "180": 1
@@ -5283,6 +5389,13 @@
         "prepared": "5430220e7a5d96ed9a0765cf044d50a5b50eed07e421bbf352228ee60557d802",
         "field": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4"
       },
+      "contacts_by_release": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "immediate": 0,
       "motions": {
         "185": 4
       },
@@ -5466,6 +5579,10 @@
         "prepared": "5430220e7a5d96ed9a0765cf044d50a5b50eed07e421bbf352228ee60557d802",
         "field": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4"
       },
+      "contacts_by_release": [
+        0
+      ],
+      "immediate": 0,
       "motions": {
         "175": 1
       },
@@ -5643,6 +5760,11 @@
         "prepared": "5430220e7a5d96ed9a0765cf044d50a5b50eed07e421bbf352228ee60557d802",
         "field": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4"
       },
+      "contacts_by_release": [
+        1,
+        0
+      ],
+      "immediate": 0,
       "motions": {
         "175": 2
       },
@@ -6232,6 +6354,12 @@
         "prepared": "5430220e7a5d96ed9a0765cf044d50a5b50eed07e421bbf352228ee60557d802",
         "field": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4"
       },
+      "contacts_by_release": [
+        0,
+        0,
+        0
+      ],
+      "immediate": 0,
       "motions": {
         "185": 1,
         "180": 2
@@ -6405,6 +6533,11 @@
         "prepared": "5430220e7a5d96ed9a0765cf044d50a5b50eed07e421bbf352228ee60557d802",
         "field": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4"
       },
+      "contacts_by_release": [
+        0,
+        1
+      ],
+      "immediate": 0,
       "motions": {
         "190": 1,
         "180": 1
@@ -6459,7 +6592,7 @@
         "empty_tail": 0,
         "depleted_at": null,
         "nonpreferred_first_stack": 0,
-        "hit_releases": 3,
+        "hit_releases": 4,
         "contacts": 4,
         "unmatched": 0,
         "sampled_slots": {
@@ -6574,6 +6707,15 @@
         "prepared": "5430220e7a5d96ed9a0765cf044d50a5b50eed07e421bbf352228ee60557d802",
         "field": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4"
       },
+      "contacts_by_release": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "immediate": 1,
       "motions": {
         "132": 1,
         "189": 1,
@@ -6750,6 +6892,10 @@
         "prepared": "5430220e7a5d96ed9a0765cf044d50a5b50eed07e421bbf352228ee60557d802",
         "field": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4"
       },
+      "contacts_by_release": [
+        1
+      ],
+      "immediate": 0,
       "motions": {
         "165": 1
       },

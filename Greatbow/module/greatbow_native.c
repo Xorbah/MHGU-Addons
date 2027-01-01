@@ -153,7 +153,8 @@ int ff_greatbow_row(uint32_t *regs, int level) {
         row[9]=1+upgraded;
         unsigned rank=upgraded ? gb_upgrade_index(id,1+upgraded) : 0;
         *(uint16_t *)(row+10)=upgraded ? improved[rank].raw : bows[id-1].raw;
-        row[13]=bows[id-1].affinity;
+        /* GU reads this signed byte for both equipment display and crit rolls. */
+        row[13]=bows[id-1].affinity+GB_AFFINITY_BONUS;
         *(uint16_t *)(row+14)=upgraded ? improved[rank].power : bows[id-1].power;
         if (id==GB_HERMITAUR) row[12]=10*(1+upgraded);
         id=gb_family(id);

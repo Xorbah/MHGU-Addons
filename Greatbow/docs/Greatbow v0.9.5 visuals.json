@@ -1,0 +1,95 @@
+{
+  "profile": "polish95",
+  "baseline": "final90",
+  "native_sha256": "08740a8fc803454c0e41d748f5e4bc13dd5656bcdd36461c6189e01856f1a04d",
+  "feedback_sha256": "52959295c4ef4844a080d07ac76b8a76fc2dc11b767e042c50758998b730775d",
+  "native_checks": 111,
+  "baseline_checks": 109,
+  "matched_contacts_per_layout": [
+    24,
+    24
+  ],
+  "quest": 807,
+  "location": "base camp",
+  "style": "Guild",
+  "shots": [
+    {
+      "input_frames": 112,
+      "strafe": "left",
+      "sample_count": 424,
+      "motion": 95,
+      "root_drift": 0.0,
+      "max_tip_offset": 0.00017,
+      "lowest_tip_from_boot_plane": -4e-05,
+      "end_tip_from_boot_plane": 5.43287,
+      "recovery_displacement": 348.76398,
+      "release": "emergency",
+      "held_ready_observed": false
+    },
+    {
+      "input_frames": 202,
+      "strafe": "right",
+      "sample_count": 585,
+      "motion": 190,
+      "root_drift": 0.0,
+      "max_tip_offset": 0.00017,
+      "lowest_tip_from_boot_plane": -3e-05,
+      "end_tip_from_boot_plane": 7.02386,
+      "recovery_displacement": 383.99894,
+      "release": "full",
+      "held_ready_observed": true
+    },
+    {
+      "input_frames": 186,
+      "strafe": "left",
+      "sample_count": 550,
+      "motion": 195,
+      "root_drift": 0.0,
+      "max_tip_offset": 0.00017,
+      "lowest_tip_from_boot_plane": -0.0,
+      "end_tip_from_boot_plane": 7.0239,
+      "recovery_displacement": 356.69054,
+      "release": "precision",
+      "held_ready_observed": true
+    },
+    {
+      "input_frames": 64,
+      "strafe": "right",
+      "sample_count": 591,
+      "motion": 190,
+      "root_drift": 0.0,
+      "max_tip_offset": 0.00017,
+      "lowest_tip_from_boot_plane": -4e-05,
+      "end_tip_from_boot_plane": 5.43267,
+      "recovery_displacement": 383.99862,
+      "release": "queued full",
+      "held_ready_observed": false
+    }
+  ],
+  "idle_clearance": [
+    5.39099,
+    5.40212,
+    5.40211,
+    5.39096
+  ],
+  "hud_log": [
+    "[greatbow-hud] PLANT BRACE phase=1 tick=0 left=0.0 queued=0",
+    "[greatbow-hud] HUD pipeline 0",
+    "[greatbow-hud] DRAW BRACE phase=2 tick=0 left=0.0 queued=0",
+    "[greatbow-hud] EARLY BRACE phase=2 tick=39 left=0.0 queued=0",
+    "[greatbow-hud] PLANT BRACE phase=1 tick=0 left=0.0 queued=0",
+    "[greatbow-hud] DRAW BRACE phase=2 tick=0 left=0.0 queued=0",
+    "[greatbow-hud] EARLY BRACE phase=2 tick=39 left=0.0 queued=0",
+    "[greatbow-hud] EARLY BRACE phase=2 tick=66 left=0.0 queued=0",
+    "[greatbow-hud] FULL BRACE phase=3 tick=0 left=0.0 queued=0",
+    "[greatbow-hud] PLANT BRACE phase=1 tick=0 left=0.0 queued=0",
+    "[greatbow-hud] DRAW BRACE phase=2 tick=0 left=0.0 queued=0",
+    "[greatbow-hud] EARLY BRACE phase=2 tick=39 left=0.0 queued=0",
+    "[greatbow-hud] EARLY BRACE phase=2 tick=66 left=0.0 queued=0",
+    "[greatbow-hud] FULL BRACE phase=3 tick=0 left=0.0 queued=0",
+    "[greatbow-hud] PLANT BRACE phase=1 tick=0 left=0.0 queued=0",
+    "[greatbow-hud] DRAW BRACE phase=2 tick=0 left=0.0 queued=0",
+    "[greatbow-hud] QUEUED BRACE phase=2 tick=66 left=0.0 queued=1"
+  ],
+  "units": "Game coordinates. Recovery displacement is net travel with terrain collision, not a strafe distance setting."
+}

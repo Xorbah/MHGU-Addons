@@ -42,13 +42,13 @@ def interruptions(rows):
     return results
 
 
-def guard_events(rows):
+def guard_events(rows, *, counter=28, contacts=None):
     # Count only a release on the same plant. A later successful shot
     # cannot retroactively redeem an interrupted or abandoned draw.
     events = {}
     for a, b in zip(rows, rows[1:]):
         draw = b[4][0]
-        delta = b[28] - a[28]
+        delta = b[counter] - a[counter]
         require(delta in (0, 1), "Lost or reset guard counter")
         if delta:
             require(draw and draw not in events, "Second guard on a single plant")
@@ -56,7 +56,11 @@ def guard_events(rows):
                                 released=False)
         if draw in events and b[4][1] > a[4][1]:
             events[draw]["released"] = True
-    require(len(events) == rows[-1][28], "Guard tally mismatch")
+            if contacts is not None:
+                require(b[4][1] == a[4][1] + 1 and b[4][1] <= len(contacts),
+                        "Missing shot after guard")
+                events[draw]["hit"] = bool(contacts[b[4][1] - 1])
+    require(len(events) == rows[-1][counter], "Guard tally mismatch")
     return list(events.values())
 
 

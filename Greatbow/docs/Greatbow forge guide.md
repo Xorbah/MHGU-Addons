@@ -1,6 +1,6 @@
 # Greatbow forge guide
 
-The v0.2.0 test build uses Glavenus Tailpiece ×1 to forge Cinderedge and Glavenus Tailedge ×1 for Lv 2. The published v0.1.1 build still needs Tailedge ×1 at the forge and Tailpiece ×2 at Lv 2. See the [complete price and recipe list](Greatbow%20progression%20matrix.md) for the test build.
+The v1.0.0-rc.1 build uses Glavenus Tailpiece ×1 to forge Cinderedge and Glavenus Tailedge ×1 for Lv 2. The published v0.1.1 build still needs Tailedge ×1 at the forge and Tailpiece ×2 at Lv 2. See the [complete price and recipe list](Greatbow%20progression%20matrix.md) for this build.
 
 Launch the Greatbow profile and choose **Forge Weapons → Greatbow** at the smithy. There are 29 forge entries. Vespersting has two direct upgrades followed by a named final form. Chitinweave has a separate branching tree. The starter Petrified Greatbow uses the base Bow recipe.
 
@@ -12,14 +12,15 @@ The Petrified line has 50, 66 and 84 attack at Lv 1, 2 and 3. Adamant Spine has 
 
 ## Firing a Greatbow
 
-Point the left stick where you want to fire as you press R. Push the stick all the way to set your camera-relative heading directly. For a small correction within 45 degrees of your current facing, tilt it about halfway as you press R. This adjusts your heading once before the tip plants. Center the stick to keep your facing. The standard plant takes 0.8 seconds and the draw takes 4 seconds. Your position stays locked through release. With Greatbow Feedback installed, use the left stick to pivot up to 35 degrees either way at 15 degrees per second. Center the stick to hold the angle. A monster can still interrupt you. Letting go early queues a normal shot for full draw. Holding through the draw gives you control over the timing.
+Point the left stick where you want to fire as you press R. Push the stick all the way to set your camera-relative heading directly. For a small correction within 45 degrees of your current facing, tilt it about halfway as you press R. This adjusts your heading once before the tip plants. Center the stick to keep your facing. The standard three-second draw includes the 0.8-second plant. Your position stays locked through release. With Greatbow Feedback installed, use the left stick to pivot up to 35 degrees either way at 15 degrees per second. Center the stick to hold the angle. A monster can still interrupt you. Releasing before 1.5 seconds queues a full shot. Once EARLY appears, releasing R fires an Emergency Release. Jade chevrons indicate passive armor during the final second. Damage still applies. Hold left or right after firing to strafe. Holding through the draw gives you control over the timing.
 
 | When you release | Guild motion value on a standard bow |
 |---|---:|
-| Before the first cue, queued until ready | 165 |
-| First 7 ticks after the cue, about 0.23 seconds | 175 |
-| After precision ends and before the second cue | 165 |
-| Second cue at 0.8 seconds through 2 seconds | 190 |
+| Release before 1.5 seconds, queued until ready | 190 |
+| Emergency Release | 95 |
+| First 7 ticks after the cue, about 0.23 seconds | 195 |
+| After precision ends and before the second cue | 190 |
+| Second cue at 0.8 seconds through 2 seconds | 200 |
 | More than 2 seconds past full draw | Falls toward 132 |
 | 3 seconds past full draw or stamina depleted | Forced shot at 132 |
 
@@ -27,7 +28,7 @@ The timer starts at full draw. Empty stamina cannot skip the plant or draw. Runn
 
 Adept keeps its stronger precision shot. Gilt Razor and its evolution use their own precision bonus. Other styles gain 10 motion value for overdraw unless a weapon already grants a special overdraw bonus. Guild retains its larger bonus. Early release is still how Striker gets a faster recovery and Aerial queues a vault.
 
-Raw power before critical hits and hit zones is effective attack multiplied by motion value divided by 100, rounded to the nearest whole number. Piercing arrows split this over three expected contacts. Actual contacts depend on the monster and shot angle. Affinity, elemental damage and coatings are separate. Treat previous field comparisons as historical results for the build they tested.
+Raw power before critical hits and hit zones is effective attack multiplied by motion value and 1.25, divided by 100, rounded to the nearest whole number. Piercing arrows split this over three expected contacts. Actual contacts depend on the monster and shot angle. Affinity, elemental damage and coatings are separate. Treat previous field comparisons as historical results for the build they tested.
 
 [Combat checks and measured results](Greatbow%20combat%20checks.md)
 

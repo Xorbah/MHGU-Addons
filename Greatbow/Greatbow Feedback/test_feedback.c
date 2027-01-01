@@ -15,6 +15,7 @@ static BOOL WINAPI record_sound(LPCSTR,HMODULE,DWORD);
 
 static Draw local;
 static int strikes;
+static unsigned hp=100,energy=0x44160000;
 static bool in_party;
 static unsigned extras,observer_area;
 static uint32_t *fixture_hp;
@@ -74,7 +75,8 @@ static BOOL WINAPI read_fixture(HANDLE handle,LPCVOID addr,LPVOID out,SIZE_T n,S
         else if(a==0x40001c+4*slot)v=0x8000000;
         else if(a==0x80013c4)v=0x9000000;
         else if(a==0x900001c)v=gear;
-        else if(a==0x80013e0)v=0x44160000; // 600 stamina
+        else if(a==0x80013d6)v=hp;
+        else if(a==0x80013e0)v=energy;
         else return FALSE;
         memcpy(out,&v,n);
     }
@@ -854,6 +856,62 @@ static void test_pivot(void){
         float a=0;
         for(int i=0;i<rate;i++)a=pivot_step(a,32768,127,60.f/rate);
         assert(fabsf(a-15)<.001f);
+#ifdef GB_GUILD_TRIALS
+        const NativeMap *saved=native_map;
+        native_map=map_for(handling_image.size,handling_image.sha);
+        assert(native_map==&handling_image);
+        assert(map_for(force_image.size,force_image.sha)==&force_image);
+        assert(map_for(precision_image.size,precision_image.sha)==&precision_image);
+        assert(!map_for(force_image.size+1,force_image.sha));
+        native_map=map_for(strafe90_image.size,strafe90_image.sha);
+        assert(native_map==&strafe90_image);
+        assert(!map_for(strafe90_image.size+1,strafe90_image.sha));
+        assert(!map_for(strafe90_image.size,draw108_image.sha));
+        assert(map_for(armor90_image.size,armor90_image.sha)==&armor90_image);
+        assert(map_for(emergency90_image.size,emergency90_image.sha)==&emergency90_image);
+        assert(map_for(final90_image.size,final90_image.sha)==&final90_image);
+        assert(!map_for(armor90_image.size+1,armor90_image.sha));
+        assert(!map_for(emergency90_image.size+1,emergency90_image.sha));
+        assert(!map_for(final90_image.size+1,final90_image.sha));
+        assert(!map_for(armor90_image.size,strafe90_image.sha));
+        assert(!map_for(emergency90_image.size,armor90_image.sha));
+        assert(!map_for(final90_image.size,emergency90_image.sha));
+        assert(fabsf(pivot_step(0,32768,127,1)-.25f)<.001f);
+        native_map=map_for(draw108_image.size,draw108_image.sha);
+        assert(native_map==&draw108_image);
+        assert(!map_for(draw108_image.size+1,draw108_image.sha));
+        assert(!map_for(draw108_image.size,power_image.sha));
+        assert(fabsf(pivot_step(0,32768,127,1)-.25f)<.001f);
+        native_map=map_for(power_image.size,power_image.sha);
+        assert(native_map==&power_image);
+        assert(!map_for(power_image.size+1,power_image.sha));
+        assert(!map_for(power_image.size,precision_image.sha));
+        assert(fabsf(pivot_step(0,32768,127,1)-.25f)<.001f);
+        native_map=map_for(steadfast_image.size,steadfast_image.sha);
+        assert(native_map==&steadfast_image);
+        assert(fabsf(pivot_step(0,32768,127,1)-.25f)<.001f);
+        native_map=map_for(guard185_image.size,guard185_image.sha);
+        assert(native_map==&guard185_image);
+        assert(fabsf(pivot_step(0,32768,127,1)-.25f)<.001f);
+        native_map=map_for(recovery25_image.size,recovery25_image.sha);
+        assert(native_map==&recovery25_image);
+        float slow=0;
+        for(int i=0;i<rate;i++)slow=pivot_step(slow,32768,127,60.f/rate);
+        assert(fabsf(slow-15)<.001f);
+        native_map=map_for(pivot_image.size,pivot_image.sha);
+        assert(native_map==&pivot_image);
+        assert(!map_for(pivot_image.size,recovery25_image.sha));
+        float fast=0;
+        for(int i=0;i<rate;i++)fast=pivot_step(fast,32768,127,60.f/rate);
+        assert(fabsf(fast-18)<.001f);
+        for(int i=0;i<rate;i++)fast=pivot_step(fast,32768,127,60.f/rate);
+        assert(fast==35);
+        native_map=&handling_image;
+        assert(fabsf(pivot_step(0,32768,127,1)-.30f)<.001f);
+        native_map=&force_image;
+        assert(fabsf(pivot_step(0,32768,127,1)-.30f)<.001f);
+        native_map=saved;
+#endif
         for(int i=0;i<rate*3;i++)a=pivot_step(a,32768,127,60.f/rate);
         assert(a==35);
         for(int i=0;i<rate*5;i++)a=pivot_step(a,0,127,60.f/rate);
@@ -931,14 +989,14 @@ int main(void){
     assert(native_map && native_map->dirt==0x53d4 && native_map->sound==0x54d8);
     assert(!map_for(135988,images[1].sha) && !map_for(135728,images[2].sha));
 #ifdef GB_GUILD_TRIALS
-    assert(sizeof images/sizeof images[0]==8);
-    for(int i=3;i<8;i++){
+    assert(sizeof images/sizeof images[0]==9);
+    for(int i=4;i<9;i++){
         assert(map_for(images[i].size,images[i].sha)==&images[i]);
         assert(!map_for(images[i].size,images[2].sha));
         assert(images[i].dirt==0x5118 && images[i].sound==0x5460);
     }
 #else
-    assert(sizeof images/sizeof images[0]==3);
+    assert(sizeof images/sizeof images[0]==4);
 #endif
     native_map=map_for(135988,images[2].sha);
     assert(native_map && native_map->dirt==0x54ec && native_map->sound==0x55f0);
@@ -971,7 +1029,38 @@ int main(void){
         assert(sample() && pc.meter[2]==USED);
         local.phase=RECOVER;flash_end=0;assert(!sample());
     }
-    slot=0;local.phase=DRAW;gear=17|(26<<16);assert(!sample());
+    slot=0;
+#ifdef GB_GUILD_TRIALS
+    native_map=map_for(polish95_image.size,polish95_image.sha);
+    assert(native_map==&polish95_image && !map_for(polish95_image.size,final90_image.sha));
+    const unsigned ids[]={1,9,34,51,26};
+    for(unsigned i=0;i<5;i++){
+        gear=26|(ids[i]<<16);
+        local=(Draw){.actor=0x8000000,.landing=i==4};
+        unsigned duration=i==4?64:i?66:90;
+        unsigned marker=0;
+        for(unsigned elapsed=0;elapsed<=duration;elapsed++){
+            local.phase=elapsed<24?PLANT:elapsed<duration?DRAW:READY;
+            local.tick=elapsed<24?elapsed:elapsed==duration?0:marker;
+            assert(sample() && fabsf(pc.meter[0]-(float)elapsed/duration)<.00001f);
+            assert(pc.timing[1]==(elapsed>=45 && elapsed<duration));
+            assert(pc.timing[2]==(elapsed>=duration-30 && elapsed<duration));
+            if(local.phase!=DRAW)continue;
+            if(elapsed==45){
+                assert(pc.letters[0]==font['E'-'A']);
+                local.queued=1;assert(sample() && !pc.timing[0] && !pc.timing[1]);
+                local.queued=0;energy=0;assert(sample() && !pc.timing[1]);energy=0x44160000;
+            }
+            if(elapsed==duration-1){
+                hp=0;assert(sample() && !pc.timing[1] && !pc.timing[2]);hp=100;
+            }
+            marker+=i==4?3:marker%20<18?(i?3:2):(i?2:1);
+        }
+        assert(marker==120);
+    }
+    puts("PASS: standard, fast, evolved, Felyne and landing timing, queue, fatigue and KO");
+#endif
+    local.phase=DRAW;gear=17|(26<<16);assert(!sample());
     test_remote_spark();
     test_late_contact();
     test_health();

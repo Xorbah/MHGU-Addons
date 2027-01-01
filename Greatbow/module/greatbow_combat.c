@@ -212,28 +212,38 @@ static __attribute__((noinline)) int exhausted(const BowState *s) {
                         FIELD(float,s->hunter,0x13e4));
 }
 
-enum { BASH, THRUST, STAKE };
+enum { BASH, THRUST, STAKE, RECOIL_BASH };
 /* Use GU's own timed, joint-relative hunter attacks. The additional HDP
    records and animation slots are paired in build_greatbow_moves.py. */
-static void close_attack(uintptr_t h,unsigned move) {
-    if (!FIELD(uintptr_t,h,0x3198) || !FIELD(uintptr_t,h,0x319c)) return;
+static int close_attack(uintptr_t h,unsigned move) {
+    if (!FIELD(uintptr_t,h,0x3198) || !FIELD(uintptr_t,h,0x319c)) return 0;
     unsigned index=4+move;
+    unsigned animation=move==RECOIL_BASH ? BASH : move;
     uintptr_t row=((uintptr_t (*)(uintptr_t,unsigned))(ff_main_base+0x2a8a88))(h,index);
-    if (!row || FIELD(uint8_t,row,32)!=move+2 ||
-        FIELD(uint16_t,row,4)!=(move==BASH ? 22 : move==THRUST ? 32 : 12)) return;
+    if (!row || FIELD(uint8_t,row,32)!=animation+2 ||
+        FIELD(uint16_t,row,4)!=(move==RECOIL_BASH ? 40 : move==BASH ? 22 : move==THRUST ? 32 : 12)) return 0;
     unsigned slot=move==STAKE;
     uintptr_t at=h+0x3020+slot*0xb8;
-    if (slot && FIELD(uint8_t,at,5)) return;
+    if (slot && FIELD(uint8_t,at,5)) return 0;
     if (!slot)
-        ((void (*)(uintptr_t,unsigned,float,float))(ff_main_base+0x281998))(h,5250+move,3.f,0.f);
+        ((void (*)(uintptr_t,unsigned,float,float))(ff_main_base+0x281998))(h,5250+animation,3.f,0.f);
     ((void (*)(uintptr_t,unsigned,unsigned,unsigned))(ff_main_base+0x2b7240))(h,slot,index,3);
-    ++gb_moves[move];
+    ++gb_moves[animation];
+    return 1;
 }
 
 /* The engine can request an impact before this frame's weapon tick.
    Both paths consume the same button edge and the same once-per-plant flag. */
 enum { BRACE_UNUSED, BRACE_ARMED, BRACE_FOLLOW, BRACE_SPENT };
-enum { BRACE_FRAMES=120, PERFECT_FRAMES=15, FOLLOW_FRAMES=36,
+/* Positive opportunity values count down in 60 Hz frames. This marker
+   lasts for the accepted plant only and cannot collide with dt <= 8. */
+#define GB_ROLL_PLANT (-16.f)
+enum { BRACE_FRAMES=120, PERFECT_FRAMES=15,
+#ifdef GB_TEST_HANDLING
+       FOLLOW_FRAMES=54,
+#else
+       FOLLOW_FRAMES=36,
+#endif
        REPLANT_TICKS=12, PERFECT_CREDIT=8, MIN_RECOVERY=12 };
 static void start_brace(BowState *s,uintptr_t h) {
     if (s->braced || s->cycle.phase<GB_PLANT || s->cycle.phase>GB_READY ||
@@ -260,12 +270,9 @@ static int close_moves(BowState *s,uintptr_t h,unsigned group,unsigned action,fl
             unsigned move=!s->riposte && FIELD(uint16_t,h,0x1410)>=40 ? THRUST : BASH;
             if (s->follow_move) move=s->follow_move-1;
             s->follow_move=0;
+            if (s->riposte && move==BASH) move=RECOIL_BASH;
             s->melee=1+move;
-            close_attack(h,move);
-            if (s->riposte && FIELD(uint16_t,h,0x3058)==22) {
-                FIELD(uint16_t,h,0x3058)=FIELD(uint16_t,h,0x30bc)=40;
-                ++gb_style[2];
-            }
+            if (close_attack(h,move) && move==RECOIL_BASH) ++gb_style[2];
         }
         /* Buffer R during the swing. Never cut off the hit or start a draw
            during a reaction. The normal draw path still captures the root. */
@@ -305,6 +312,12 @@ static void style_tick(BowState *s,uintptr_t h,unsigned group,unsigned action,fl
         s->brewed=0;
         return;
     }
+#ifdef GB_TEST_HANDLING
+    /* Guild has no style counter. Reuse its timer without growing the network
+       state. Observe the committed roll, not B presses (which can be Brace). */
+    if (style==GB_GUILD && group==1 && action==6)
+        s->opportunity=45.f;
+#endif
     if (s->opportunity>0 && dt>0) s->opportunity-=dt;
     if (style==GB_AERIAL && group==1 && action==236 && !s->air_strike &&
         FIELD(uintptr_t,h,0x3198) && FIELD(uintptr_t,h,0x319c) && !FIELD(uint8_t,h,0x30dd)) {
@@ -452,7 +465,15 @@ void ff_greatbow_tick(uintptr_t hunter) {
         for (unsigned i=0;i<3;i++) FIELD(float,hunter,0x40+4*i)=s->anchor[i];
         for (unsigned i=0;i<4;i++) FIELD(float,hunter,0x50+4*i)=s->rotation[i];
         /* GU packs the bank in the high byte of the active motion. */
+#if defined(GB_TEST_DRAW108) || defined(GB_TEST_STRAFE90)
+        int fast_draw=s->cycle.phase==GB_DRAW;
+#else
         int fast_draw=(s->landing_draw || gb_fast_draw(weapon_family(hunter))) && s->cycle.phase==GB_DRAW;
+#endif
+#ifdef GB_TEST_HANDLING
+        /* Replay the normal pose timeline at the same pace as the stake. */
+        if (s->cycle.phase==GB_PLANT && s->opportunity==GB_ROLL_PLANT) fast_draw=1;
+#endif
         unsigned motion=s->art ? 247+(s->art-HEAVENFALL)/3 : 254;
         if (fast_draw || FIELD(uint16_t,hunter,0x4b4) != ((5u<<8)|motion)) {
             typedef void (*SetMotion)(uintptr_t,unsigned,float,float);
@@ -489,13 +510,50 @@ void ff_greatbow_tick(uintptr_t hunter) {
                 if (tick==5) s->wake_tick=0;
             }
         }
+#ifdef GB_TEST_STRAFE90
+        /* After arrow spawn, hold left/right for a short grounded shuffle.
+           Use the final firing orientation, never the moving camera. The
+           signed lateral axis in GU is left at 0x8000 and right at zero.
+           Integrate per simulation tick so low FPS cannot extend the window. */
+        if (s->cycle.phase==GB_RECOVER && s->arrow_launched && group==16 && action<=1 &&
+            !s->step && !s->vault_after_shot && !s->replant && s->cycle.ticks>=3 &&
+            s->cycle.ticks<19 && FIELD(uint16_t,hunter,0x1410)>=50 &&
+            FIELD(uint8_t,hunter,0x2505)!=2 && FIELD(uint16_t,hunter,0x13d6)) {
+            unsigned dir=FIELD(uint16_t,hunter,0x140c);
+            if (((dir+8192)&32767)<16384) {
+                const float *q=s->rotation;
+                float side=(dir>=16384 && dir<49152) ? GB_STRAFE_SPEED : -GB_STRAFE_SPEED;
+                FIELD(float,hunter,0x40)+=side*(1-2*(q[1]*q[1]+q[2]*q[2]));
+                FIELD(float,hunter,0x48)+=side*2*(q[0]*q[2]-q[3]*q[1]);
+            }
+        }
+#endif
         enum GBPhase before=s->cycle.phase;
+#ifdef GB_TEST_HANDLING
+        /* 0,1,3,5,7,8,...,22,24. Reach ground in 14 ticks, then pull all 120. */
+        if (before==GB_PLANT && s->opportunity==GB_ROLL_PLANT && s->cycle.ticks%7)
+            ++s->cycle.ticks;
+#endif
         /* Advance the same motion timeline three ticks per landing-draw tick. */
         if (before==GB_DRAW) {
             if (s->cycle.ticks==GB_DRAW_TICKS/2) bow_sound(hunter,CUE_DRAW,0);
             if (s->landing_draw) s->cycle.ticks+=2;
+#ifdef GB_TEST_STRAFE90
+            /* Six 20-marker groups, each taking 11 ticks (7 for fast bows).
+               Both paths visit the midpoint and stop exactly at 120. */
+            else if (s->cycle.ticks%20<18)
+                s->cycle.ticks+=1+gb_fast_draw(weapon_family(hunter));
+            else if (gb_fast_draw(weapon_family(hunter))) ++s->cycle.ticks;
+#elif defined(GB_TEST_DRAW108)
+            /* Sample the original pull at 0,2,4,6,7,8,9 per ten motion ticks.
+               12 groups take 84 ticks. Keep the 24-tick fast-family advantage
+               and the separate 40-tick landing draw. All paths reach tick 60. */
+            else if (gb_fast_draw(weapon_family(hunter)) || s->cycle.ticks%10<6)
+                ++s->cycle.ticks;
+#else
             else if (gb_fast_draw(weapon_family(hunter)) &&
                      s->cycle.ticks%5==3) ++s->cycle.ticks; /* 120 frames in 96 ticks */
+#endif
         }
         gb_step(&s->cycle,s->cycle.phase!=GB_RECOVER,1,0);
         /* Once per real launch, before any optional follow-through. An
@@ -629,6 +687,15 @@ unsigned ff_greatbow_action(uintptr_t hunter,unsigned group,unsigned action) {
     if (planted && (impact || pressure)) start_brace(s,hunter);
     int first=s->braced==BRACE_ARMED && (impact || pressure) &&
         (s->brace_left>0 || (pressure && s->cycle.phase!=GB_READY));
+#ifdef GB_TEST_STEADFAST
+    /* Only a paid Guild Perfect Brace during the pull can resist reaction 25.
+       Keep the passive, follow-up and armor masks unchanged. */
+    if (style==GB_GUILD && !s->art && s->cycle.phase==GB_DRAW &&
+        group==64 && action==25) {
+        start_brace(s,hunter);
+        first=s->braced==BRACE_ARMED && s->brace_left>BRACE_FRAMES-PERFECT_FRAMES;
+    }
+#endif
     int follow=s->braced==BRACE_FOLLOW && s->brace_left>0 && impact;
 #ifdef GB_TEST_GUARD
     /* Guild trial. The paid Brace resolves first. Only veto the action,
@@ -637,6 +704,17 @@ unsigned ff_greatbow_action(uintptr_t hunter,unsigned group,unsigned action) {
     if (!first && !follow && style==GB_GUILD && s->cycle.phase==GB_DRAW && impact && !s->art &&
         !s->draw_guard_used && !s->perfect_brace && FIELD(uint16_t,hunter,0x13d6)) {
         s->draw_guard_used=1;
+        ++gb_armored_hits;
+        goto resist;
+    }
+#endif
+#ifdef GB_TEST_ARMOR90
+    /* Last 30 simulation ticks only. The standard, fast-family and vault
+       timelines reach markers 66, 35 and 30 with exactly one second left.
+       Keep paid Brace priority and leave damage and major reactions to GU. */
+    if (!first && !follow && impact && s->cycle.phase==GB_DRAW &&
+        s->cycle.ticks >= (s->landing_draw ? 30u : gb_fast_draw(weapon_family(hunter)) ? 35u : 66u) &&
+        FIELD(uint16_t,hunter,0x13d6)) {
         ++gb_armored_hits;
         goto resist;
     }
@@ -665,13 +743,13 @@ unsigned ff_greatbow_action(uintptr_t hunter,unsigned group,unsigned action) {
             s->braced=BRACE_SPENT;
             s->brace_left=0;
         }
-#ifdef GB_TEST_GUARD
+#if defined(GB_TEST_GUARD) || defined(GB_TEST_ARMOR90)
         ++gb_moves[7];
 resist:
 #endif
         FIELD(uint16_t,hunter,0xfec)=s->plant_yaw;
         FIELD(unsigned,hunter,0x14a0)=s->plant_yaw;
-#ifndef GB_TEST_GUARD
+#if !defined(GB_TEST_GUARD) && !defined(GB_TEST_ARMOR90)
         ++gb_moves[7];
 #endif
         return ~0u;
@@ -710,6 +788,10 @@ resist:
                 s->technique=COUNTER;
                 s->landing_draw=1; /* share accelerated timeline, never the armor */
             }
+#ifdef GB_TEST_HANDLING
+            if (style==GB_GUILD)
+                s->opportunity=!art && s->opportunity>0 ? GB_ROLL_PLANT : 0.f;
+#endif
             s->rebound_window=0;
             s->plant_yaw=FIELD(uint16_t,hunter,0xfec);
             s->cycle.recovery_ticks=0;
@@ -720,6 +802,24 @@ resist:
         }
     }
     if (action==0 || action==1) {
+#ifdef GB_TEST_EMERGENCY90
+        /* A fresh release after the plant and 21 pull ticks (45 total).
+           The three animation timelines sample different markers. An
+           earlier tap already committed to a queued full shot. */
+        if (s->cycle.phase==GB_DRAW && !s->pending_release && !s->art &&
+            s->cycle.ticks >= (s->landing_draw ? 63u : gb_fast_draw(weapon_family(hunter)) ? 60u : 39u) &&
+            FIELD(uint16_t,hunter,0x13d6) &&
+            !gb_exhausted(0,FIELD(float,hunter,0x13e0),FIELD(float,hunter,0x13e4))) {
+            s->release=(GBRelease){95,GB_RECOVER_TICKS,0};
+            s->technique=NONE;
+            s->loaded=FIELD(unsigned,hunter,0x2b78);
+            s->cycle.recovery_ticks=GB_RECOVER_TICKS;
+            /* Enter the normal single-shot transition without awarding
+               a full-charge cue, precision bonus or style follow-up. */
+            s->cycle.phase=GB_READY;
+            goto launch_arrow;
+        }
+#endif
         if (planted && s->cycle.phase!=GB_READY) {
             s->pending_release=1;
             return ~0u;
@@ -734,7 +834,13 @@ resist:
             if (s->technique==STEADY && hold>GB_STRAIN_TICKS) hold=GB_STRAIN_TICKS;
             s->release=gb_timed_release(family,style,hold,s->pending_release,
                                         aerial && s->landing_draw,valor,tired);
-#if defined(GB_TEST_DAMAGE) || defined(GB_TEST_RECOVERY) || defined(GB_TEST_PRECISION)
+#ifdef GB_TEST_POWER
+            if (style==GB_GUILD && !tired && !s->art && s->technique==NONE)
+                s->release=gb_power_release(s->release,hold,s->pending_release);
+#elif defined(GB_TEST_FORCE)
+            if (style==GB_GUILD && !tired && !s->art)
+                s->release=gb_force_release(s->release,hold,s->pending_release);
+#elif defined(GB_TEST_DAMAGE) || defined(GB_TEST_RECOVERY) || defined(GB_TEST_PRECISION)
             if (style==GB_GUILD && !tired && !s->art && s->technique==NONE)
                 s->release=gb_trial_release(s->release,hold,s->pending_release);
 #endif
@@ -758,9 +864,18 @@ resist:
                 s->release.recovery=ticks>MIN_RECOVERY+PERFECT_CREDIT ?
                     ticks-PERFECT_CREDIT : MIN_RECOVERY;
             }
+#if defined(GB_TEST_HANDLING) || defined(GB_TEST_RECOVERY25)
+            if (style==GB_GUILD && !tired && !s->art && s->technique==NONE &&
+                (s->release.recovery==GB_RECOVER_TICKS ||
+                 (s->perfect_brace && s->release.recovery==GB_RECOVER_TICKS-PERFECT_CREDIT)))
+                s->release.recovery=s->release.recovery*3/4;
+#endif
             s->cycle.recovery_ticks=s->release.recovery;
             s->vault_after_shot=!tired && !s->art && style==GB_AERIAL && s->pending_release;
         }
+#ifdef GB_TEST_EMERGENCY90
+launch_arrow:
+#endif
         if (gb_step(&s->cycle,0,1,0)) { ++gb_releases; s->dust_pending=s->grip_set; return action; }
         ++gb_aborts;
         return 12;
@@ -811,9 +926,10 @@ static void style_contact(BowState *s,struct GBAmmo *ammo) {
 void ff_greatbow_contact(uintptr_t at,uintptr_t enemy) {
     if (at) {
         uintptr_t h=FIELD(uintptr_t,at,0xc);
-        if ((at==h+0x3020 || at==h+0x30d8) && equipped(h)) {
+        BowState *s=(at==h+0x3020 || at==h+0x30d8) ? equipped(h) : 0;
+        if (s) {
             unsigned mv=FIELD(uint16_t,at,0x38);
-            if (mv==40) ++gb_style[3];
+            if (at==h+0x3020 && s->melee==1+RECOIL_BASH && s->riposte) ++gb_style[3];
             if (mv==24 && at==h+0x30d8 && style_of(h)==GB_AERIAL) ++gb_style[6];
             if (mv==22 || mv==32 || mv==12)
                 ++gb_moves[mv==22 ? 3 : mv==32 ? 4 : 5];
@@ -1148,6 +1264,19 @@ void ff_greatbow_arrow_model(uintptr_t model) {
         FIELD(float,model,0x40+4*i)=FIELD(float,joints+3*160,64+4*i)+forward[i]*nock_distance*arrow_scale;
 }
 
+#ifdef GB_TEST_POLISH95
+/* The wake counts simulation ticks from actual shell spawn. Leave the
+   string free immediately, but ease the grip into GU's moving hand pose. */
+static float grip_weight(const BowState *s) {
+    if (s->cycle.phase!=GB_RECOVER) return s->cycle.phase!=GB_FREE;
+    if (!s->grip_set || !s->arrow_launched) return s->dust_pending!=0;
+    if (!s->wake_tick) return 0;
+    float t=(6.f-s->wake_tick)*.2f;
+    return t*t*(3.f-2.f*t);
+}
+
+#endif
+
 static void draw_string(uintptr_t part,uintptr_t hunter,BowState *s) {
     uintptr_t joints=FIELD(uintptr_t,part,0x494);
     if (!joints || FIELD(unsigned,part,0x490)!=6) return;
@@ -1156,12 +1285,19 @@ static void draw_string(uintptr_t part,uintptr_t hunter,BowState *s) {
     int nocked=arrow_seated(s);
     int reset_grip=s->string_driven;
     if (!planted && !s->string_driven && FIELD(uint32_t,part,0x13cc)!=8) return;
+#ifndef GB_TEST_POLISH95
     s->string_driven=planted;
+#endif
     uintptr_t ids=FIELD(uintptr_t,hunter,0x498),body=FIELD(uintptr_t,hunter,0x494);
     if (!ids || !body) return;
     const float *root=(float *)(joints+16);
     float scale2=root[0]*root[0]+root[1]*root[1]+root[2]*root[2];
     if (scale2<0.01f) return;
+#ifdef GB_TEST_POLISH95
+    float weight=grip_weight(s);
+    /* A missing hand matrix must not consume the pending grip reset. */
+    if (FIELD(uint8_t,ids,8)!=255) s->string_driven=weight>0;
+#endif
     /* The upper string seat folds with joint 1. Resolve the middle of
        the line between the two seats in root space on every loose frame. */
     const float *upper=(const float *)(joints+160+16);
@@ -1197,7 +1333,12 @@ static void draw_string(uintptr_t part,uintptr_t hunter,BowState *s) {
                 local[axis]=(axis==2 ? 100.f : 0.f)+seat-center[axis];
             } else {
                 const float rest[3]={-17.f,-18.f,-30.f};
+#ifdef GB_TEST_POLISH95
+                float held=v+(axis ? 2.f : 0.f);
+                local[axis]=weight==1 ? held : rest[axis]+(held-rest[axis])*weight;
+#else
                 local[axis]=planted ? v+(axis ? 2.f : 0.f) : rest[axis];
+#endif
             }
         }
     }
@@ -1206,14 +1347,30 @@ void ff_greatbow_plant_grip(uintptr_t part,uintptr_t hunter) {
     if (FIELD(uintptr_t,hunter,0x23a0)!=part) return;
     BowState *s=equipped(hunter);
     if (s) draw_string(part,hunter,s);
+#ifdef GB_TEST_POLISH95
+    if (!s) return;
+#else
     if (!s || s->cycle.phase<GB_PLANT || (s->cycle.phase==GB_RECOVER && (!s->grip_set || s->cycle.ticks>5))) return;
+#endif
     if (FIELD(unsigned,part,0x13cc)!=8) return;
     uintptr_t joints=FIELD(uintptr_t,hunter,0x494),ids=FIELD(uintptr_t,hunter,0x498);
     if (!ids || !joints || FIELD(uint8_t,ids,8)==255) return;
     const float *hand=(const float *)(joints+160*FIELD(uint8_t,ids,8)+16);
+#ifdef GB_TEST_POLISH95
+    unsigned group=FIELD(uint16_t,hunter,0x2506);
+    /* GU briefly enters 16:12 before grounded idle, even on a held strafe. */
+    unsigned action=FIELD(uint16_t,hunter,0x250a);
+    int carry=FIELD(unsigned,hunter,0x114c) && FIELD(uint8_t,hunter,0x2505)!=2 &&
+        (group<=3 || (group==16 && (action<=2 || action==5 || action==12)));
+    if (!grip_weight(s) && !carry) return;
+#endif
     float t=s->cycle.phase==GB_PLANT ? (float)s->cycle.ticks/GB_PLANT_TICKS : 1;
     t=t*t*(3-2*t);
     const float *r=s->rotation;
+#ifdef GB_TEST_POLISH95
+    if (s->cycle.phase!=GB_PLANT) t=grip_weight(s);
+    if (!t && s->cycle.phase==GB_FREE) r=(const float *)(hunter+0x50);
+#endif
     float fx=2*(r[0]*r[2]+r[3]*r[1]),fz=1-2*(r[0]*r[0]+r[1]*r[1]);
     float length=rootf(fx*fx+fz*fz);
     if (length<0.01f) return;
@@ -1221,10 +1378,25 @@ void ff_greatbow_plant_grip(uintptr_t part,uintptr_t hunter) {
     /* Rest the straight brace at 45 degrees, with the grip above and
        forward of the midpoint of the hunter's stance. */
     const float diagonal=0.70710678f;
-    /* Keep the bow facing along the shot as the lower limb plants. */
+    float sine=diagonal,cosine=diagonal,turn=t;
+#ifdef GB_TEST_POLISH95
+    /* Ease from the planted angle into a shallower carry angle about the
+       hand. Allow for the tip's 8-unit offset along the second axis. */
+    if (carry && t<1) {
+        float scale=FIELD(float,part,0x60);
+        if (!(scale>.01f)) return;
+        float height=hand[13]-FIELD(float,hunter,0x44)-4;
+        for (unsigned j=0;j<3;j++) height+=hand[4*j+1]*FIELD(float,part,0x40+4*j);
+        float slope=(height/scale-8.f)/108.38641f;
+        if (slope<0) slope=0;
+        if (slope<diagonal) sine+=(slope-diagonal)*(1-t);
+        cosine=rootf(1-sine*sine);
+        turn=1;
+    }
+#endif
     const float axes[3][3]={{fz,0,-fx},
-                            {diagonal*fx,diagonal,diagonal*fz},
-                            {diagonal*fx,-diagonal,diagonal*fz}};
+                            {cosine*fx,sine,cosine*fz},
+                            {sine*fx,-cosine,sine*fz}};
     float basis[3][3],q[4],dot=0,norm=0;
     for (unsigned i=0;i<3;i++) for (unsigned j=0;j<3;j++)
         basis[i][j]=hand[4*i]*axes[j][0]+hand[4*i+1]*axes[j][1]+hand[4*i+2]*axes[j][2];
@@ -1232,11 +1404,17 @@ void ff_greatbow_plant_grip(uintptr_t part,uintptr_t hunter) {
     float *orientation=(float *)(part+0x50),*pos=(float *)(part+0x40);
     for (unsigned i=0;i<4;i++) dot+=orientation[i]*q[i];
     for (unsigned i=0;i<4;i++) {
-        q[i]=orientation[i]*(1-t)+q[i]*(dot<0?-t:t);
+        q[i]=orientation[i]*(1-turn)+q[i]*(dot<0?-turn:turn);
         norm+=q[i]*q[i];
     }
     norm=rootf(norm);
     for (unsigned i=0;i<4;i++) orientation[i]=q[i]/norm;
+#ifdef GB_TEST_POLISH95
+    if (!t) {
+        FIELD(uintptr_t,part,0x1408)=0;
+        return;
+    }
+#endif
     if (!s->grip_set) {
         float scale=FIELD(float,part,0x60);
         s->contact[0]=s->anchor[0];
@@ -1260,7 +1438,15 @@ void ff_greatbow_plant_grip(uintptr_t part,uintptr_t hunter) {
     }
     for (unsigned i=0;i<3;i++) {
         float local=0;
-        for (unsigned j=0;j<3;j++) local+=hand[4*i+j]*(s->grip[j]-hand[12+j]);
+        for (unsigned j=0;j<3;j++) {
+            float target=s->grip[j];
+#ifdef GB_TEST_POLISH95
+            /* Follow the first strafe without translating the dust origin. */
+            if (s->cycle.phase==GB_RECOVER && s->arrow_launched)
+                target+=FIELD(float,hunter,0x40+4*j)-s->anchor[j];
+#endif
+            local+=hand[4*i+j]*(target-hand[12+j]);
+        }
         pos[i]+=(local-pos[i])*t;
     }
     /* Request a fresh retail attachment before the next sample, including

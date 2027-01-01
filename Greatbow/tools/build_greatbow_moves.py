@@ -42,6 +42,20 @@ def melee(body, thrust):
                 events=msmot.gu_events(body, off))
 
 
+def add_recoil_row(data):
+    assert len(data) == 16+7*56 and struct.unpack_from('<I', data, 8) == (7,)
+    out = bytearray(data)
+    # Striker shares the bash shape and contact window. GU applies the
+    # coating and stagger modifiers after it reads the authored values.
+    recoil = bytearray(data[16+4*56:16+5*56])
+    assert struct.unpack_from('<3H', recoil) == (26, 6, 22) and recoil[32] == 2
+    for field in (4, 48):
+        struct.pack_into('<H', recoil, field, 40)
+    out.extend(recoil)
+    struct.pack_into('<I', out, 8, 8)
+    return out
+
+
 def hits(data):
     assert len(data) == 16+4*56 and struct.unpack_from('<I', data, 8) == (4,)
     out = bytearray(data)
@@ -58,7 +72,7 @@ def hits(data):
         elif i == 2:
             row[34], row[39] = 6, 6
         out.extend(row)
-    return out
+    return add_recoil_row(out)
 
 
 def shapes(data):

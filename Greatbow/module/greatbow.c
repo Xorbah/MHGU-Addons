@@ -92,7 +92,13 @@ GBRelease gb_timed_release(unsigned family, unsigned style, unsigned hold,
 
 unsigned gb_contact_power(unsigned family, unsigned motion, int attack) {
     if (attack <= 0) return 0;
+#ifdef GB_TEST_FINAL90
+    /* 125% of the original motion budget, rounded once before Pierce
+       distribution and Power Coating. Never rescale a prior contact. */
+    unsigned power = (motion * (unsigned)attack + 40) / 80;
+#else
     unsigned power = (motion * (unsigned)attack + 50) / 100;
+#endif
     /* Pierce distributes one arrow's raw budget over three contacts. */
     return gb_pierces(family) ? (power + 1) / 3 : power;
 }

@@ -11,8 +11,8 @@ using System.Text;
 using System.Windows.Forms;
 
 class Greatbow {
-    internal const string Version = "Greatbow-0.1.1";
-    internal const string FeedbackHash = "5b9144edf0120802c4e0e15e554aef3e9c2b7e41ba1c44d95e1d92f725ff1405";
+    internal const string Version = "Greatbow-1.0.0-rc.1";
+    internal const string FeedbackHash = "9807f226f438903165d7aafa92b5235166afa5a067271efb17a26ee593e51c2f";
     const string DE = "MHGU Definitive Edition";
     const string Core = "core-3.1.1.zip";
     const string Spike = "Magnet-Spike-v0.1.0-beta.7.5.zip";
@@ -50,7 +50,7 @@ class Greatbow {
         if(File.Exists(local)) return Require(local,hash);
         Console.WriteLine("Downloading "+filename+" from GitHub...");
         using(var web=new WebClient()) {
-            web.Headers.Add("User-Agent","GreatbowInstaller/0.1");
+            web.Headers.Add("User-Agent","GreatbowInstaller/1.0.0-rc.1");
             byte[] bytes=web.DownloadData(url);
             Check(Sum(bytes)==hash,"Download checksum mismatch: "+filename);
             return bytes;
@@ -136,7 +136,7 @@ class Greatbow {
         string mod=Path.Combine(stage,"mods",DE);
         string dest=Path.Combine(mod,@"romfs\nativeNX");
         string ex=Path.Combine(mod,"exefs");
-        var patch=Require(Path.Combine(here,"Greatbow.patch.gz"),"b9d141ccf60fba1f7cb60654cd8daee6b54cf3ba15e89f4a6a778246b6a7796c");
+        var patch=Require(Path.Combine(here,"Greatbow.patch.gz"),"a1087d224f570035e4cfdcee76109b5b69a60c6eb3707747129c010b05a2986a");
         ServicePointManager.SecurityProtocol=SecurityProtocolType.Tls12;
         var core=Fetch(Core,"https://github.com/Scrimas/MHGU-Definitive-Edition-Packages/releases/download/v3.1.1/"+Core,
             "1648a33613bf60ef744669560ffbecde42f332ea554581493b69006c0729164a");
@@ -165,8 +165,8 @@ class Greatbow {
         }
         string folder=Path.Combine(stage,"engine_modules");
         var files=new Dictionary<string,string> {
-            {"feedback.frag","c12e9b859269d50aa7374ba9dcea84e4f10030ae33c2c9545015fbbc2b240d17"},
-            {"feedback.vert","dc392963f6452e0cae55b3a3ec0391edcc1fefc438e1b85665a76e3453f40418"},
+            {"feedback.frag","b1663da59c5e798e6ef541247e339d509ff6dd711de76c86822f6f5425574b2f"},
+            {"feedback.vert","1bde6e8db5687537f3e092449d060a598bd20cca3dbacd4a1773db5dbe091d46"},
             {"GreatbowFeedback.dll",FeedbackHash}
         };
         foreach(var f in files) Save(Path.Combine(folder,"GreatbowFeedback",f.Key),
@@ -207,7 +207,7 @@ class Greatbow {
                 Launch(root,here,here);
                 return 0;
             }
-            Console.WriteLine("Greatbow 0.1.1  |  Windows x64  |  Separate hunter profile");
+            Console.WriteLine("Greatbow 1.0.0-rc.1  |  Windows x64  |  Separate hunter profile");
             if(args.Length>0) root=Path.GetFullPath(args[0]);
             else if(!File.Exists(Path.Combine(root,"mhgurecomp.exe"))) {
                 using(var dia=new OpenFileDialog()) {

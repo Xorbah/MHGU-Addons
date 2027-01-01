@@ -34,9 +34,18 @@ def validate(build,baseline,main,resident,report,generated=None):
     # The shipped Greatbow build predates Gauntlets and Switch Blade. Only
     # select its original icon contract for the exact released binary.
     profile = r.get("greatbow_balance", "control")
-    require(profile in ("control", "damage", "velocity", "recovery", "guard", "precision"), "Unknown trial")
+    require(profile in ("control", "damage", "velocity", "recovery", "guard", "precision", "handling", "force", "pivot", "recovery25", "guard185", "steadfast", "power", "draw108", "strafe90", "armor90", "emergency90", "final90", "polish95"), "Unknown trial")
     require(profile == "control" or sha(native) == r["nso_sha256"], "Trial image mismatch")
-    standard_mv = 180 if profile in ("damage","precision") else 165
+    final90 = profile in ("final90", "polish95")
+    affinity_bonus = 10 if final90 else 0
+
+    def shot_power(raw, mv):
+        return (raw*mv*(125 if final90 else 100)+5000)//10000
+
+    final_armor = profile in ("armor90", "emergency90", "final90", "polish95")
+    passive_guard = profile in ("guard", "guard185")
+    charge_ticks = 90 if profile in ("strafe90", "armor90", "emergency90", "final90", "polish95") else 108 if profile == "draw108" else 144
+    standard_mv = 190 if profile in ("power", "draw108", "strafe90", "armor90", "emergency90", "final90", "polish95") else 207 if profile == "force" else 180 if profile in ("damage","precision","handling","pivot","recovery25","guard185","steadfast") else 165
     released=sha(native)=='f94bca3825a3678eb6a9c2af5b79212f1e474cc7f1fed2d6dbff9deab0fd03d2'
     tf=NSO(native);ms=NSO((build/'subsdk2.integration-only').read_bytes())
     de=NSO((moddir/'exefs/subsdk1').read_bytes())
@@ -529,7 +538,7 @@ def validate(build,baseline,main,resident,report,generated=None):
             uc.mem_write(manager+field,struct.pack('<I',resource))
             uc.mem_write(resource+0x64,struct.pack('<III',2,0,rows))
             uc.mem_write(rows+len(donor),struct.pack('<I',slide+vt)+donor[4:])
-        for kind,expected_affinity in ((17,0),(26,80)):
+        for kind,expected_affinity in ((17,0),(26,80+affinity_bonus)):
             uc.mem_write(entry+4,struct.pack('<HH',kind,1))
             require(call(slide+0xdb88c,[entry])==expected_affinity,'Bow affinity lookup differs')
             require(call(slide+0xdb7e0,[entry])==(70 if kind==17 else 50),'Bow raw lookup differs')
@@ -577,7 +586,7 @@ def validate(build,baseline,main,resident,report,generated=None):
             name_ptr=call(name_fn,[base])
             require(bytes(uc.mem_read(name_ptr,len(name)+1))==name.encode()+b'\0','Greatbow name')
             uc.mem_write(entry+4,struct.pack('<HH',26,family))
-            require(call(slide+0xdb7e0,[entry])==attack_power and call(slide+0xdb88c,[entry])==(aff & 0xffffffff),f'Greatbow stats {name} {call(slide+0xdb88c,[entry])}')
+            require(call(slide+0xdb7e0,[entry])==attack_power and call(slide+0xdb88c,[entry])==((aff+affinity_bonus) & 0xffffffff),f'Greatbow stats {name} {call(slide+0xdb88c,[entry])}')
             require(call(slide+0xdc9d4,[entry,7])==(2 if family==3 else 1),'Greatbow sleep coating')
             require(uc.mem_read(base+8,2)==struct.pack('<H',model) and u32(uc.mem_read(base+16,4),0)==cost,'Greatbow model/price')
             require(uc.mem_read(base+21,1)==bytes([{5:5,6:1,7:3,9:2,10:4,12:4,13:1,15:4,16:1,17:1,20:3,21:3,25:3}.get(family,0)]) and
@@ -668,7 +677,7 @@ def validate(build,baseline,main,resident,report,generated=None):
                 row=call(slide+0x13ed08,[manager,26,idx])
                 require(uc.mem_read(row+8,2)==bytes([owner,lv]),'New family level identity')
                 uc.mem_write(entry+4,struct.pack('<HH',26|((lv-1)<<5),owner))
-                require(call(slide+0xdb7e0,[entry])==atk and call(slide+0xdb88c,[entry])==aff,'New Greatbow attack/affinity')
+                require(call(slide+0xdb7e0,[entry])==atk and call(slide+0xdb88c,[entry])==aff+affinity_bonus,'New Greatbow attack/affinity')
                 require(call(slide+0xdb984,[entry,0])==el and call(slide+0xdba5c,[entry,0])==power,'New Greatbow element')
                 require(uc.mem_read(row+12,1)==bytes([lv*10 if owner==50 else 0]),'Shell defense')
                 for slot in range(5,10):
@@ -694,7 +703,7 @@ def validate(build,baseline,main,resident,report,generated=None):
             require(uc.mem_read(base+38,2)==struct.pack('<H',level) and uc.mem_read(row+8,2)==bytes([owner,1]),'Insect final level')
             require(owner not in forge_ids and uc.mem_read(base+13,2)==bytes([1,0]) and not any(uc.mem_read(base+28,10)),'Insect final gate')
             uc.mem_write(entry+4,struct.pack('<HH',26,owner))
-            for getter,args,want in ((0xdb7e0,[],atk),(0xdb88c,[],aff),(0xdb984,[0],el),(0xdba5c,[0],power),(0xdc95c,[3],1)):
+            for getter,args,want in ((0xdb7e0,[],atk),(0xdb88c,[],aff+affinity_bonus),(0xdb984,[0],el),(0xdba5c,[0],power),(0xdc95c,[3],1)):
                 require(call(slide+getter,[entry,*args])==want,'Insect final stat')
             for coat in range(5,10):
                 require(call(slide+0xdc9d4,[entry,coat])==1+(coat==slot),'Insect specialty')
@@ -842,13 +851,26 @@ def validate(build,baseline,main,resident,report,generated=None):
             at_listed_attack=n>=len(fixtures)
             evolved=len(cases)<=n<2*len(cases) or at_listed_attack
             test_raw={8:160,9:84,11:106,12:148}.get(family,100)
-            if style == 0 and profile in ("damage","precision"):
+            if style == 0 and profile in ("power", "draw108", "strafe90", "armor90", "emergency90", "final90", "polish95"):
+                motion = {165: 190, 175: 195}.get(motion, motion+10)
+            elif style == 0 and profile == "force":
+                if motion == 165: motion = 207
+                elif motion == 175: motion = 228
+                elif hold >= 24: motion += 29
+                elif family == 14 and hold < 7: motion += 53
+            elif style == 0 and profile in ("damage","precision","handling","pivot","recovery25","guard185","steadfast"):
                 if motion == 165: motion = standard_mv
-                elif motion == 175: motion = 185 if profile == "precision" else 195
+                elif motion == 175: motion = 185 if profile in ("precision","handling","pivot","recovery25","guard185","steadfast") else 195
             if at_listed_attack:
                 test_raw=evolutions[family-1][4]
-                motion=(motion*test_raw+50)//100
+                motion=shot_power(test_raw,motion)
                 if family in (11,21): motion=(motion+1)//3
+            elif final90:
+                # Legacy fixture values for these four families already include
+                # their non-100 attack or Pierce distribution. Rebuild from MV.
+                mv = 165 if family in (8,9,11,12,21,49) else motion
+                motion = shot_power(test_raw,mv)
+                if family in (11,21,49): motion=(motion+1)//3
             half(info+30,family+25 if evolved else family)
             half(info+0x320,test_raw)
             uc.mem_write(sound_mgr+0xec,bytes(64*0x24))
@@ -911,7 +933,7 @@ def validate(build,baseline,main,resident,report,generated=None):
             require(combat('action',hunter,1,166)==0xffffffff,'pre-release evade escaped lock')
             if queued: require(combat('action',hunter,16,0)==0xffffffff,'early projectile')
             uc.mem_write(hunter+0x1c,struct.pack('<f',4))
-            charge = 64 if style==2 and rebound else (120 if family in (9,51) else 144)
+            charge = 64 if style==2 and rebound else (charge_ticks-24 if family in (9,51) else charge_ticks)
             word(hunter+0xa0,0)
             if rebound:
                 require(combat('action',hunter,64,2)==0xffffffff,'replant flinch')
@@ -964,7 +986,7 @@ def validate(build,baseline,main,resident,report,generated=None):
                 # dispatch must not compound power or apply an extra rank bonus.
                 for bonus in (-10, 6, 15, 30):
                     half(info+0x320,test_raw+bonus)
-                    expected=(standard_mv*(test_raw+bonus)+50)//100
+                    expected=shot_power(test_raw+bonus,standard_mv)
                     if family in (11,21): expected=(expected+1)//3
                     for _ in range(2):
                         combat('contact',attack)
@@ -1010,17 +1032,17 @@ def validate(build,baseline,main,resident,report,generated=None):
             require(combat('action',hunter,1,56)==0xffffffff,'premature recoil')
             require(combat('action',hunter,128,0)==0,'brace blocked pin')
             half(hunter+0xfec,0x32af); word(hunter+0x14a0,0x32af)
-            result=0xffffffff if (stamina>=120 and delay<30) or (profile=="guard" and delay>=11) else 4
+            result=0xffffffff if (stamina>=120 and delay<30) or (passive_guard and delay>=11) or (final_armor and delay>=29) else 4
             require(combat('action',hunter,64,4)==result,'wrong brace window')
             half(hunter+0x13f8,128); combat('tick',hunter); half(hunter+0x13f8,0)
             require(uc.mem_read(hunter+0xfec,2)==struct.pack('<H',0x4000) and
                     u32(uc.mem_read(hunter+0x14a0,4),0)==0x4000,'brace changed aim')
-            wind=0xffffffff if stamina>=120 and (delay>=30 or (profile=='guard' and delay>=10)) else 17
+            wind=0xffffffff if stamina>=120 and (delay>=30 or (passive_guard and delay>=10) or (final_armor and delay>=28)) else 17
             require(combat('action',hunter,64,17)==wind,'pressure window or charge reuse')
             require(combat('action',hunter,64,12)==12,'second brace in one draw')
             cost=120 if stamina>=120 else 0
             require(uc.mem_read(hunter+0x13e0,4)==struct.pack('<f',stamina-cost),'brace stamina cost')
-            for _ in range(70-delay): combat('tick',hunter)
+            for _ in range(charge_ticks//2-2-delay): combat('tick',hunter)
             require(combat('action',hunter,16,0)==0,'brace release')
             half(hunter+0x250a,0); word(hunter+0xa0,0)
             half(hunter+0x13f8,128); combat('tick',hunter); half(hunter+0x13f8,0)
@@ -1047,7 +1069,61 @@ def validate(build,baseline,main,resident,report,generated=None):
             half(hunter+0x13f8,0)
         def requested():
             return struct.unpack('<II',uc.mem_read(hunter+0xa0,8))
-        if profile == "guard":
+        if final_armor:
+            # Test the exact simulation boundary, independent of render rate.
+            def verify_final_second(style, family, rebound=False):
+                uc.mem_write(info+0x4d9,bytes([style]))
+                half(info+30,family)
+                half(hunter+0x13d6,75)
+                half(hunter+0x13f8,0)
+                half(hunter+0x1410,0)
+                uc.mem_write(hunter+0x1c,struct.pack('<f',2))
+                uc.mem_write(hunter+0x13e0,struct.pack('<ff',600,600))
+                if rebound:
+                    handling_action(1,236)
+                    combat('action',hunter,1,236)
+                handling_action(16,2)
+                require(combat('action',hunter,16,2)==2,'armor plant refused')
+                duration = 64 if rebound else 66 if family in (9,51) else 90
+                anchor = bytes(uc.mem_read(hunter+0x40,12))
+                for tick in range(duration+1):
+                    if tick:
+                        combat('tick',hunter)
+                    require(combat('root_locked',hunter)==1 and
+                            uc.mem_read(hunter+0x40,12)==anchor,'armor lost plant')
+                    if tick < 24 and rebound:
+                        continue  # Existing vault armor covers the replant.
+                    active = duration-30 <= tick < duration
+                    if tick in (duration-30, duration-1):
+                        half(hunter+0x13d6,0)
+                        require(combat('action',hunter,64,4)==4,'armor on lethal reaction')
+                        half(hunter+0x13d6,39)
+                        for group,action in ((64,6),(64,12),(64,25),(128,0),(256,0)):
+                            require(combat('action',hunter,group,action)==action,'armor overreach')
+                    hp = bytes(uc.mem_read(hunter+0x13d6,2))
+                    stamina = handling_stamina()
+                    for action in (1,2,3,4,5,17):
+                        expected = 0xffffffff if active else action
+                        require(combat('action',hunter,64,action)==expected,
+                                f'armor boundary style {style} family {family} tick {tick} action {action}')
+                    require(handling_stamina()==stamina and uc.mem_read(hunter+0x13d6,2)==hp,
+                            'armor changed stamina or HP')
+                require(combat('action',hunter,16,0)==0,'armor delayed release')
+                handling_action(16,0)
+                require(combat('action',hunter,64,4)==4,'armor persisted into recovery')
+                handling_action(64,25)
+                combat('tick',hunter)
+            for test_style in range(6):
+                verify_final_second(test_style,27)
+            for fast_family in (9,51):
+                verify_final_second(0,fast_family)
+            verify_final_second(2,27,True)
+            uc.mem_write(info+0x4d9,bytes([0]))
+            half(info+30,27)
+            half(hunter+0x13d6,75)
+            uc.mem_write(hunter+0x1c,struct.pack('<f',4))
+            checks.append(f'{slide:x}: last 30 ticks of draw armor, six styles, fast and landing, repeated hits, exclusions, HP and root')
+        if passive_guard:
             # No Brace button. Check both edges of the pull, spent protection,
             # and GU reactions that must always win. Each plant gets a fresh use.
             for style,frames,reaction,block in (
@@ -1079,7 +1155,8 @@ def validate(build,baseline,main,resident,report,generated=None):
             uc.mem_write(info+0x4d9,bytes([0]))
             half(hunter+0x13d6,75)
             checks.append(f'{slide:x}: Guild pull-only guard, all styles, single use, heavy and lethal exclusions')
-        for reaction,delay in ((12,5),(12,62),(17,64),(12,74),(17,74)):
+        for reaction,delay in ((12,5),(12,charge_ticks//2-10),(17,charge_ticks//2-8),
+                               (12,charge_ticks//2+2),(17,charge_ticks//2+2)):
             handling_action(16,2)
             uc.mem_write(hunter+0x13e0,struct.pack('<ff',600,600))
             require(combat('action',hunter,16,2)==2,'pressure plant')
@@ -1089,20 +1166,52 @@ def validate(build,baseline,main,resident,report,generated=None):
                 half(hunter+0x13f8,0)
             require(combat('action',hunter,64,25)==25,'brace stopped major knockdown')
             require(combat('action',hunter,128,0)==0,'brace stopped pin')
-            result=0xffffffff if delay<72 else reaction
+            result=0xffffffff if delay<charge_ticks//2 else reaction
             require(combat('action',hunter,64,reaction)==result,'wrong pressure expiry')
-            after_pressure = 0xffffffff if profile=="guard" and 12<=delay<72 else 4
+            after_pressure = 0xffffffff if ((passive_guard and 12<=delay<charge_ticks//2) or
+                                           (final_armor and 30<=delay<45)) else 4
             require(combat('action',hunter,64,4)==after_pressure,'pressure follow-up mismatch')
-            require(combat('action',hunter,64,17)==17,'repeated wind block')
+            repeated_wind = 0xffffffff if final_armor and 30<=delay<45 else 17
+            require(combat('action',hunter,64,17)==repeated_wind,'repeated wind block')
             half(hunter+0x13f8,0)
             require(handling_stamina()==480 and combat('root_locked',hunter)==1,'brace cost or lock')
             handling_action(64,25)
             combat('tick',hunter)
         checks.append(f'{slide:x}: Greatbow single-use pressure guard, roar, wind and full hold expiry')
+        if profile == "steadfast":
+            # At 60 Hz, the unmodified stance plants for 48 frames and draws for 240.
+            uc.mem_write(hunter+0x1c,struct.pack('<f',1))
+            for style, frames, gap, stamina, expected in (
+                    (0, 40, 0, 600, False), (0, 48, 0, 600, True), (0, 90, 14, 600, True),
+                    (0, 90, 15, 600, False), (0, 90, 0, 119, False),
+                    (0, 288, 0, 600, False), (1, 90, 0, 600, False)):
+                uc.mem_write(info+0x4d9,bytes([style]))
+                handling_action(16,2)
+                uc.mem_write(hunter+0x13e0,struct.pack('<ff',stamina,600))
+                require(combat('action',hunter,16,2)==2,'heavy brace plant')
+                for _ in range(frames): handling_edge(0)
+                require(combat('action',hunter,64,25)==25,'free knockdown protection')
+                half(hunter+0x13f8,128)
+                if gap: handling_edge(128)
+                for _ in range(gap): handling_edge(0)
+                hp = uc.mem_read(hunter+0x13d6,2)
+                result = combat('action',hunter,64,25)
+                half(hunter+0x13f8,0)
+                require(result==(0xffffffff if expected else 25),f'heavy brace {style}/{frames}/{gap}')
+                require(uc.mem_read(hunter+0x13d6,2)==hp,'heavy brace changed HP')
+                if expected:
+                    require(handling_stamina()==540,'heavy brace cost/refund')
+                    require(combat('action',hunter,64,25)==25,'second knockdown blocked')
+                    require(combat('root_locked',hunter)==1,'knockdown moved hunter')
+                handling_action(64,25)
+                combat('tick',hunter)
+            uc.mem_write(info+0x4d9,bytes([0]))
+            checks.append(f'{slide:x}: reaction 25 only on paid Guild Perfect Brace during pull')
         # Measure both sides of the input and follow-up boundaries at 60 Hz.
         uc.mem_write(hunter+0x1c,struct.pack('<f',1))
-        for gap,hit,second,delay in ((0,4,17,35),(14,12,2,35),(15,12,2,1),
-                                     (14,17,4,36),(0,17,2,4),(16,4,17,4)):
+        follow = 54 if profile in ("handling", "force") else 36
+        for gap,hit,second,delay in ((0,4,17,follow-1),(14,12,2,follow-1),(15,12,2,1),
+                                     (14,17,4,follow),(0,17,2,4),(16,4,17,4)):
             handling_action(16,2)
             uc.mem_write(hunter+0x13e0,struct.pack('<ff',600,600))
             require(combat('action',hunter,16,2)==2,'perfect plant')
@@ -1116,13 +1225,46 @@ def validate(build,baseline,main,resident,report,generated=None):
             require(combat('action',hunter,128,0)==0,'perfect blocked pin')
             require(combat('action',hunter,64,25)==25,'perfect blocked heavy reaction')
             for j in range(delay): handling_edge(128 if j==0 else 0)
-            result=0xffffffff if gap<15 and delay<36 else second
+            result=0xffffffff if gap<15 and delay<follow else second
             require(combat('action',hunter,64,second)==result,'wrong bonus stagger window')
             require(combat('action',hunter,64,2)==2,'third hit protected')
             require(handling_stamina()==expected and combat('root_locked',hunter)==1,'repeated credit or lost lock')
             handling_action(64,25); combat('tick',hunter)
         uc.mem_write(hunter+0x1c,struct.pack('<f',4))
-        checks.append(f'{slide:x}: Greatbow perfect brace 15-frame boundary, 36-frame expiry, single refund and extra stagger')
+        checks.append(f'{slide:x}: Greatbow perfect brace 15-frame boundary, {follow}-frame expiry, single refund and extra stagger')
+        if profile in ("handling", "force"):
+            # Simulate a real roll, time out its benefit, or interrupt it.
+            # Step one logic tick at a time. A queued R release must wait for
+            # the full pull even with Perfect Brace midway through the draw.
+            uc.mem_write(hunter+0x1c,struct.pack('<f',2))
+            for idle, interrupt, plant in ((0, False, 14), (24, False, 24), (0, True, 24)):
+                handling_action(1,6)
+                combat('tick',hunter)
+                if interrupt:
+                    require(combat('action',hunter,64,4)==4,'roll suppressed reaction')
+                handling_action(1,0)
+                for _ in range(idle): combat('tick',hunter)
+                handling_action(16,2)
+                uc.mem_write(hunter+0x13e0,struct.pack('<ff',600,600))
+                require(combat('action',hunter,16,2)==2,'post-roll plant refused')
+                anchor = bytes(uc.mem_read(hunter+0x40,12))
+                require(combat('action',hunter,16,0)==0xffffffff,'roll skipped draw')
+                word(hunter+0xa0,0); word(hunter+0xa4,0)
+                for i in range(plant+120):
+                    require(requested()==(0,0),'early shot after evade')
+                    if i==plant+60:
+                        half(hunter+0x13f8,128)
+                        require(combat('action',hunter,64,4)==0xffffffff,'brace during pull')
+                        half(hunter+0x13f8,0)
+                    word(hunter+0x40,0x43340000)
+                    combat('tick',hunter)
+                    require(combat('root_locked',hunter)==1 and
+                            uc.mem_read(hunter+0x40,12)==anchor,'post-roll plant moved')
+                require(requested()==(16,0),'post-roll timing or stored draw progress')
+                handling_action(64,25); combat('tick',hunter)
+                word(hunter+0xa0,0); word(hunter+0xa4,0)
+            uc.mem_write(hunter+0x1c,struct.pack('<f',4))
+            checks.append(f'{slide:x}: 14/24 tick plant, roll expiry, reaction reset, locked 120 tick pull')
         # Two simulation ticks per fixture tick. Tap R on either side of
         # the 12-tick gate. Verify real action requests, including cancellation.
         word(hunter+0x114c,1)
@@ -1138,12 +1280,14 @@ def validate(build,baseline,main,resident,report,generated=None):
                 require(combat('action',hunter,64,4)==0xffffffff,'perfect denied')
                 require(combat('action',hunter,64,2)==0xffffffff,'perfect bonus denied')
                 half(hunter+0x13f8,0)
-            for _ in range(72): combat('tick',hunter)
+            for _ in range(charge_ticks//2): combat('tick',hunter)
             require(combat('action',hunter,16,0)==0,'replant test launch')
             handling_action(16,0)
             if mode!='no_arrow': combat('arrow',shell)
             word(hunter+0xa0,0); word(hunter+0xa4,0)
             recovery=(26 if profile == "recovery" else 32) - (8 if perfect else 0)
+            if profile in ("handling", "force", "recovery25"):
+                recovery = 18 if perfect else 24
             for tick in range(0,recovery,2):
                 require(requested()==(0,0),'replant skipped recovery')
                 edge=0
@@ -1162,6 +1306,102 @@ def validate(build,baseline,main,resident,report,generated=None):
             word(hunter+0xa0,0); word(hunter+0xa4,0)
             combat('tick',hunter)
             require(requested()==(0,0),'repeated R buffer')
+        if profile in ("strafe90", "armor90", "emergency90", "final90", "polish95"):
+            # The shell must exist and the plant must be over before a lateral
+            # input can move the hunter. Check both directions and a turned shot.
+            stride = 24 if final90 else 16
+            travel = stride*16
+            for stick, case, dt, delta in (
+                    (32768, "left", 1, (travel, 0)), (0, "right", 4, (-travel, 0)),
+                    (32768, "turned", 2, (0, -travel)), (16384, "forward", 2, (0, 0)),
+                    (0, "no arrow", 2, (0, 0)), (0, "neutral", 2, (0, 0)),
+                    (0, "interrupt", 2, (0, 0)), (0, "release stick", 2, (-3*stride, 0))):
+                handling_action(16,2)
+                half(hunter+0x1410,0)
+                half(hunter+0x13d6,75)
+                uc.mem_write(hunter+0x13e0,struct.pack('<ff',600,600))
+                uc.mem_write(hunter+0x1c,struct.pack('<f',2))
+                root=struct.pack('<fff',100,25,100)
+                uc.mem_write(hunter+0x40,root)
+                q=2**-.5 if case=="turned" else 0
+                uc.mem_write(hunter+0x50,struct.pack('<ffff',0,q,0,q or 1))
+                require(combat('action',hunter,16,2)==2,'strafe plant')
+                half(hunter+0x140c,stick)
+                half(hunter+0x1410,127 if case!="neutral" else 0)
+                for i in range(90):
+                    combat('tick',hunter)
+                    require(uc.mem_read(hunter+0x40,12)==root,'strafed during draw')
+                require(combat('action',hunter,16,0)==0,'strafe launch')
+                handling_action(16,0)
+                if case!="no arrow": combat('arrow',shell)
+                uc.mem_write(hunter+0x1c,struct.pack('<f',dt))
+                for frame in range(0,64,dt):
+                    if frame==6 and case=="interrupt": handling_action(64,4)
+                    if frame==12 and case=="release stick": half(hunter+0x1410,0)
+                    combat('tick',hunter)
+                    if frame+dt<=6:
+                        require(uc.mem_read(hunter+0x40,12)==root,'early strafe')
+                x,y,z=struct.unpack('<fff',uc.mem_read(hunter+0x40,12))
+                require(abs(x-100-delta[0])<.01 and abs(z-100-delta[1])<.01 and y==25,
+                        f'strafe {case}: {x}, {y}, {z}')
+                half(hunter+0x1410,0)
+                handling_action(64,4)
+                combat('tick',hunter)
+            uc.mem_write(hunter+0x1c,struct.pack('<f',4))
+            checks.append(f'{slide:x}: 90-tick draw and post-launch strafe, both sides, turn, neutral, interruption, release and no shell')
+            # Replay shot 6 from the Rathian field run at its actual final yaw.
+            # Check the incremental contribution of the weapon even if another
+            # system displaces the root before the hit reaction becomes visible.
+            def verify_rathian_direction():
+                from math import cos, sin, tau
+                yaw = 55091
+                angle = yaw*tau/65536
+                saved = {offset: bytes(uc.mem_read(hunter+offset, size))
+                         for offset,size in ((0x1c,4),(0x40,32),(0xfec,2),(0x13d6,2),
+                                             (0x13e0,8),(0x140c,6),(0x14a0,4))}
+                for side, dt, impact in ((1, 1, False), (-1, 2, False), (-1, 4, False),
+                                         (1, 2, True), (-1, 2, True)):
+                    handling_action(16,2)
+                    half(hunter+0xfec, yaw)
+                    half(hunter+0x13d6, 100)
+                    half(hunter+0x1410, 0)
+                    uc.mem_write(hunter+0x13e0,struct.pack('<ff',600,600))
+                    uc.mem_write(hunter+0x1c,struct.pack('<f',2))
+                    root = struct.pack('<fff',1916,-15,2921)
+                    uc.mem_write(hunter+0x40,root)
+                    uc.mem_write(hunter+0x50,struct.pack('<ffff',0,sin(angle/2),0,cos(angle/2)))
+                    require(combat('action',hunter,16,2)==2,'Rathian plant')
+                    for _ in range(90):
+                        combat('tick',hunter)
+                        require(uc.mem_read(hunter+0x40,12)==root,'Rathian draw drift')
+                    require(combat('action',hunter,16,0)==0,'Rathian launch')
+                    handling_action(16,0)
+                    combat('arrow',shell)
+                    uc.mem_write(hunter+0x1c,struct.pack('<f',dt))
+                    half(hunter+0x140c,32768 if side==1 else 0)
+                    half(hunter+0x1410,127)
+                    for frame in range(0,48,dt):
+                        if impact and frame==8:
+                            # Synthetic outside push. Do not attribute the push to the stick.
+                            uc.mem_write(hunter+0x40,struct.pack('<fff',1939,-25,2996))
+                        if impact and frame==10:
+                            handling_action(64,25)
+                        x,y,z = struct.unpack('<fff',uc.mem_read(hunter+0x40,12))
+                        combat('tick',hunter)
+                        a,b,c = struct.unpack('<fff',uc.mem_read(hunter+0x40,12))
+                        count = sum(3 <= t < 19 for t in range(frame//2,(frame+dt)//2))
+                        expected = 0 if impact and frame>=10 else count*side*stride
+                        lateral = (a-x)*cos(angle)-(c-z)*sin(angle)
+                        forward = (a-x)*sin(angle)+(c-z)*cos(angle)
+                        require(abs(lateral-expected)<.01 and abs(forward)<.01 and y==b,
+                                f'Rathian direction {side} frame {frame} dt {dt} impact {impact}')
+                    half(hunter+0x1410,0)
+                    handling_action(64,4)
+                    combat('tick',hunter)
+                for offset,data in saved.items():
+                    uc.mem_write(hunter+offset,data)
+            verify_rathian_direction()
+            checks.append(f'{slide:x}: Rathian yaw 55091, both sides, 1/2/4 frame steps, external push and hit stop')
         word(hunter+0x114c,0)
         checks.append(f'{slide:x}: Greatbow 120-frame Brace, perfect recovery, late R replant and cancellation')
         for facing,target,strength,expected in ((0,4096,40,2560),(0,-4096,40,-2560),
@@ -1177,7 +1417,7 @@ def validate(build,baseline,main,resident,report,generated=None):
         uc.mem_write(hunter+0x13e0,struct.pack('<ff',600,600))
         require(combat('action',hunter,16,2)==2,'early recoil fixture')
         word(hunter+0xa0,0);word(hunter+0xa4,0)
-        for _ in range(72):combat('tick',hunter)
+        for _ in range(charge_ticks//2):combat('tick',hunter)
         require(combat('action',hunter,16,0)==0,'early recoil release')
         handling_action(16,0);combat('arrow',shell)
         uc.mem_write(hunter+0x1c,struct.pack('<f',2))
@@ -1205,14 +1445,14 @@ def validate(build,baseline,main,resident,report,generated=None):
             require(handling_stamina()==540,'perfect refund or double brace debit')
             word(hunter+0xa0,0); word(hunter+0xa4,0)
             require(combat('action',hunter,16,0)==0xffffffff,'early release escaped')
-            for i in range(70):
+            for i in range(charge_ticks//2-2):
                 half(hunter+0xfec,0x529e)
                 combat('tick',hunter)
                 require(combat('root_locked',hunter)==1 and
                         u32(uc.mem_read(hunter+0x14a0,4),0)==expected,'draw yaw drift')
             require(requested()==(0,0),'shortened normal draw')
             combat('tick',hunter)
-            require(requested()==(16,0),'draw did not finish after 144 ticks')
+            require(requested()==(16,0),f'draw did not finish after {charge_ticks} ticks')
             require(combat('action',hunter,16,0)==0,'launch rejected')
             handling_action(16,0)
             word(hunter+0xa0,0); word(hunter+0xa4,0)
@@ -1251,19 +1491,19 @@ def validate(build,baseline,main,resident,report,generated=None):
                 word(hunter+0x114c,0)
             handling_action(1,56);combat('tick',hunter)
             half(hunter+0x1410,0)
-        checks.append(f'{slide:x}: Greatbow stick heading, 144-tick lock, same-frame brace, recovery and melee links')
+        checks.append(f'{slide:x}: Greatbow stick heading, {charge_ticks}-tick lock, same-frame brace, recovery and melee links')
         # Normal forced reactions can still break the stance. Exhaustion itself
         # must not move the hunter, bypass the plant, or cause a second shot.
         half(info+30,27)
         half(info+0x320,130)
         uc.mem_write(info+0x4d9,b'\x00')
-        for stamina, hold, mv in ((0,0,132),(600,90,132),(600,76,160)):
+        for stamina, hold, mv in ((0,0,132),(600,90,132),(600,76,164 if profile in ("power", "draw108", "strafe90", "armor90", "emergency90", "final90", "polish95") else 173 if profile == "force" else 160)):
             uc.mem_write(hunter+0x13e0,struct.pack('<ff',stamina,600))
             uc.mem_write(sound_mgr+0xec,bytes(64*0x24))
             require(combat('action',hunter,16,2)==2,'fatigue plant')
             half(hunter+0x2506,16); half(hunter+0x250a,2)
             word(hunter+0xa0,0)
-            for _ in range((144+hold)//2-1): combat('tick',hunter)
+            for _ in range((charge_ticks+hold)//2-1): combat('tick',hunter)
             require(combat('root_locked',hunter)==1 and u32(uc.mem_read(hunter+0xa0,4),0)==0,
                     'fatigue early release or loss of root lock')
             combat('tick',hunter)
@@ -1271,7 +1511,7 @@ def validate(build,baseline,main,resident,report,generated=None):
             require(combat('action',hunter,16,0)==0,'fatigue release')
             half(hunter+0x250a,0); combat('arrow',shell)
             word(attack+0x48,0); combat('contact',attack)
-            require(int.from_bytes(uc.mem_read(attack+0x38,2),'little')==(130*mv+50)//100,'fatigue damage')
+            require(int.from_bytes(uc.mem_read(attack+0x38,2),'little')==shot_power(130,mv),'fatigue damage')
             for _ in range(20): combat('tick',hunter)
         checks.append(f'{slide:x}: stamina depletion, strain, hold limit and lock through release')
         # Inventory is sampled before GU consumes the last unit. Simulate
@@ -1288,7 +1528,7 @@ def validate(build,baseline,main,resident,report,generated=None):
             half(hunter+0x2506,16); half(hunter+0x250a,2)
             require(combat('action',hunter,16,2)==2,'coating plant')
             require(combat('action',hunter,16,0)==0xffffffff,'shortened draw')
-            for _ in range(72 if family!=51 else 60): combat('tick',hunter)
+            for _ in range(charge_ticks//2 if family!=51 else charge_ticks//2-12): combat('tick',hunter)
             require(combat('action',hunter,16,0)==0,'coated release')
             word(hunter+0x2b78,74); half(hunter+0x250a,0)
             combat('arrow',shell)
@@ -1297,7 +1537,7 @@ def validate(build,baseline,main,resident,report,generated=None):
             combat('contact',attack)
             require(int.from_bytes(uc.mem_read(attack+0x50,2),'little')==expected,
                     f'coating amount {family}/{coat}')
-            base_power = (130*standard_mv+50)//100
+            base_power = shot_power(130,standard_mv)
             ammo_power = ((base_power+1)//3 if family in (11,21,49) else
                           (base_power*112+50)//100 if coat==0 else base_power)
             require(int.from_bytes(uc.mem_read(attack+0x38,2),'little')==ammo_power,
@@ -1319,7 +1559,7 @@ def validate(build,baseline,main,resident,report,generated=None):
         half(info+30,27); half(info+0x320,130)
         def style_ticks(n):
             for _ in range(n): combat('tick',hunter)
-        def style_shot(style, mv, *, frames=72, hold=0, press=-1, post=None, miss=False):
+        def style_shot(style, mv, *, frames=charge_ticks//2, hold=0, press=-1, post=None, miss=False):
             uc.mem_write(info+0x4d9,bytes([style]))
             uc.mem_write(hunter+0x13e0,struct.pack('<ff',300,600))
             half(hunter+0x2506,16); half(hunter+0x250a,2)
@@ -1335,16 +1575,68 @@ def validate(build,baseline,main,resident,report,generated=None):
                 word(attack+0x48,0)
                 for _ in range(2): combat('contact',attack)
                 power=int.from_bytes(uc.mem_read(attack+0x38,2),'little')
-                require(power==(130*mv+50)//100,f'style {style}: power {power}, expected MV {mv}')
+                require(power==shot_power(130,mv),f'style {style}: power {power}, expected MV {mv}')
             if post:
                 word(hunter+0xa0,0)
                 style_ticks(2); half(hunter+0x13f8,256); style_ticks(1); half(hunter+0x13f8,0)
                 require(struct.unpack('<II',uc.mem_read(hunter+0xa0,8))==post,'style follow-through')
                 half(hunter+0x2506,1); half(hunter+0x250a,0)
             style_ticks(20)
-        style_shot(0,190,hold=76,press=86)
-        style_shot(0,160,hold=76,press=74)
-        style_shot(0,132,hold=90,press=86)
+        if profile in ("emergency90", "final90", "polish95"):
+            def verify_emergency(style, family, elapsed, rebound=False, action=0, tired=False):
+                uc.mem_write(info+0x4d9,bytes([style]))
+                half(info+30,family)
+                half(hunter+0x13d6,75)
+                half(hunter+0x13f8,0)
+                uc.mem_write(hunter+0x1c,struct.pack('<f',2))
+                uc.mem_write(hunter+0x13e0,struct.pack('<ff',600,600))
+                if rebound:
+                    handling_action(1,236)
+                    combat('action',hunter,1,236)
+                handling_action(16,2)
+                require(combat('action',hunter,16,2)==2,'emergency plant refused')
+                anchor=bytes(uc.mem_read(hunter+0x40,12))
+                for _ in range(elapsed):
+                    combat('tick',hunter)
+                require(combat('root_locked',hunter)==1 and
+                        uc.mem_read(hunter+0x40,12)==anchor and
+                        combat('action',hunter,1,6)==0xffffffff,'moved before release')
+                if tired:
+                    uc.mem_write(hunter+0x13e0,struct.pack('<f',0))
+                result=combat('action',hunter,16,action)
+                if elapsed<45 or tired:
+                    require(result==0xffffffff,'early emergency shot')
+                    combat('tick',hunter)
+                    require(combat('action',hunter,16,action)==0xffffffff,'queued tap became emergency')
+                else:
+                    require(result==action,f'emergency release refused {style}/{family}/{elapsed}')
+                    handling_action(16,action)
+                    require(combat('action',hunter,64,4)==4,'armor persisted after emergency')
+                    combat('arrow',shell)
+                    word(attack+0x48,0)
+                    combat('contact',attack)
+                    power=int.from_bytes(uc.mem_read(attack+0x38,2),'little')
+                    require(power==shot_power(130,95),f'emergency contact power {power}')
+                    require(combat('action',hunter,16,0)!=0,'duplicate emergency shot')
+                handling_action(64,25)
+                combat('tick',hunter)
+            for boundary in (44,45):
+                for test_style in range(6):
+                    verify_emergency(test_style,27,boundary)
+                for fast_family in (9,51):
+                    verify_emergency(0,fast_family,boundary)
+                verify_emergency(2,27,boundary,True)
+            verify_emergency(0,27,89,action=1)
+            verify_emergency(0,27,60,tired=True)
+            verify_emergency(0,9,65)
+            verify_emergency(2,27,63,True)
+            uc.mem_write(info+0x4d9,bytes([0]))
+            half(info+30,27)
+            uc.mem_write(hunter+0x1c,struct.pack('<f',4))
+            checks.append(f'{slide:x}: emergency release boundaries, lock, armor exit, 95 MV and no duplicate')
+        style_shot(0,219 if profile == "force" else 190,hold=76,press=charge_ticks//2+14)
+        style_shot(0,164 if profile in ("power", "draw108", "strafe90", "armor90", "emergency90", "final90", "polish95") else 173 if profile == "force" else 160,hold=76,press=charge_ticks//2+2)
+        style_shot(0,132,hold=90,press=charge_ticks//2+14)
         uc.mem_write(hunter+0x2758,struct.pack('<6H',0,235,0,250,250,0))
         style_shot(1,175,post=(16,8))
         require(struct.unpack('<3H',uc.mem_read(hunter+0x2758,6))==(30,250,0),'Art cap or repeat credit')
@@ -1436,7 +1728,12 @@ def validate(build,baseline,main,resident,report,generated=None):
                 half(hunter+0x13f8,[8,2,1][n])
                 require(combat('action',hunter,16,29)==0xffffffff,'stacked Arts')
                 half(hunter+0x13f8,0)
-                style_ticks(72)
+                if profile in ("emergency90", "final90", "polish95"):
+                    style_ticks(24)
+                    require(combat('action',hunter,16,0)==0xffffffff,'emergency consumed Art')
+                    style_ticks(charge_ticks//2-24)
+                else:
+                    style_ticks(charge_ticks//2)
                 require(combat('action',hunter,16,0)==0,'Art release')
                 uc.mem_write(shot+0x21,bytes([1,15 if n!=1 else 1]))
                 call(tfbase+r['symbols']['ff_gb_pattern'],[shot])
@@ -1452,7 +1749,7 @@ def validate(build,baseline,main,resident,report,generated=None):
                 uc.mem_write(hunter+0x2758,struct.pack('<3H',500,511,521))
                 style_ticks(1)
                 require(uc.mem_read(hunter+0x2758,6)==credit,'Art hits must not recharge Arts')
-                power=(130*[245+35*tier,100+15*tier,145+15*tier][n]+50)//100
+                power=shot_power(130,[245+35*tier,100+15*tier,145+15*tier][n])
                 require(int.from_bytes(uc.mem_read(attack+0x38,2),'little')==power,'Art rank power')
                 if n==0:
                     require(int.from_bytes(uc.mem_read(attack+0x9c,2),'little')==2*power,'part damage')
@@ -1460,7 +1757,7 @@ def validate(build,baseline,main,resident,report,generated=None):
                     for j in range(4):
                         word(attack+0x48,4); half(attack+0x50,90)
                         combat('contact',attack,0)
-                        reduced=(130*(50+10*tier)+50)//100
+                        reduced=shot_power(130,50+10*tier)
                         require(int.from_bytes(uc.mem_read(attack+0x38,2),'little')==reduced,'Siegebreaker repeat power')
                         require(not u32(uc.mem_read(attack+0x48,4),0)&4,'repeat coating')
                 style_ticks(20)
@@ -1488,8 +1785,68 @@ def validate(build,baseline,main,resident,report,generated=None):
             require(max(abs(a-b) for a,b in zip(local,expected))<.001,
                     'idle string did not return to the line between the limb tips')
         checks.append(f'{slide:x}: released string stays straight as the upper limb rotates')
+        if profile == "polish95":
+            # Exercise the render hook independently of the game-only PEL
+            # spawner. Use the same four-slot layout as Greatbow Feedback.
+            state=next(a for a in (tfbase+172984+i*396 for i in range(4))
+                       if u32(uc.mem_read(a,4),0)==hunter)
+            snapshot=bytes(uc.mem_read(state,396))
+            uc.mem_write(0x20074000+16,struct.pack('<16f',*identity))
+            uc.mem_write(state+24,struct.pack('<7f',0,0,0,0,0,0,1))
+            uc.mem_write(state+56,struct.pack('<I3f',1,100,120,0))
+            word(state+4,4); word(state+184,1); word(state+100,0)
+            def render_grip():
+                uc.mem_write(part+64,struct.pack('<8f',0,0,0,0,0,0,0,1))
+                combat('plant_grip',part,hunter)
+                return struct.unpack('<f',uc.mem_read(part+64,4))[0]
+            require(render_grip()==100,'grip slipped before shell spawn')
+            require(abs(struct.unpack('<f',uc.mem_read(joints+404,4))[0]-expected[1])>1,
+                    'string came loose before shell launch')
+            word(state+184,0); word(state+100,1)
+            for age in range(6):
+                word(state+192,age+1 if age<5 else 0)
+                word(state+8,age+1)
+                x=24*max(0,age-2)
+                uc.mem_write(hunter+64,struct.pack('<3f',x,0,0))
+                t=1-age/5
+                weight=t*t*(3-2*t)
+                require(abs(render_grip()-(100+x)*weight)<.001,'grip recovery or lateral tracking')
+                hand=struct.unpack('<f',uc.mem_read(joints+720,4))[0]
+                require(abs(hand+17*(1-weight))<.001,'hand and grip easing disagree')
+                local=struct.unpack('<3f',uc.mem_read(joints+400,12))
+                require(max(abs(a-b) for a,b in zip(local,expected))<.001,'release string lag')
+            word(state+4,2);render_grip()
+            word(state+4,0);word(hunter+0x494,0);render_grip()
+            word(hunter+0x494,0x20074000);render_grip()
+            require(struct.unpack('<3f',uc.mem_read(joints+720,12))==(-17,-18,-30),
+                    'lost grip reset after interruption')
+            # On flat terrain the 1.65x limb used to dip below the boots
+            # as soon as the shorter carry motion took over.
+            handling_action(1,0)
+            word(hunter+0x114c,1)
+            uc.mem_write(hunter+0x2505,b'\0')
+            uc.mem_write(part+0x60,struct.pack('<f',1.65))
+            uc.mem_write(0x20074000+68,struct.pack('<f',100))
+            render_grip()
+            x,y,z,w=struct.unpack('<4f',uc.mem_read(part+80,16))
+            tip_y=100+1.65*(-108.38641*(1-2*(x*x+z*z))+16*(y*z-w*x))
+            require(4<=tip_y<10 and abs(x*x+y*y+z*z+w*w-1)<.0001,
+                    'carry tip clearance or rotation normalization')
+            require(struct.unpack('<3f',uc.mem_read(part+64,12))==(0,0,0),'carry moved grip')
+            for action in (0,5,12):
+                handling_action(16,action)
+                render_grip()
+                require(struct.unpack('<4f',uc.mem_read(part+80,16))==(x,y,z,w),
+                        'lost tip clearance during return to idle')
+            uc.mem_write(hunter+0x2505,b'\2')
+            render_grip()
+            require(struct.unpack('<4f',uc.mem_read(part+80,16))==(0,0,0,1),'airborne carry override')
+            uc.mem_write(state,snapshot)
+            checks.append(f'{slide:x}: v0.9.5 shell-timed string, moving grip, interrupted pose reset')
         checks.append(f'{slide:x}: base and final forms in six Greatbow styles plant, lock, release, and resolve arrow contact')
         checks.append(f'{slide:x}: 21 final forms at listed raw plus manual precision, overdraw and Adept shots')
+        if final90:
+            checks.append(f'{slide:x}: v0.9.0 +10 affinity, 125% arrow power, 384-unit strafe')
         traces.append({'main_slide':hex(slide),'greatbow_contacts':matched,'entries_observed':sorted(set(visited)),
                        'main_relative_relocations':nrel,'main_symbol_relocations_not_exercised':ignored})
     result={'status':'passed','full_game_tested':False,'playable':False,'native_instructions_executed':True,

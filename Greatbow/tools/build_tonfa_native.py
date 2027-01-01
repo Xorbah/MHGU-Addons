@@ -14,7 +14,7 @@ import struct
 import nso
 from weapon_icons import layout as icon_layout, reservations
 
-BALANCE_PROFILES = ("control", "damage", "velocity", "recovery", "guard", "precision")
+BALANCE_PROFILES = ("control", "damage", "velocity", "recovery", "guard", "precision", "handling", "force", "pivot", "recovery25", "guard185", "steadfast", "power", "draw108", "strafe90", "armor90", "emergency90", "final90", "polish95")
 
 def build(baseline,main,zig,output,balance="control"):
     if balance not in BALANCE_PROFILES:
@@ -116,9 +116,15 @@ def build(baseline,main,zig,output,balance="control"):
         obj=output/(source+'.o')
         # Keep the Greatbow code within the resident module's fixed page budget.
         opt=['-Oz'] if source.endswith('.c') else []
-        if source in ("greatbow.c", "greatbow_combat.c") and balance != "control":
+        if source in ("greatbow.c", "greatbow_combat.c"):
             opt.append("-flto")
-        if source == 'greatbow_combat.c' and balance != "control":
+        if source == 'tonfa_routes.S' and balance in ('handling', 'force', 'pivot', 'recovery25', 'guard185', 'steadfast', 'power', 'draw108', 'strafe90', 'armor90', 'emergency90', 'final90', 'polish95'):
+            opt.append("-DGB_COMPACT_RESUME=1")
+        if balance == "polish95" and source == "greatbow_combat.c":
+            opt.append("-DGB_TEST_POLISH95=1")
+        if balance in ("final90", "polish95") and source in ("greatbow_native.c", "greatbow.c", "greatbow_combat.c"):
+            opt.append("-DGB_TEST_FINAL90=1")
+        elif source == 'greatbow_combat.c' and balance != "control":
             opt.append("-DGB_TEST_"+balance.upper()+"=1")
         subprocess.run(common+opt+['-c',str(ROOT/'module'/source),'-o',str(obj)],check=True)
         objects.append(str(obj))

@@ -30,13 +30,19 @@ def roster():
             yield quest, kind, 0, "field-1"
 
 
-def validate(d, log, *, camp_slots=None, expected_build=BUILDS["revised"]):
+def validate(d, log, *, camp_slots=None, expected_build=BUILDS["revised"], field90=False, expected_affinity=80):
     cfg = d["setup"]
     quest, style = d["quest"], d["style"]
-    name, species, area, stage = QUESTS[quest]
     kind, family, level = cfg["gear"]
     enhanced = cfg["policy"] == "field-1"
-    require((quest, kind, style, cfg["policy"]) in set(roster()), "Unknown trial")
+    if field90:
+        from audit_greatbow_roster import QUESTS as FIELD_QUESTS
+        require(quest in (807, 910, 1006) and kind in (9, 11, 17, 26)
+                and enhanced and style == 0 and camp_slots is not None, "Unknown strafe trial")
+        name, species, area, stage = FIELD_QUESTS[quest]
+    else:
+        require((quest, kind, style, cfg["policy"]) in set(roster()), "Unknown trial")
+        name, species, area, stage = QUESTS[quest]
     require(cfg["build"] == expected_build and cfg["duration"] == 3100 and
             (cfg["quest"], cfg["area"], cfg["stage"], d["species"]) ==
             (quest, 0 if camp_slots is not None else area, stage, species), "Wrong quest or build")
@@ -60,7 +66,7 @@ def validate(d, log, *, camp_slots=None, expected_build=BUILDS["revised"]):
                               13: [101, 99]}.get(kind, [0, 0]),
             "Wrong starting ammunition")
     if kind == 26:
-        require(d["attack"][:2] == [99, 80], "Unexpected Greatbow attack or affinity")
+        require(d["attack"][:2] == [99, expected_affinity], "Unexpected Greatbow attack or affinity")
     slots = list(art_slots(style)) if enhanced and kind == 26 else [0]*3
     if camp_slots is not None:
         slots = list(camp_slots)

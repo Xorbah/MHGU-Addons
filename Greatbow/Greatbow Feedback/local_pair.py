@@ -2,7 +2,8 @@
 import hashlib, os, re, struct, subprocess
 from pathlib import Path
 root = Path(os.environ["GREATBOW_LAB_ROOT"]).resolve()
-game = root / "Greatbow"
+candidate = os.environ.get("GREATBOW_RC_PROFILE")
+game = Path(candidate).resolve() if candidate else root / "Greatbow"
 work = root / "work/greatbow-hunt-01"
 trial = os.environ.get("GREATBOW_PAIR_TRIAL", "network-review")
 if not re.fullmatch(r"network-review(?:-[a-zA-Z0-9]+)*", trial):
@@ -51,7 +52,13 @@ def launch(i, *, pivot_trial=False):
     assert sha(exe)=='4870d49c44e13779618207fd67993d04ce104b30b813cea3758a57a1f6e00941'
     assert sha(lane/'mhgugame.dll')=='44ccf0dfea931f9e24eb76b77e6c44a88593ea157b84e2202488812c70b9bfef'
     assert sha(lane/'data/exefs/main')=='b3935415499549adaf4c0e89822831daa175cfd456a7990791c79be3997645ef'
-    assert sha(game/'mods/MHGU Definitive Edition/exefs/subsdk3')=='f94bca3825a3678eb6a9c2af5b79212f1e474cc7f1fed2d6dbff9deab0fd03d2'
+    native = game/'mods/MHGU Definitive Edition/exefs/subsdk3'
+    if candidate:
+        assert sha(native)=='08740a8fc803454c0e41d748f5e4bc13dd5656bcdd36461c6189e01856f1a04d'
+        assert sha(game/'engine_modules/GreatbowFeedback/GreatbowFeedback.dll')=='9807f226f438903165d7aafa92b5235166afa5a067271efb17a26ee593e51c2f'
+        assert 'GREATBOW_TEST_MODULES' not in os.environ
+    else:
+        assert sha(native)=='f94bca3825a3678eb6a9c2af5b79212f1e474cc7f1fed2d6dbff9deab0fd03d2'
     save = home/'save/save_0'
     save.mkdir(parents=True)
     for name in ['system','system_backup']:

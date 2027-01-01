@@ -1,5 +1,5 @@
 #version 450
-layout(push_constant) uniform Data { vec4 rect; vec4 gauge; uvec4 letters[4]; } hud;
+layout(push_constant) uniform Data { vec4 rect; vec4 gauge; uvec4 letters[4]; vec4 timing; } hud;
 layout(location=0) in vec2 pos;
 layout(location=0) out vec4 result;
 
@@ -17,6 +17,7 @@ void main(){
     vec3 ivory=vec3(1,.935,.74),jade=vec3(.38,1,.86),iron=vec3(.62,.65,.66);
     vec3 hot=mode==2?vec3(1,.8,.24):mode==3?vec3(1,.46,.12):
              mode==4?vec3(1,.23,.18):mode==0?ivory:vec3(.48,.84,1);
+    if(hud.timing.y>0.)hot=vec3(1.,.74,.38);
     vec3 edge=flash>0.?jade:guard==1?vec3(.48,.84,1):guard==2?jade:
               guard==4?vec3(.92,.75,.47):guard>=3?iron:ivory;
     float rim=max(abs(p.y)-26.,abs(p.x)+abs(p.y)*.62-166.);
@@ -40,6 +41,13 @@ void main(){
     if(mode>=2 && abs(p.y-10.)<6. && abs(p.x-tip+10.+abs(p.y-10.))<2.)col=hot;
     if(mode>=3 && mode<=4 && p.x>-136. && p.x<-26. && abs(p.y-10.)<3. &&
        mod(p.x+p.y,14.)<4.)col=ink;
+    // Brass ticks bracket the early-release point. Two jade chevrons
+    // identify passive armor separately from the paid Brace shield.
+    float notch=-132.+126.*hud.timing.x;
+    if(hud.timing.x>0. && abs(p.x-notch)<1.5 && abs(abs(p.y-10.)-6.)<2.)
+        col=hud.timing.y>0.?ivory:vec3(.87,.65,.38);
+    if(hud.timing.z>0. && abs(p.x+18.)<=8. &&
+       abs(abs(p.y+8.-.55*abs(p.x+18.)+2.)-3.5)<1.6)col=jade;
     if(label(p-vec2(-136,-14),0))col=hot;
     if(mode==2 && diamond(p-vec2(-18,-8))<7.)col=ivory;
     if((mode==3 || mode==4) && abs(p.x+18.)<2. &&

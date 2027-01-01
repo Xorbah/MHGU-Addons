@@ -1,4 +1,4 @@
-"""Build the Greatbow 0.1.1 binary delta from a verified development profile."""
+"""Build the Greatbow 1.0.0-rc.1 binary delta from a verified development profile."""
 import argparse
 import gzip
 import hashlib
@@ -43,9 +43,11 @@ def build(game, dependencies, out):
     rom = game / 'data/romfs/nativeNX'
     mods = game / 'mods'
     native = mods / DE / 'exefs'
-    anim = mods / 'Greatbow Animation/romfs/nativeNX'
-    icons = mods / 'Tonfa Equipment Icon/romfs/nativeNX'
-    assert digest((native/'subsdk3').read_bytes()).hex() == 'f94bca3825a3678eb6a9c2af5b79212f1e474cc7f1fed2d6dbff9deab0fd03d2'
+    # The verified release candidate stages all 58 archives together.
+    anim = icons = mods / DE / 'romfs/nativeNX'
+    if len(list((anim/'arc/weapon/w10').glob('*.arc'))) != 55:
+        raise ValueError('Expected all 55 Greatbow models')
+    assert digest((native/'subsdk3').read_bytes()).hex() == '08740a8fc803454c0e41d748f5e4bc13dd5656bcdd36461c6189e01856f1a04d'
     with gzip.GzipFile(filename='', fileobj=out, mode='wb', compresslevel=6, mtime=0) as stream:
         put = stream.write
         def number(i):

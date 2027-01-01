@@ -11,6 +11,7 @@ static const NativeMap images[]={
     {135360,"f94bca3825a3678eb6a9c2af5b79212f1e474cc7f1fed2d6dbff9deab0fd03d2",0x5264,0x5368},
     {135728,"797c1f80990c32934b7c651d9214bcd4518f6b0addfac58ffb57107e3569075f",0x53d4,0x54d8},
     {135988,"624294445110040d108b3e915f3649ae3508f4eaff8503e778f9fe465fd785be",0x54ec,0x55f0},
+    {135904,"53b7d6a5edd2ae8e6f5b264babe0a19e16e3f8abd47494bd3a80788520901d80",0x5118,0x5488},
 #ifdef GB_GUILD_TRIALS
     // Pinned Guild damage, velocity and recovery images, in that order.
     {136008,"090b4e4e77f9adadfd0323c05277d93e45f385acce98c2577c3a06add26195ba",0x5118,0x5460},
@@ -21,8 +22,41 @@ static const NativeMap images[]={
     {136008,"d846e8954ad65b274c177f221f7a39a030897b0e4dbf63fddd73d2b38b75ae92",0x5118,0x5460}
 #endif
 };
+#ifdef GB_GUILD_TRIALS
+// Matched Guild comparison. Both handling variants use the faster pivot.
+static const NativeMap strafe90_image={134816,"1e5e2aadc939b6dc4ce7b4da84fd8a2720b454153b5f6f84fc85fcc249d5f328",0x4bf8,0x4f68};
+static const NativeMap armor90_image={135096,"cb107fe98de5ad05225f744dd04089deced933e5bec5365e527f8b3a55031a6d",0x4bf8,0x4f68};
+static const NativeMap emergency90_image={135260,"d9477d3cd3a8fa973389a6090bfd0adb5e32529ba50bc1e773f491809838835f",0x4bf8,0x4f68};
+static const NativeMap final90_image={135256,"0ed9539259e97083e4bf3bb8dfdbb0b9f098c9b5d894869a5da7e4b4457f3d0d",0x4bfc,0x4f6c};
+static const NativeMap polish95_image={135892,"08740a8fc803454c0e41d748f5e4bc13dd5656bcdd36461c6189e01856f1a04d",0x4bfc,0x4f6c};
+static const NativeMap draw108_image={134560,"c7d883d6ab3995432d451318e556c579ef139ea0af2a6e040bddef8ab45a3d7d",0x4af8,0x4e68};
+static const NativeMap power_image={134616,"428048fafe7d1f76b95f6b5660a12db279543da3f913159ee56fc98f38b84284",0x4b30,0x4ea0};
+static const NativeMap precision_image={136028,"390f0096ae65093c29bd706a8b31124846bade208214712b5005dc9c12ace03c",0x5118,0x5488};
+static const NativeMap steadfast_image={134676,"6c4c63ce60f1c74b40fe149e7679dd61c3f39e9e3b40f167411045777fdd9e15",0x4b30,0x4ea0};
+static const NativeMap guard185_image={134648,"ab533b3416bc70022bb901c9686362ee22c389f53099825e178f58c24e19d4c7",0x4b30,0x4ea0};
+static const NativeMap pivot_image={134516,"d66d9a38e2860514628196fbf8781f9d0dc2aa61ee09b8b23dd75b2e12c84de6",0x4b30,0x4ea0};
+static const NativeMap recovery25_image={134652,"aac21349068e713211ee9a47860026bbc28f8cecfd1faa516a6831b25ab4dfa8",0x4b30,0x4ea0};
+static const NativeMap force_image={134948,"051d64a4d8363918d7b87da6e45b40648a2a2033fbbdfb7f5b0354b20b3bf2cd",0x4bf0,0x4f60};
+static const NativeMap handling_image={134904,"84f068cd77d2261335e67e41708a876961c685c7e51aa00704dda179a46f301b",0x4bf0,0x4f60};
+#endif
 static const NativeMap *native_map;
 static const NativeMap *map_for(size_t size,const char *sha){
+#ifdef GB_GUILD_TRIALS
+    if(size==strafe90_image.size && !strcmp(sha,strafe90_image.sha))return &strafe90_image;
+    if(size==armor90_image.size && !strcmp(sha,armor90_image.sha))return &armor90_image;
+    if(size==emergency90_image.size && !strcmp(sha,emergency90_image.sha))return &emergency90_image;
+    if(size==final90_image.size && !strcmp(sha,final90_image.sha))return &final90_image;
+    if(size==polish95_image.size && !strcmp(sha,polish95_image.sha))return &polish95_image;
+    if(size==draw108_image.size && !strcmp(sha,draw108_image.sha))return &draw108_image;
+    if(size==power_image.size && !strcmp(sha,power_image.sha))return &power_image;
+    if(size==precision_image.size && !strcmp(sha,precision_image.sha))return &precision_image;
+    if(size==steadfast_image.size && !strcmp(sha,steadfast_image.sha))return &steadfast_image;
+    if(size==guard185_image.size && !strcmp(sha,guard185_image.sha))return &guard185_image;
+    if(size==pivot_image.size && !strcmp(sha,pivot_image.sha))return &pivot_image;
+    if(size==recovery25_image.size && !strcmp(sha,recovery25_image.sha))return &recovery25_image;
+    if(size==force_image.size && !strcmp(sha,force_image.sha))return &force_image;
+    if(size==handling_image.size && !strcmp(sha,handling_image.sha))return &handling_image;
+#endif
     for(size_t i=0;i<sizeof images/sizeof images[0];i++)
         if(size==images[i].size && !strcmp(sha,images[i].sha))return &images[i];
     return NULL;

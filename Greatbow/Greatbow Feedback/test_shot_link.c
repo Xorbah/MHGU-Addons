@@ -2,6 +2,24 @@
 #include <assert.h>
 #include <stdio.h>
 #include "shot_link.h"
+static void test_emergency(void){
+    Source s={0};
+    ShotMessage m={.magic=SHOT_MAGIC,.quest=10101,.session=77,.slot=1,.family=5,
+                   .sequence=1,.kind=LINK_STATE,.shot=1,.power={95,32,0}};
+    for(unsigned n=90;n<100;n++){
+        m.power.motion=n;
+        assert(message_ok(&m)==(n==95));
+    }
+    m.power=(ShotPower){95,22,0};assert(!message_ok(&m));
+    m.power=(ShotPower){95,32,1};assert(!message_ok(&m));
+    m.power=(ShotPower){95,32,0};
+    assert(accept_message(&s,&m,0,10101,0x1234,5,1,10));
+    assert(shot_entry(&s,1)->power.motion==95);
+    assert(!accept_message(&s,&m,0,10101,0x1234,5,1,11));
+    m.sequence++;m.kind=LINK_CONTACT;m.target=62;m.idle=1;
+    assert(accept_message(&s,&m,0,10101,0x1234,5,1,12));
+    puts("PASS: Emergency Release, invalid combinations and replay");
+}
 static void test_queue(void){
     Source s={0};
     ShotMessage m={.magic=SHOT_MAGIC,.quest=10101,.session=77,.slot=1,.family=5,
@@ -234,6 +252,7 @@ int main(void){
     test_aim();
     test_native_tail();
     test_parties(3);test_parties(4);
+    test_emergency();
     test_queue();
     Source s={0};
     ShotMessage m={.magic=SHOT_MAGIC,.quest=10101,.session=77,.slot=1,.family=5,

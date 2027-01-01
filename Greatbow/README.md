@@ -2,29 +2,70 @@
 
 Greatbow adds a grounded ranged weapon to MHGURecomp. Plant the lower limb, commit to a slow draw and fire a single heavy greatarrow. The regular Bow keeps its own category. Greatbow has 29 forge entries, branching upgrades, six Hunter Styles and dedicated Hunter Arts.
 
-**[Download Greatbow v0.1.1 with Hunter Import for Windows x64](https://github.com/Xorbah/MHGU-Addons/releases/download/greatbow-v0.1.1-r2/Greatbow-v0.1.1-r2-win64.zip)** · [Installation guide](release/INSTALL.txt) · [Release notes and checksums](https://github.com/Xorbah/MHGU-Addons/releases/tag/greatbow-v0.1.1-r2)
+## Greatbow v1.0.0-rc.1
 
-**Already using v0.1.1?** [Download Hunter Import only](https://github.com/Xorbah/MHGU-Addons/releases/download/greatbow-v0.1.1-r2/Greatbow-v0.1.1-Hunter-Import-win64.zip) and follow the [save migration guide](release/MIGRATION.md). No reinstall is required.
+[Windows release candidate](https://github.com/Xorbah/MHGU-Addons/releases/tag/greatbow-v1.0.0-rc.1) · [Installation](release/INSTALL.txt) · [Hunter Import](release/MIGRATION.md) · [Previous v0.1.1 installer](https://github.com/Xorbah/MHGU-Addons/releases/tag/greatbow-v0.1.1-r2)
 
-This prerelease requires the supported MHGURecomp 0.20.5 build and English MHGU 1.4.0 data. Extract the entire ZIP and open **Install Greatbow.exe**. Select your `mhgurecomp.exe`. Setup verifies the build, downloads the pinned Definitive Edition and Magnet Spike dependencies and generates the mod from your local files. Open **Greatbow-0.1.1 → Play Greatbow.exe** beside the game to start a separate hunter profile. Setup leaves your original installation and any Greatbow-0.1.0 profile in place. To bring over existing hunters, run **Hunter Import → Import Hunters.exe** from the extracted setup folder after installation.
+Use the supported MHGURecomp 0.20.5 Windows build and English MHGU 1.4.0 data. Extract the entire installer ZIP. Open **Install Greatbow.exe** and choose **mhgurecomp.exe**. The installer checks the game files and downloads the pinned dependencies. Open **Play Greatbow.exe** in the new **Greatbow-1.0.0-rc.1** folder. To bring over existing hunters, close the game and use **Import Hunters.exe** from this candidate's Hunter Import folder. Keep your original saves.
 
-The source checkout includes the [installer and packaging tools](release). The game, port and personal saves are excluded.
+[Read the release candidate audit](docs/Greatbow%20v1.0.0-rc.1%20audit.md) for installation, slope and multiplayer results.
 
 ## Playing Greatbow
 
-- Press **R** to plant. A standard plant takes 0.8 seconds, followed by a 4-second draw. Releasing early queues the shot for full draw.
-- Tilt the **left stick** sideways after planting to pivot up to 35° either way at up to 15° per second. Center the stick to hold your heading. The hunter's feet and the bow tip stay planted.
-- Use **B** to Brace during the draw. The [feedback meter](Greatbow%20Feedback/README.md) shows timing and stamina.
-
-**Development build only.** [Brace and replant tests](docs/Greatbow%20brace%20retest.md) cover the two-second guard, shorter recovery after Perfect Brace and a fresh **R** tap in the last 0.4 seconds of recovery to plant again. These changes are separate from the v0.1.1 download above.
+- Hold **R** to plant and draw. A standard draw takes three seconds including the plant. Movement stays locked through launch. Use the left stick to pivot up to 35 degrees either way.
+- Release before 1.5 seconds to queue a full shot. When **EARLY** appears, release for an Emergency Release or keep holding for full power.
+- Press **B** to Brace. The [meter](Greatbow%20Feedback/README.md) shows passive draw armor with jade chevrons. You still take damage.
+- Hold left or right after firing to strafe. Tap **R** again during the last 0.4 seconds of recovery to replant when eligible.
 
 See the [forge and controls guide](docs/Greatbow%20forge%20guide.md), [Hunter Styles](docs/Greatbow%20style%20checks.md), [Hunter Arts](docs/Greatbow%20Art%20progression.md) and [field comparison](docs/Greatbow%20field%20comparison.md).
 
 ## v0.2.0 development update
 
-**The Windows download above is still v0.1.1 revision 2.** This source update includes the Brace and replant changes, progression checks and opt-in balance experiments. Normal builds keep the original damage values. The automated test hunter runs only in the test environment.
+The balance trials below document earlier builds. The candidate uses the frozen `polish95` profile. The automated test hunter runs only in the test environment.
 
 The [High Rank Guild comparison](docs/Greatbow%20Guild%20High%20Rank.md) covers 36 solo hunts against Rathian and Rajang, plus four timing trials. The new test hunter improved precision timing. All main hunts ended in three faints, leaving competitive clear times unresolved.
+
+The [High Rank targeting retest](docs/Greatbow%20targeting.md) covers 18 comparison hunts and six aiming-only follow-ups. The automated Guild hunter uses the new targeting policy for Rajang and retains the earlier tactics for Rathian and Diablos.
+
+The [High Rank defense retest](docs/Greatbow%20survival.md) covers 18 more solo hunts. The test hunter uses the revised evasion, healing and Brace decisions for Rajang and Rathian and retains the previous defense against Diablos. All 18 attempts ended in three faints.
+
+The [Guild handling and damage trials](docs/Greatbow%20handling.md) compare 18 baseline and handling hunts followed by nine damage trials. Both changes remain experimental. The normal 4.8-second draw and planted lock are unchanged.
+
+The [High Rank Diablos comparison](docs/Greatbow%20Diablos.md) isolates pivot speed, recovery and two forms of draw protection in 30 hunts. The player defaults remain unchanged.
+
+The [Diablos firing opportunity retest](docs/Greatbow%20openings.md) compares six earlier hunts with 12 new attempts. The revised test hunter completed 22 of 23 draws and hit all nine shots after surfacing. Net damage per minute declined and all hunts ended in three faints.
+
+The [Diablos post-shot and targeting trial](docs/Greatbow%20exits.md) adds an optional test controller for Recoil Step, flank movement and joint targeting. The hunter lost less HP after firing, but direct damage per minute fell. The earlier openings hunter remains the default.
+
+The [Diablos burrow and visibility trial](docs/Greatbow%20sight.md) compares six more hunts with the exit hunter. The optional Sight hunter lost most of its early tail targets during the draw and dealt less direct damage per minute.
+
+The [Diablos positioning and predictive aim trial](docs/Greatbow%20range.md) compares the optional Range hunter with both earlier experiments. It landed 17 of 21 shots, but only one hit was confirmed in the tail group. Weapon timing and damage remain unchanged.
+
+The [controlled Guild damage trial](docs/Greatbow%20power.md) tests an optional ten-point increase to fully drawn greatarrows. Median hit damage rose from 48 to 51 HP against High Rank Diablos. Direct damage per minute was nearly unchanged. The installer retains its existing values.
+
+The [Diablos firing frequency trial](docs/Greatbow%20tempo.md) uses the same Power build with a revised test hunter. Shots per same-area minute rose from 1.26 to 1.70. The hunter landed 23 of 26 shots but lost more HP after firing.
+
+The [Diablos post-shot defense trial](docs/Greatbow%20escape.md) tested a sideways roll against incoming charges. Only one live shot triggered it and the hunter took the hit before rolling. The controller remains optional.
+
+The [3.6-second draw trial](docs/Greatbow%20draw.md) keeps the 0.8-second plant and shortens the pull by 1.2 seconds. Across six High Rank Diablos hunts, direct damage per quest minute rose from 24.8 to 30.3. All six still ended on the third faint. Select the optional `draw108` profile to reproduce this trial.
+
+The [precision timing retest](docs/Greatbow%20release%20timing.md) raised the test hunter’s precision rate from 65.5% to 97.1% on the same 3.6-second build. All six Diablos hunts still ended on the third faint. The optional `Release108` controller changes only test inputs.
+
+The [post-shot evasion retest](docs/Greatbow%20post-shot%20evasion.md) compared six more High Rank Diablos hunts on the same build. Mean HP lost after firing fell from 18.95 to 5.39, but the hunter faced fewer charges and dealt less damage per minute. The new `Evade108` controller remains optional.
+
+The [3.0-second Greatbow trial](docs/Greatbow%20strafe.md) adds left-stick strafing after the arrow launches. The hunter moved in the requested direction after 37 of 38 shots. The `strafe90` development build led the four tested weapons in net damage per minute against High Rank Diablos. All 12 hunts ended on the third faint.
+
+The [Rathian, Rajang and Glavenus comparison](docs/Greatbow%20field%20strafe.md) recorded 20 hits and 20 confirmed strafes in 23 Greatbow shots. Greatbow led in pooled net HP removed per minute, and Hammer lasted longest. All 24 automated Guild hunts ended on the third faint. The [Rathian strafe retest](docs/Greatbow%20strafe%20direction.md) traced a reversal to overlapping test inputs and verified shorter aiming pulses.
+
+The [final-second draw armor trial](docs/Greatbow%20draw%20armor.md) lets the hunter resist ordinary knockbacks and wind pressure during the last second of the pull while still taking damage. One scored Rajang shot landed after a 55 HP hit. The local `armor90` build retains the 3.0-second draw and planted lock.
+
+The [Emergency Release trial](docs/Greatbow%20emergency%20release.md) lets you release **R** from 1.5 seconds until full charge to fire a weaker greatarrow. Holding to 3 seconds retains full damage. The local `emergency90` build keeps the planted lock and final-second armor.
+
+The [threat-based Emergency Release retest](docs/Greatbow%20threat%20release.md) covers six solo hunts using the same weapon build. The automated hunter landed four early arrows but fired less often overall.
+
+The [v0.9.0 combat audit](docs/Greatbow%20v0.9.0%20combat.md) covers the local `final90` profile. Greatarrows gain 25% raw power and Greatbows gain 10 affinity points. Post-shot strafes travel up to 384 units. The standard draw remains three seconds with planted movement locked.
+
+The [v0.9.5 visual review](docs/Greatbow%20v0.9.5%20visuals.md) covers the local `polish95` profile. The charge meter shows Emergency Release and passive armor separately. The bow follows the hunter through recoil and strafing. The v1.0.0-rc.1 installer uses this native build and a matching feedback module that also synchronizes Emergency Release.
 
 <details>
 <summary>Progression, combat and balance test history</summary>
@@ -80,6 +121,7 @@ Use Bash, x86-64 MinGW-w64 and Vulkan headers. Set `VULKAN_HEADERS` to the inclu
 
 ```bash
 out="$(mktemp -d)"
+export GB_GUILD_TRIALS=1  # Include the pinned release candidate profile
 bash "Greatbow Feedback/build.sh" "$out/stage"
 bash "Greatbow Feedback/build.sh" "$out/fixture" --test
 echo "$out"
@@ -91,7 +133,7 @@ The native builder in `tools/build_tonfa_native.py` also needs a local MS Test02
 
 ## Existing hunters
 
-Use the optional [hunter import companion](release/MIGRATION.md) with a regular MHGURecomp or Greatbow v0.1.0 save. It creates a separate **Play Imported Hunters.exe** launcher, a working copy and an original snapshot inside v0.1.1. Back up these folders before uninstalling. The original v0.1.1 ZIP predates Hunter Import. Installer revision 2 includes it.
+Use the [Hunter Import guide](release/MIGRATION.md) for backup and recovery steps.
 
 ## Multiplayer status
 

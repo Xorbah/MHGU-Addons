@@ -20,10 +20,14 @@ def verify(before, after):
         changed.add(n)
         if n.endswith('hitdata'):
             assert b[:8] == a[:8] and b[12:len(a)] == a[12:]
-            assert len(b) == 16+7*56 and struct.unpack_from('<I', b, 8) == (7,)
+            assert len(b) == 16+8*56 and struct.unpack_from('<I', b, 8) == (8,)
             for i, (mv, kind) in enumerate(((22,1), (32,2), (12,1))):
                 row = b[16+(4+i)*56:]
                 assert (row[4],row[12],row[32],row[48]) == (mv,kind,i+2,mv)
+            recoil = bytearray(b[16+4*56:16+5*56])
+            for field in (4, 48):
+                struct.pack_into('<H', recoil, field, 40)
+            assert b[16+7*56:] == recoil
         elif n.endswith('hitsize'):
             assert len(b) == 56+5*48 and struct.unpack_from('<I', b, 8) == (5,)
             for i in range(5):

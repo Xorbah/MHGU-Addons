@@ -28,7 +28,7 @@ static VkPipeline pipe;
 static VkRenderPass pass;
 static char vs[8192],fs[24576];
 static bool failed;
-typedef struct {float rect[4],meter[4]; uint32_t letters[16];} Params;
+typedef struct {float rect[4],meter[4]; uint32_t letters[16]; float timing[4];} Params;
 static Params pc;
 static bool setup(void){
     VkRenderPass rp=window_pass();
@@ -81,7 +81,7 @@ static bool verified(void){
     FILE *file=fopen(path,"rb");
     if(!file)return false;
 #ifdef GB_GUILD_TRIALS
-    static unsigned char data[136024+1];
+    static unsigned char data[136028+1];
 #else
     static unsigned char data[135988+1];
 #endif
@@ -143,13 +143,34 @@ static void label(int offset,const char *text){
 typedef struct {
     uint32_t actor,phase,tick,held,recovery;
     char to_queue[32]; uint32_t queued;
-    char to_guard[152]; uint32_t brace,step,yaw; float remaining;
+    char to_landing[32]; uint32_t landing; char to_guard[116]; uint32_t brace,step,yaw; float remaining;
 } Draw;
-_Static_assert(offsetof(Draw,brace)==208 && sizeof(Draw)==224,"guest layout");
+_Static_assert(offsetof(Draw,landing)==88 && offsetof(Draw,brace)==208 && sizeof(Draw)==224,"guest layout");
 enum { PLANT=1, DRAW, READY, RECOVER };
 enum { AVAILABLE, ARMED, FOLLOW, USED, PRESSURE, TIRED };
 static uint32_t previous_actor,previous_guard,previous_phase;
 static ULONGLONG flash_end;
+#ifdef GB_GUILD_TRIALS
+/* Undo the 120-marker motion sampling in ff_greatbow_tick. Each block
+   visits 0,2,...,18,19 or 0,3,...,18, then starts the next block. */
+static void charge_timing(const Draw *s,unsigned id,float stamina){
+    bool fast=id==9 || id==34 || id==51;
+    unsigned duration=s->landing?64:fast?66:90;
+    unsigned marker=s->tick;
+    unsigned elapsed=s->phase==PLANT?marker:duration;
+    if(s->phase==DRAW){
+        elapsed=24+(s->landing?marker/3:fast?7*(marker/20)+(marker%20)/3:
+                    11*(marker/20)+(marker%20+1)/2);
+        if(word(s->actor+0x13d6)&0xffff){
+            pc.timing[1]=!s->queued && elapsed>=45 && stamina>0;
+            pc.timing[2]=elapsed+30>=duration;
+        }
+    }
+    pc.meter[0]=(float)elapsed/duration;
+    if(s->phase<=DRAW && !s->queued)pc.timing[0]=45.f/duration;
+}
+#endif
+
 static bool sample(void){
     uint32_t gc=word(0x1a8ca48),mgr=word(0x1a85b58);
     if(!gc||!mgr)return false;
@@ -178,23 +199,28 @@ static bool sample(void){
     if(guard==ARMED && state.remaining<=0)guard=state.phase<READY?PRESSURE:USED;
     if(guard==FOLLOW && state.remaining<=0)guard=USED;
     float stamina=0;
-    if(!guard && guest(actor+0x13e0,&stamina,4) && stamina<120)guard=TIRED;
+    if(guest(actor+0x13e0,&stamina,4) && !guard && stamina<120)guard=TIRED;
     unsigned mode=state.phase==PLANT?0:state.phase==DRAW?1:state.phase==RECOVER?5:
                   state.tick>=60?4:state.tick>=24?3:2;
     const char *charge[]={"PLANT","DRAW","FULL","OVERDRAW","STRAIN","FIRED"};
     const char *shield[]={"BRACE","ARMED","PERFECT","USED","WIND","TIRED"};
     memset(&pc,0,sizeof pc);
-    label(0,mode==1 && state.queued?"QUEUED":charge[mode]);
+
     label(8,flash>0?"PERFECT":shield[guard]);
     pc.meter[0]=mode==0?state.tick/144.f:mode==1?(24+state.tick)/144.f:1.f;
+#ifdef GB_GUILD_TRIALS
+    if(native_map==&polish95_image)charge_timing(&state,gear>>16,stamina);
+#endif
+    const char *caption=mode==1 && state.queued?"QUEUED":pc.timing[1]?"EARLY":charge[mode];
+    label(0,caption);
     pc.meter[1]=(float)mode;
     pc.meter[2]=(float)guard;
     pc.meter[3]=flash;
     static int last=-1;
-    int code=10*mode+guard;
+    int code=10*mode+guard+100*(int)pc.timing[1]+200*(int)pc.timing[2];
     if(trace && code!=last){
         host->log("[greatbow-hud] %s %s phase=%u tick=%u left=%.1f queued=%u\n",
-                  charge[mode],shield[guard],state.phase,state.tick,state.remaining,state.queued);
+                  caption,shield[guard],state.phase,state.tick,state.remaining,state.queued);
         last=code;
     }
     return true;

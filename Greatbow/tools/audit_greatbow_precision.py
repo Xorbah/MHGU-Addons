@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 import json
+import re
 from pathlib import Path
 from statistics import median
 
@@ -33,6 +34,51 @@ PROFILES = {**ARMS, **PILOTS}
 MONSTERS = (807, 1006)
 RECORDER = "e17b4eb9845ccc68364f0c76cd78925b91e20b039897c09e441831974fb28274"
 CONTROLLER = "dbaab7364307445bf58de8892a18531edda35dd48196b58a67118292cd758274"
+
+
+ACTION = re.compile(r"\[moves\] (\d+) pl (\w+) (do|is) 0010:000 ")
+CONTACT = re.compile(r"\[shotpos\] shell \w+ .*target ([\da-fA-F]+), age [\d.]+ ([\d.]+)")
+
+
+def contact_counts(log, actor):
+    """Match contacts to launches, including immediate impacts before 'is'.
+
+    'do' is a request, which can be repeated or rejected. A new projectile at
+    age zero between a request and its confirmation on the same/next frame
+    belongs to that launch. Never create an extra release from a request.
+    """
+    shots, pending = [], []
+    request = None
+    early = 0
+    for line in log.splitlines():
+        action = ACTION.search(line)
+        if action:
+            frame, hunter, event = action.groups()
+            if event == "do":
+                request = (int(frame), hunter)
+                continue
+            early_hits = 0
+            for candidate in pending:
+                if candidate[1] == hunter and 0 <= int(frame)-candidate[0] <= 1:
+                    early_hits += 1
+                else:
+                    require(shots, "Contact without launch")
+                    shots[-1] += 1
+            pending.clear()
+            early += early_hits
+            shots.append(early_hits)
+            request = None
+        contact = CONTACT.search(line)
+        if contact and int(contact[1], 16) == int(actor, 16):
+            if request and float(contact[2]) == 0:
+                pending.append(request)
+            else:
+                require(shots, "Contact without launch")
+                shots[-1] += 1
+    if pending:
+        require(shots, "Unconfirmed launch")
+        shots[-1] += len(pending)
+    return shots, early
 
 
 def identity(tag):
@@ -102,10 +148,18 @@ def inspect(path):
     require(d["tag"] == path.stem and d["quest"] == quest and d["style"] == 0 and
             d["timed"] == timed and d["setup"]["gear"][0] == kind, "Wrong participant")
     require(d["recorder"] in (RECORDER, CUE_RECORDER) and d["precision_hash"] == CONTROLLER, "Changed policy")
-    name, _, _ = validate(d, log, camp_slots=loadout(kind, 0), expected_build=IMAGES[build])
+    return measure_trial(d, log, arm, rep, build, kind, timed,
+                         CUE_RECORDER if timed and arm in ARMS else None)
+
+
+def measure_trial(d, log, arm, rep, build, kind, timed, progress_recorder, *, expected_image=None, precision_motion=None,
+                  allow_guard=False):
+    """Shared full-hunt controls for a validated participant and recording."""
+    name, _, _ = validate(d, log, camp_slots=loadout(kind, 0), expected_build=expected_image or IMAGES[build])
     first = preparation(d)
     rows = d["rows"]
-    require(all(r[32] == 0 for r in rows), "Unexpected Draw Guard activation")
+    if not allow_guard:
+        require(all(r[32] == 0 for r in rows), "Unexpected Draw Guard activation")
     stall = pursuit_stall(rows)
     require(stall < 90, "Stalled pursuit")
     r = trial_metrics(d, log, name, kind, outcome_checks(d, log))
@@ -115,21 +169,32 @@ def inspect(path):
     r["confirmed_drinks"] = sum(a[5] > 0 and b[5]-a[5] >= 20 and a[0] >= first[0]
                                 and [1, 85] in (a[1], b[1]) for a, b in zip(rows, rows[1:]))
     if kind == 26:
+        ammo = r["ammo"]
+        shots, immediate = contact_counts(log.partition("[vk] quest photo requested")[0], d["actor"])
+        require(len(shots) == ammo["releases"] == rows[-1][4][1], "Release count mismatch")
+        require(sum(shots) == ammo["contacts"] + ammo["unmatched"], "Lost target contact")
+        ammo.update(hit_releases=sum(n > 0 for n in shots), contacts=sum(shots), unmatched=0)
+        r.update(contacts_by_release=shots, immediate=immediate)
         calls = [x for entry in d["inputs"] for x in entry[1:] if x.startswith("R ")]
-        if timed and arm in ARMS:
-            require(d["recorder"] == CUE_RECORDER and d.get("cue_hash") == CUE_CONTROLLER,
+        if progress_recorder is not None:
+            require(d["recorder"] == progress_recorder and d.get("cue_hash") == CUE_CONTROLLER,
                     "Wrong progress controller")
-            allowed = {START} | {f"R {frames}" for frames in range(7, 31)}
+            from greatbow_release108_recorder import RECORDER as RELEASE_LOOP
+            from greatbow_evade108_recorder import RECORDER as EVADE_LOOP
+            from greatbow_strafe90_recorder import RECORDER as STRAFE_LOOP
+            calibrated = progress_recorder in (RELEASE_LOOP, EVADE_LOOP, STRAFE_LOOP)
+            durations = range(5, 15) if calibrated else range(7, 31)
+            allowed = {START} | {f"R {frames}" for frames in durations}
             require(all(x in allowed for x in calls), "Unexpected hold command")
         elif timed:
             require(all(x == PRECISION for x in calls), "Wrong R duration")
-        shots = Counter()
+        motions = Counter()
         for (motion, _), count in releases(rows).items():
-            shots[str(motion)] += count
-        missing = rows[-1][4][1] - sum(shots.values())
+            motions[str(motion)] += count
+        missing = rows[-1][4][1] - sum(motions.values())
         require(missing >= 0, "Invalid native shot count")
-        r.update(motions=dict(shots), unsampled=missing, native_releases=rows[-1][4][1],
-                 **release_types(rows, 185 if build == "precision" else 175),
+        r.update(motions=dict(motions), unsampled=missing, native_releases=rows[-1][4][1],
+                 **release_types(rows, precision_motion or (185 if build == "precision" else 175)),
                  below_35=low_plants(rows, 35), below_85=low_plants(rows, 85),
                  low_choices=punish_results(d),
                  r_inputs=dict(Counter(calls)))

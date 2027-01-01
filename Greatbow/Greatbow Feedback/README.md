@@ -7,6 +7,9 @@ This module requires a compatible Greatbow installation. The meter appears above
 | Display | Meaning |
 | --- | --- |
 | Plant / Draw | The greatarrow advances as the actual combat cycle progresses. |
+| Brass notch (v0.9.5) | Marks 1.5 seconds into the draw. Its position changes with draw speed. |
+| Early (v0.9.5) | Release R now to fire an Emergency Release. Keep holding for full power. |
+| Jade chevrons (v0.9.5) | Passive draw armor is active. You still take damage. The shield on the right tracks Brace independently. |
 | Queued | You released R early. The shot will fire when the draw finishes if the hunter stays planted. |
 | Full | The gold diamond marks full charge. |
 | Overdraw | The striped orange arrow appears 24 simulation ticks after full charge. |
@@ -25,7 +28,7 @@ The extra chime uses Windows playback on the default output at the game's startu
 
 Choose the initial facing as you plant. Once the lower tip touches down, tilt the left stick sideways to turn the bow. Full stick travels 15° per second and stops at 35° to either side of the planting direction. A light tilt makes a smaller correction. Center the stick to keep the new heading. A target outside the arc requires a new plant. There is no automatic tracking.
 
-Nightwatch still takes 0.8 seconds to plant and 4 seconds to draw at normal simulation speed. Releasing R early queues the same full draw. Turning does not spend Brace, reset charge or allow walking. Steering ends when the release starts. Hit reactions and normal recovery still take precedence.
+In v1.0.0-rc.1, Nightwatch takes three seconds from initial plant to full draw. Releasing R before 1.5 seconds queues a full shot. After that point the EARLY prompt indicates Emergency Release is available. Turning does not spend Brace, reset charge or allow walking. Steering ends when the release starts. Hit reactions and normal recovery still take precedence.
 
 See [the field measurements](Planted%20aim.md) for the live checks and how to repeat them.
 

@@ -1,4 +1,4 @@
-GREATBOW 0.1.1  |  WINDOWS x64  |  PRE-RELEASE
+GREATBOW 1.0.0-rc.1  |  WINDOWS x64  |  PRE-RELEASE
 
 REQUIREMENTS
 Use the English MHGU 1.4.0 data with the supported Windows MHGURecomp
@@ -11,7 +11,7 @@ INSTALL
 1. Close the game. Extract the entire ZIP to a short, writable path.
 2. Open Greatbow-Setup and double-click Install Greatbow.exe.
 3. Choose the supported mhgurecomp.exe. Confirm the new profile location.
-4. Once setup finishes, open Greatbow-0.1.1 beside mhgurecomp.exe.
+4. Once setup finishes, open Greatbow-1.0.0-rc.1 beside mhgurecomp.exe.
    Double-click Play Greatbow.exe there whenever you want to use the mod.
 
 The installer and launcher are unsigned. Verify the ZIP against the
@@ -24,7 +24,7 @@ https://github.com/403JT/MHGURecomp-Magnet-Spike/releases/download/Magnet-Spike-
 PROFILE AND SAVES
 Setup builds the resources locally from your game data. The launcher
 uses the new profile's own mods, engine modules, settings and saves.
-Your Greatbow-0.1.0 profile can stay beside the new one. Setup never
+Your previous Greatbow profile can stay beside the new one. Setup never
 imports saves automatically. To bring existing hunters over, close the
 game and run Hunter Import\Import Hunters.exe. Select Play Greatbow.exe,
 then the source save_0\system file. Check the names before confirming.
@@ -38,22 +38,23 @@ Visit the smithy and choose Forge Weapons, then Greatbow after Bow.
 The starter Petrified Greatbow uses the standard Bow recipe. See the
 forge guide for the rest of the tree. Hold R to plant and draw. Tilt the
 left stick sideways while planted to turn up to 35 degrees each way.
-Center the stick to hold your aim. Release R to fire. An early release
-queues the shot until full draw. Press B during the draw to Brace.
+Center the stick to hold your aim. A standard draw takes 3 seconds.
+Release before 1.5 seconds to queue a full shot. When EARLY appears,
+release R for an Emergency Release or hold for full power. Jade chevrons
+indicate passive armor. You still take damage. Press B to Brace.
+Hold left or right after firing to strafe.
 
 SCOPE
 This English profile exposes the original weapon categories and Greatbow.
 It uses shared mod code. It does not install the full Definitive Edition
 content packs, Magnet Spike, Tonfa or the optional Circular HUD.
-Use v0.1.1 on every client. This version fixes Greatarrow speed, flight
-height and impact placement across clients. Four local clients at 30 and
-60 FPS reproduced all six hits at matching positions under simulated
-congestion. Playback can still arrive late. Multiplayer remains experimental.
+Use the same release candidate on every client. Multiplayer is experimental.
+Network delay may affect playback. Keep a separate backup before testing.
 
 REMOVAL AND TROUBLESHOOTING
-Back up Greatbow-0.1.1\save and every Hunters-* folder before removal.
+Back up Greatbow-1.0.0-rc.1\save and every Hunters-* folder before removal.
 If setup finds an existing profile it stops without replacing it.
-An interrupted setup can leave a Greatbow-0.1.1.install-* staging folder.
+An interrupted setup can leave a Greatbow-1.0.0-rc.1.install-* staging folder.
 Keep your original installation intact and use the exact supported files
 if you see a version or checksum error. Do not replace individual DLLs.
 The extracted setup folder can be removed after installation.

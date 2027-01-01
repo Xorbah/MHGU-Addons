@@ -9,6 +9,24 @@
 .hidden _start
 /* Recomp can move every subsdk away from main. Its loader adjusts the
  * external main pointer in .data, but cannot adjust a PC-difference literal. */
+#ifdef GB_COMPACT_RESUME
+/* Share the return sequence to stay within the resident code page budget.
+ * Branch without linking. LR remains live, its stacked copy reserves the
+ * destination PC slot. Preserve flags, including those used by menu filters. */
+.Lresume_from_r0:
+    ldr r12,1f
+2:  ldr r12,[pc,r12]
+    add r12,r12,r0
+    str r12,[sp,#8]
+    pop {r0,r12,pc}
+1:  .word ff_main_base - (2b+8)
+.macro ff_resume target
+    push {r0,r12,lr}
+    ldr r0,1f
+    b .Lresume_from_r0
+1:  .word \target
+.endm
+#else
 .macro ff_resume target
     sub sp,sp,#12
     stm sp,{r0,r12}
@@ -21,6 +39,7 @@
 1:  .word ff_main_base - (2b+8)
 3:  .word \target
 .endm
+#endif
 .align 2
 .global ff_class_tramp
 .hidden ff_class_tramp

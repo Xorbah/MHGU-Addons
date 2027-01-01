@@ -19,8 +19,13 @@ def check(path):
         phase, tick = int(phase), int(tick)
         if phase == 3:
             assert name == ('STRAIN' if tick >= 60 else 'OVERDRAW' if tick >= 24 else 'FULL')
+        elif phase == 2:
+            assert name in ('DRAW', 'QUEUED', 'EARLY')
+            if name == 'EARLY':
+                # Fast and landing timelines unlock at still later markers.
+                assert tick >= 39
         else:
-            assert name == {1:'PLANT', 2:'DRAW', 4:'FIRED'}[phase]
+            assert name == {1:'PLANT', 4:'FIRED'}[phase]
     active = [x for x in rows if x[2] in (1,2,3) and x[1] == [16,2]]
     plants = {}
     for row in active:

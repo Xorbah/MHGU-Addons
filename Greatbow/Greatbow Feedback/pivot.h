@@ -22,7 +22,11 @@ static float pivot_step(float angle,uint16_t direction,unsigned strength,float f
     float axis=-cosf(direction*(6.28318530718f/65536.f))*strength;
     if(fabsf(axis)<=24.f)return angle;
     float amount=(fabsf(axis)-24.f)/103.f;
-    return fmaxf(-35.f,fminf(35.f,angle+copysignf(amount*frames*.25f,axis)));
+    float rate=.25f;
+#ifdef GB_GUILD_TRIALS
+    if(native_map==&pivot_image || native_map==&handling_image || native_map==&force_image)rate=.30f;
+#endif
+    return fmaxf(-35.f,fminf(35.f,angle+copysignf(amount*frames*rate,axis)));
 }
 static void pivot_aim(Bow *b,PlantedAim *p,float angle){
     // Absolute from the stake. Integrating the grip itself causes cumulative drift.

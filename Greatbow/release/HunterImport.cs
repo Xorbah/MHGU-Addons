@@ -33,7 +33,7 @@ class HunterImport {
         Greatbow.Verify(root);
         Greatbow.Require(Path.Combine(profile,@"engine_modules\GreatbowFeedback\GreatbowFeedback.dll"),Greatbow.FeedbackHash);
         Greatbow.Require(Path.Combine(profile,@"mods\MHGU Definitive Edition\exefs\subsdk3"),
-            "f94bca3825a3678eb6a9c2af5b79212f1e474cc7f1fed2d6dbff9deab0fd03d2");
+            "08740a8fc803454c0e41d748f5e4bc13dd5656bcdd36461c6189e01856f1a04d");
         return root;
     }
     static uint Word(byte[] b,int pos) { return BitConverter.ToUInt32(b,pos); }
@@ -131,7 +131,7 @@ class HunterImport {
         string final=Path.Combine(profile,"Hunters-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")+"-"+Guid.NewGuid().ToString("N").Substring(0,6));
         string message=hunters+"\n\nFrom\n"+folder+"\n\nNew profile\n"+final+
             "\n\nCopy all hunter slots? Existing saves will stay in place. Future progress stays separate.";
-        if(interactive && MessageBox.Show(message,"Import hunters into Greatbow v0.1.1",
+        if(interactive && MessageBox.Show(message,"Import hunters into Greatbow v1.0.0-rc.1",
             MessageBoxButtons.OKCancel,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)!=DialogResult.OK) return null;
         Closed();
         return CopySet(files,folder,final);
@@ -182,14 +182,14 @@ class HunterImport {
                 return 0;
             }
             Check(gui || (args.Length==3 && args[0]=="--import"),
-                "Usage: Import Hunters.exe --import <path to system> <Greatbow-0.1.1 folder>");
+                "Usage: Import Hunters.exe --import <path to system> <Greatbow-1.0.0-rc.1 folder>");
             string profile,source;
             if(gui) {
                 Closed();
-                string target=Pick("Choose Play Greatbow.exe inside Greatbow-0.1.1","Play Greatbow.exe",Path.GetDirectoryName(Self),null);
+                string target=Pick("Choose Play Greatbow.exe inside Greatbow-1.0.0-rc.1","Play Greatbow.exe",Path.GetDirectoryName(Self),null);
                 if(target==null) return 0;
                 profile=Path.GetDirectoryName(target);
-                string old=Path.Combine(Directory.GetParent(profile).FullName,@"Greatbow-0.1.0\save\save_0");
+                string old=Path.Combine(Directory.GetParent(profile).FullName,@"Greatbow-0.1.1\save\save_0");
                 string normal=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),@"MHGURecomp\save\save_0");
                 source=Pick("Choose system in your regular or previous Greatbow save_0 folder","system",
                     Directory.Exists(normal) ? normal : old,old);

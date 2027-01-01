@@ -8,7 +8,7 @@ The comparison used six setups per monster, each repeated three times. Both Grea
 
 * **Precision improved.** On the same revised build the new controller earned 19 precision shots in 29 ordinary releases (65.5%). The previous controller earned zero in 22. Both used the same 24-tick plant and 120-tick pull, planted pivot and movement lock. Recorded poses on the revised build with the new controller showed zero boot drift and at most 0.00098 cm of tip drift. Wall-clock draw duration varied with load.
 * **Critical-health exposure fell.** The revised hunter spent 14.3% of shared-area time below 35 HP, down from 19.2%. It initiated one plant below that threshold instead of nine. Median time to the third faint rose from 7m 02s to 8m 15s. Two of five prioritized low-health openings reached release. These observations support caution about starting a long draw during an attack recovery.
-* **Precision did not guarantee hits.** The new controller connected on 11 of 30 logged shots versus 13 of 24 with the previous controller. Only two of eight connected against Rajang. On Rathian, trial B earned nine precision releases and four hits. In trial C the monster recovered all 170 HP lost.
+* **Precision did not guarantee hits.** The new controller connected on 12 of 30 logged shots versus 13 of 24 with the previous controller. Only two of eight connected against Rajang. On Rathian, trial B earned nine precision releases and five hits. In trial C the monster recovered all 170 HP lost.
 * **Recovery changed the ordering.** Against both monsters combined, the revised Greatbow with the new controller removed 1,224 gross HP and the monsters recovered 170. With the previous controller those totals were 1,727 and 1,032. The net rate rose from 17.4 to 22.5 HP/min while the gross rate fell from 43.2 to 26.1. Across the two damage profiles using the new controller, the revised build fired 30 shots versus 14 for the original. The observed difference cannot be attributed to a damage multiplier alone.
 
 **Next test**
@@ -30,16 +30,18 @@ Each row covers three attempts per monster. Rates divide total HP by total elaps
 
 ## Timing and accuracy
 
+**Counting correction.** A point-blank impact can appear between a fire request and the confirmed launch one frame later. Matching the new shell to the confirmed action adds one Rathian hit each to the revised and original Greatbow groups, plus one to the original calibration trial. The HP readings, release timing and outcomes are unchanged.
+
 The [timing controller](../tools/greatbow_cue.py) starts a normal R hold, then renews it in shorter intervals as the pull approaches full draw. The hunter stops renewing the hold before full tension. A release gets the precision bonus during the first seven ready ticks. The controller cannot extend that window. Art activation, strain and the previous hit can confound motion values. The audit reads the current committed release, checks the Art counters and filters late holds. Precision counts use sampled ordinary recoveries. A release recorded in the precision window can still miss. Shot contacts use the native launch log and target actor, including Arts.
 
 | Greatbow setup | Monster | Plants | Interrupted | Precision / sampled ordinary | Shots hitting / fired | Unsampled recoveries |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Revised Greatbow | Rathian | 29 | 6 | 14/21 | 9/22 | 0 |
+| Revised Greatbow | Rathian | 29 | 6 | 14/21 | 10/22 | 0 |
 | Revised Greatbow | Rajang | 16 | 8 | 5/8 | 2/8 | 0 |
-| Revised Greatbow | Both | 45 | 14 | 19/29 | 11/30 | 0 |
-| Original Greatbow | Rathian | 15 | 7 | 6/8 | 2/8 | 0 |
+| Revised Greatbow | Both | 45 | 14 | 19/29 | 12/30 | 0 |
+| Original Greatbow | Rathian | 15 | 7 | 6/8 | 3/8 | 0 |
 | Original Greatbow | Rajang | 14 | 8 | 6/6 | 3/6 | 0 |
-| Original Greatbow | Both | 29 | 15 | 12/14 | 5/14 | 0 |
+| Original Greatbow | Both | 29 | 15 | 12/14 | 6/14 | 0 |
 | Revised Greatbow, previous controller | Rathian | 22 | 6 | 0/14 | 10/16 | 0 |
 | Revised Greatbow, previous controller | Rajang | 17 | 9 | 0/8 | 3/8 | 0 |
 | Revised Greatbow, previous controller | Both | 39 | 15 | 0/22 | 13/24 | 0 |

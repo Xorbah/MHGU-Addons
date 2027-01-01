@@ -1,0 +1,2593 @@
+{
+  "groups": {
+    "Rathian": {
+      "Force": {
+        "hunts": 3,
+        "clears": 0,
+        "seconds": 1159.75,
+        "net_hp": 1228,
+        "gross_hp": 1362,
+        "net_per_min": 63.5,
+        "gross_per_min": 70.5,
+        "median_duration": 398.12,
+        "faints": 9,
+        "low_hp_s": 69.75,
+        "drinks": 18,
+        "starts": 27,
+        "releases": 12,
+        "hits": 8,
+        "art_starts": 3,
+        "art_releases": 0,
+        "art_contacts": 0,
+        "same_area_per_min": 99.2,
+        "under_35_pct": 9.4,
+        "hp_rolls": [
+          4365,
+          4500,
+          4365
+        ],
+        "clear_s": [],
+        "loss_per_min": 105.9,
+        "opening_90_n": 3,
+        "opening_90_median": 1,
+        "nonpreferred_samples": 0,
+        "precision": 8,
+        "native_releases": 12,
+        "unsampled": 0,
+        "ordinary": 11,
+        "art_samples": 1,
+        "below_35": {
+          "plants": 1,
+          "released": 0
+        },
+        "below_85": {
+          "plants": 7,
+          "released": 3
+        },
+        "motions": {
+          "228": 9,
+          "207": 3
+        },
+        "interruptions": 15,
+        "low_choices": 3,
+        "low_planted": 3,
+        "low_fired": 1,
+        "braces": 15,
+        "blocks": 10,
+        "perfects": 9,
+        "extra_blocks": 1,
+        "attempts": 25,
+        "restored": 18,
+        "rolls": 39,
+        "clean_rolls": 29,
+        "combat_loss_per_min": 164.6,
+        "combat_seconds": 743.092,
+        "median_combat_s": 271.8,
+        "perfect_frames": [
+          7,
+          12,
+          2,
+          3,
+          4,
+          1,
+          0,
+          14,
+          7
+        ],
+        "median_per_hunt_net_rate": 98.2,
+        "observed_pulls": 26,
+        "pivoted": 23,
+        "recent_rolls": 2,
+        "possible_fast_plants": 2,
+        "max_root_drift": 0.0,
+        "max_tip_drift": 0.1194,
+        "recovery_ticks": {
+          "18": 8,
+          "24": 4
+        },
+        "shot_values": {
+          "228": 9,
+          "207": 3
+        }
+      }
+    },
+    "Diablos": {
+      "Force": {
+        "hunts": 3,
+        "clears": 0,
+        "seconds": 1493.05,
+        "net_hp": 645,
+        "gross_hp": 645,
+        "net_per_min": 25.9,
+        "gross_per_min": 25.9,
+        "median_duration": 525.19,
+        "faints": 9,
+        "low_hp_s": 128.95,
+        "drinks": 13,
+        "starts": 13,
+        "releases": 9,
+        "hits": 6,
+        "art_starts": 1,
+        "art_releases": 1,
+        "art_contacts": 1,
+        "same_area_per_min": 68.7,
+        "under_35_pct": 22.9,
+        "hp_rolls": [
+          5580,
+          5445,
+          5580
+        ],
+        "clear_s": [],
+        "loss_per_min": 74.7,
+        "opening_90_n": 3,
+        "opening_90_median": 0,
+        "nonpreferred_samples": 0,
+        "precision": 7,
+        "native_releases": 9,
+        "unsampled": 0,
+        "ordinary": 8,
+        "art_samples": 1,
+        "below_35": {
+          "plants": 1,
+          "released": 0
+        },
+        "below_85": {
+          "plants": 3,
+          "released": 2
+        },
+        "motions": {
+          "228": 7,
+          "175": 1,
+          "207": 1
+        },
+        "interruptions": 4,
+        "low_choices": 1,
+        "low_planted": 1,
+        "low_fired": 0,
+        "braces": 7,
+        "blocks": 5,
+        "perfects": 2,
+        "extra_blocks": 0,
+        "attempts": 22,
+        "restored": 13,
+        "rolls": 21,
+        "clean_rolls": 15,
+        "combat_loss_per_min": 183.1,
+        "combat_seconds": 563.188,
+        "median_combat_s": 197.5,
+        "perfect_frames": [
+          7,
+          5
+        ],
+        "median_per_hunt_net_rate": 28.1,
+        "observed_pulls": 12,
+        "pivoted": 11,
+        "recent_rolls": 4,
+        "possible_fast_plants": 4,
+        "max_root_drift": 0.0,
+        "max_tip_drift": 0.0,
+        "recovery_ticks": {
+          "24": 6,
+          "18": 2
+        },
+        "shot_values": {
+          "228": 7,
+          "175": 1,
+          "207": 1
+        }
+      }
+    },
+    "Rajang": {
+      "Force": {
+        "hunts": 3,
+        "clears": 0,
+        "seconds": 1276.64,
+        "net_hp": 656,
+        "gross_hp": 656,
+        "net_per_min": 30.8,
+        "gross_per_min": 30.8,
+        "median_duration": 430.97,
+        "faints": 9,
+        "low_hp_s": 187.94,
+        "drinks": 16,
+        "starts": 21,
+        "releases": 10,
+        "hits": 5,
+        "art_starts": 0,
+        "art_releases": 0,
+        "art_contacts": 0,
+        "same_area_per_min": 69.1,
+        "under_35_pct": 33.0,
+        "hp_rolls": [
+          5445,
+          5445,
+          5580
+        ],
+        "clear_s": [],
+        "loss_per_min": 89.1,
+        "opening_90_n": 3,
+        "opening_90_median": 146,
+        "nonpreferred_samples": 0,
+        "precision": 5,
+        "native_releases": 10,
+        "unsampled": 0,
+        "ordinary": 10,
+        "art_samples": 0,
+        "below_35": {
+          "plants": 0,
+          "released": 0
+        },
+        "below_85": {
+          "plants": 7,
+          "released": 3
+        },
+        "motions": {
+          "228": 5,
+          "207": 4,
+          "132": 1
+        },
+        "interruptions": 11,
+        "low_choices": 1,
+        "low_planted": 1,
+        "low_fired": 0,
+        "braces": 7,
+        "blocks": 6,
+        "perfects": 3,
+        "extra_blocks": 0,
+        "attempts": 18,
+        "restored": 16,
+        "rolls": 20,
+        "clean_rolls": 17,
+        "combat_loss_per_min": 194.8,
+        "combat_seconds": 569.408,
+        "median_combat_s": 197.6,
+        "perfect_frames": [
+          11,
+          3,
+          0
+        ],
+        "median_per_hunt_net_rate": 20.3,
+        "observed_pulls": 20,
+        "pivoted": 18,
+        "recent_rolls": 2,
+        "possible_fast_plants": 2,
+        "max_root_drift": 0.0,
+        "max_tip_drift": 1.6888,
+        "recovery_ticks": {
+          "24": 7,
+          "18": 2
+        },
+        "shot_values": {
+          "228": 5,
+          "207": 4,
+          "132": 1
+        }
+      }
+    },
+    "all": {
+      "Force": {
+        "hunts": 9,
+        "clears": 0,
+        "seconds": 3929.44,
+        "net_hp": 2529,
+        "gross_hp": 2663,
+        "net_per_min": 38.6,
+        "gross_per_min": 40.7,
+        "median_duration": 430.97,
+        "faints": 27,
+        "low_hp_s": 386.64,
+        "drinks": 47,
+        "starts": 61,
+        "releases": 31,
+        "hits": 19,
+        "art_starts": 4,
+        "art_releases": 1,
+        "art_contacts": 1,
+        "same_area_per_min": 80.9,
+        "under_35_pct": 20.6,
+        "hp_rolls": [
+          5445,
+          4365,
+          5580,
+          5445,
+          4500,
+          5445,
+          5580,
+          4365,
+          5580
+        ],
+        "clear_s": [],
+        "loss_per_min": 88.6,
+        "opening_90_n": 9,
+        "opening_90_median": 95,
+        "nonpreferred_samples": 0,
+        "precision": 20,
+        "native_releases": 31,
+        "unsampled": 0,
+        "ordinary": 29,
+        "art_samples": 2,
+        "below_35": {
+          "plants": 2,
+          "released": 0
+        },
+        "below_85": {
+          "plants": 17,
+          "released": 8
+        },
+        "motions": {
+          "228": 21,
+          "207": 8,
+          "132": 1,
+          "175": 1
+        },
+        "interruptions": 30,
+        "low_choices": 5,
+        "low_planted": 5,
+        "low_fired": 1,
+        "braces": 29,
+        "blocks": 21,
+        "perfects": 14,
+        "extra_blocks": 1,
+        "attempts": 65,
+        "restored": 47,
+        "rolls": 80,
+        "clean_rolls": 61,
+        "combat_loss_per_min": 179.3,
+        "combat_seconds": 1875.688,
+        "median_combat_s": 197.6,
+        "perfect_frames": [
+          11,
+          7,
+          12,
+          2,
+          3,
+          7,
+          3,
+          0,
+          4,
+          1,
+          0,
+          5,
+          14,
+          7
+        ],
+        "median_per_hunt_net_rate": 28.1,
+        "observed_pulls": 58,
+        "pivoted": 52,
+        "recent_rolls": 8,
+        "possible_fast_plants": 8,
+        "max_root_drift": 0.0,
+        "max_tip_drift": 1.6888,
+        "recovery_ticks": {
+          "24": 17,
+          "18": 12
+        },
+        "shot_values": {
+          "228": 21,
+          "207": 8,
+          "132": 1,
+          "175": 1
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "tag": "great_26_3_NewFieldForceCueTrialA0-1006-1",
+      "quest": 1006,
+      "monster": "Rajang",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 430.969,
+        "hp_start": 5445,
+        "hp_end": 5299,
+        "damage": 146,
+        "recovery": 0,
+        "hp_per_minute": 20.3,
+        "hunter_lost": 413,
+        "hunter_loss_per_minute": 57.5,
+        "faints": 3,
+        "large_heals": 2,
+        "apart_seconds": 264.08,
+        "simultaneous_ko": false
+      },
+      "net_hp": 146,
+      "low_hp_in_area_s": 20.0,
+      "confirmed_drinks": 1,
+      "ammo": {
+        "releases": 5,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 1,
+        "contacts": 1,
+        "unmatched": 0,
+        "sampled_slots": {
+          "0": 5
+        },
+        "preferred_samples": 5,
+        "sampled_releases": 5
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        76,
+        79,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        850,
+        750,
+        0
+      ],
+      "peak_meters": [
+        530,
+        530,
+        0
+      ],
+      "last_meters": [
+        530,
+        530,
+        0,
+        850,
+        750,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "64c1568b981b90e7815efb17da869e3b9c79c3ae5fa230fbc653dfa0f7662381",
+      "max_sample_gap": 0.531,
+      "style_events": {
+        "steady": 0
+      },
+      "technique_inputs": {
+        "target window": 7
+      },
+      "lead_samples": 3,
+      "draws": {
+        "starts": 7,
+        "releases": 5,
+        "contact_window_drops": [
+          134
+        ],
+        "sampled_draws": 7,
+        "reaction_interruptions": 2,
+        "unresolved": 0,
+        "timed_releases": 5,
+        "median_draw_s": 4.906,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 2,
+      "pose_count": 5,
+      "boot_cm": 0,
+      "tip_cm": 0.00055,
+      "arm": "Force",
+      "repeat": "A",
+      "profile": "force",
+      "met": 68.953,
+      "first_90": {
+        "seconds": 90.0,
+        "net_hp": 146,
+        "gross_hp": 146,
+        "faints": 0,
+        "starts": 3,
+        "releases": 2,
+        "complete": true
+      },
+      "together": {
+        "seconds": 145.626,
+        "net": 146
+      },
+      "longest_stall_s": 20.984,
+      "policies": {
+        "greatbow_full_hunt.py": "e039b9701096602fe3ddd037ef9f46c5bca81685e43f5c62904ee5635a2d2462",
+        "greatbow_matchups.py": "86472cf29788882d764f1bcfebaa847178de4dc3c9c7ec4d79ab8cc32042d874",
+        "greatbow_punish.py": "9a1dbba6de7e9cefc288a30327460ec02c8f44b75c7f22d85c81bfac694d123e",
+        "greatbow_roster_tactics.py": "2d27afc08ddb1cb2c29236b22b305ec5eb1167e3badebe1e37278f3dbcbad989",
+        "greatbow_field_tactics.py": "e6aa2a14095d5d5fb1d1d051809bf899b233ab85d6548952ee8181cd83bced64",
+        "prepared": "5430220e7a5d96ed9a0765cf044d50a5b50eed07e421bbf352228ee60557d802",
+        "field": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4"
+      },
+      "contacts_by_release": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "immediate": 0,
+      "motions": {
+        "228": 3,
+        "207": 2
+      },
+      "unsampled": 0,
+      "native_releases": 5,
+      "ordinary": 5,
+      "art_samples": 0,
+      "precision": 3,
+      "below_35": {
+        "plants": 0,
+        "released": 0
+      },
+      "below_85": {
+        "plants": 3,
+        "released": 2
+      },
+      "low_choices": [],
+      "r_inputs": {
+        "R 72 10": 7,
+        "R 30": 113,
+        "R 29": 2,
+        "R 26": 3,
+        "R 24": 3,
+        "R 21": 2,
+        "R 18": 3,
+        "R 16": 4,
+        "R 15": 3,
+        "R 13": 3,
+        "R 12": 4,
+        "R 11": 4,
+        "R 10": 5,
+        "R 9": 2,
+        "R 8": 4,
+        "R 7": 3,
+        "R 27": 1,
+        "R 19": 2,
+        "R 17": 2,
+        "R 14": 3,
+        "R 23": 2,
+        "R 20": 1,
+        "R 28": 1
+      },
+      "build": "051d64a4d8363918d7b87da6e45b40648a2a2033fbbdfb7f5b0354b20b3bf2cd",
+      "feedback": "3745ed4a6407beeb6076adcb7c48336cb6eb0b8b0cb47e086dc38f4b65cc416d",
+      "shot_values": {
+        "228": 3,
+        "207": 2
+      },
+      "recovery_ticks": {
+        "24": 4,
+        "18": 1
+      },
+      "sampled_plants": 7,
+      "confirmed_normal_plants": 7,
+      "recent_rolls": 0,
+      "possible_fast_plants": 0,
+      "observed_pulls": 7,
+      "pivoted": 7,
+      "max_root_drift": 0.0,
+      "max_tip_drift": 0.0,
+      "braces": 3,
+      "perfects": 1,
+      "extra_blocks": 0,
+      "perfect_frames": [
+        11
+      ],
+      "attempts": 1,
+      "restored": 1,
+      "rolls": 5,
+      "clean_rolls": 4,
+      "calls": {
+        "evade": 4,
+        "brace": 3
+      },
+      "combat_lost": 374
+    },
+    {
+      "tag": "great_26_3_NewFieldForceCueTrialA0-807-1",
+      "quest": 807,
+      "monster": "Rathian",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 398.125,
+        "hp_start": 4365,
+        "hp_end": 3638,
+        "damage": 727,
+        "recovery": 0,
+        "hp_per_minute": 109.6,
+        "hunter_lost": 800,
+        "hunter_loss_per_minute": 120.6,
+        "faints": 3,
+        "large_heals": 10,
+        "apart_seconds": 104.2,
+        "simultaneous_ko": false
+      },
+      "net_hp": 727,
+      "low_hp_in_area_s": 34.48,
+      "confirmed_drinks": 9,
+      "ammo": {
+        "releases": 5,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 4,
+        "contacts": 4,
+        "unmatched": 0,
+        "sampled_slots": {
+          "0": 5
+        },
+        "preferred_samples": 5,
+        "sampled_releases": 5
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        76,
+        79,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        850,
+        750,
+        0
+      ],
+      "peak_meters": [
+        850,
+        750,
+        0
+      ],
+      "last_meters": [
+        12,
+        277,
+        0,
+        850,
+        750,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "64c1568b981b90e7815efb17da869e3b9c79c3ae5fa230fbc653dfa0f7662381",
+      "max_sample_gap": 0.531,
+      "style_events": {
+        "steady": 0
+      },
+      "technique_inputs": {
+        "art input": 2,
+        "low HP punish": 1
+      },
+      "lead_samples": 0,
+      "draws": {
+        "starts": 10,
+        "releases": 5,
+        "contact_window_drops": [
+          209,
+          75,
+          209,
+          209
+        ],
+        "sampled_draws": 10,
+        "reaction_interruptions": 5,
+        "unresolved": 0,
+        "timed_releases": 5,
+        "median_draw_s": 4.906,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        1,
+        1
+      ],
+      "counter_windows": [],
+      "art_inputs": [
+        [
+          131.36,
+          "art input",
+          "RIGHT"
+        ],
+        [
+          380.0,
+          "art input",
+          "UP"
+        ]
+      ],
+      "ability_events": [
+        [
+          131.735,
+          "art",
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          3854,
+          [
+            783,
+            0,
+            0
+          ]
+        ],
+        [
+          380.407,
+          "art",
+          [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          3641,
+          [
+            0,
+            265,
+            0
+          ]
+        ]
+      ],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 4,
+      "pose_count": 5,
+      "boot_cm": 0,
+      "tip_cm": 0.00027,
+      "arm": "Force",
+      "repeat": "A",
+      "profile": "force",
+      "met": 49.86,
+      "first_90": {
+        "seconds": 90.0,
+        "net_hp": 511,
+        "gross_hp": 511,
+        "faints": 0,
+        "starts": 5,
+        "releases": 4,
+        "complete": true
+      },
+      "together": {
+        "seconds": 271.796,
+        "net": 727
+      },
+      "longest_stall_s": 14.031,
+      "policies": {
+        "greatbow_full_hunt.py": "e039b9701096602fe3ddd037ef9f46c5bca81685e43f5c62904ee5635a2d2462",
+        "greatbow_matchups.py": "86472cf29788882d764f1bcfebaa847178de4dc3c9c7ec4d79ab8cc32042d874",
+        "greatbow_punish.py": "9a1dbba6de7e9cefc288a30327460ec02c8f44b75c7f22d85c81bfac694d123e",
+        "greatbow_roster_tactics.py": "2d27afc08ddb1cb2c29236b22b305ec5eb1167e3badebe1e37278f3dbcbad989",
+        "greatbow_field_tactics.py": "e6aa2a14095d5d5fb1d1d051809bf899b233ab85d6548952ee8181cd83bced64",
+        "prepared": "5430220e7a5d96ed9a0765cf044d50a5b50eed07e421bbf352228ee60557d802",
+        "field": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4"
+      },
+      "contacts_by_release": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "immediate": 1,
+      "motions": {
+        "228": 5
+      },
+      "unsampled": 0,
+      "native_releases": 5,
+      "ordinary": 4,
+      "art_samples": 1,
+      "precision": 4,
+      "below_35": {
+        "plants": 0,
+        "released": 0
+      },
+      "below_85": {
+        "plants": 1,
+        "released": 0
+      },
+      "low_choices": [
+        {
+          "hp": 72,
+          "reason": "follow-through",
+          "planted": true,
+          "fired": false
+        }
+      ],
+      "r_inputs": {
+        "R 72 10": 8,
+        "R 30": 137,
+        "R 29": 5,
+        "R 26": 4,
+        "R 24": 6,
+        "R 21": 2,
+        "R 19": 2,
+        "R 15": 5,
+        "R 14": 5,
+        "R 13": 5,
+        "R 12": 7,
+        "R 10": 5,
+        "R 9": 5,
+        "R 8": 5,
+        "R 7": 5,
+        "R 22": 4,
+        "R 18": 2,
+        "R 16": 4,
+        "R 11": 5,
+        "R 20": 3,
+        "R 27": 1,
+        "R 17": 1,
+        "R 28": 2,
+        "R 25": 1
+      },
+      "build": "051d64a4d8363918d7b87da6e45b40648a2a2033fbbdfb7f5b0354b20b3bf2cd",
+      "feedback": "3745ed4a6407beeb6076adcb7c48336cb6eb0b8b0cb47e086dc38f4b65cc416d",
+      "shot_values": {
+        "228": 5
+      },
+      "recovery_ticks": {
+        "18": 4,
+        "24": 1
+      },
+      "sampled_plants": 10,
+      "confirmed_normal_plants": 9,
+      "recent_rolls": 1,
+      "possible_fast_plants": 1,
+      "observed_pulls": 10,
+      "pivoted": 9,
+      "max_root_drift": 0.0,
+      "max_tip_drift": 0.1194,
+      "braces": 7,
+      "perfects": 4,
+      "extra_blocks": 0,
+      "perfect_frames": [
+        7,
+        12,
+        2,
+        3
+      ],
+      "attempts": 13,
+      "restored": 9,
+      "rolls": 14,
+      "clean_rolls": 11,
+      "calls": {
+        "brace": 7,
+        "evade": 14
+      },
+      "combat_lost": 800
+    },
+    {
+      "tag": "great_26_3_NewFieldForceCueTrialA0-1002-1",
+      "quest": 1002,
+      "monster": "Diablos",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 390.578,
+        "hp_start": 5580,
+        "hp_end": 5397,
+        "damage": 183,
+        "recovery": 0,
+        "hp_per_minute": 28.1,
+        "hunter_lost": 789,
+        "hunter_loss_per_minute": 121.2,
+        "faints": 3,
+        "large_heals": 9,
+        "apart_seconds": 171.76,
+        "simultaneous_ko": false
+      },
+      "net_hp": 183,
+      "low_hp_in_area_s": 73.52,
+      "confirmed_drinks": 8,
+      "ammo": {
+        "releases": 3,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 2,
+        "contacts": 2,
+        "unmatched": 0,
+        "sampled_slots": {
+          "0": 3
+        },
+        "preferred_samples": 3,
+        "sampled_releases": 3
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        76,
+        79,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        850,
+        750,
+        0
+      ],
+      "peak_meters": [
+        518,
+        518,
+        0
+      ],
+      "last_meters": [
+        518,
+        518,
+        0,
+        850,
+        750,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "1c225014de05227eab6ee93f7ad62f1b35ea1c59a183f9b281c971530c36945d",
+      "max_sample_gap": 0.656,
+      "style_events": {
+        "steady": 0
+      },
+      "technique_inputs": {
+        "charge recovery": 3,
+        "approach": 1,
+        "low HP punish": 1
+      },
+      "lead_samples": 0,
+      "draws": {
+        "starts": 5,
+        "releases": 3,
+        "contact_window_drops": [
+          119,
+          59
+        ],
+        "sampled_draws": 5,
+        "reaction_interruptions": 2,
+        "unresolved": 0,
+        "timed_releases": 3,
+        "median_draw_s": 4.906,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 3,
+      "pose_count": 3,
+      "boot_cm": 0,
+      "tip_cm": 0.00109,
+      "arm": "Force",
+      "repeat": "A",
+      "profile": "force",
+      "met": 70.125,
+      "first_90": {
+        "seconds": 89.969,
+        "net_hp": 119,
+        "gross_hp": 119,
+        "faints": 0,
+        "starts": 2,
+        "releases": 1,
+        "complete": true
+      },
+      "together": {
+        "seconds": 197.517,
+        "net": 183
+      },
+      "longest_stall_s": 21.093,
+      "policies": {
+        "greatbow_full_hunt.py": "e039b9701096602fe3ddd037ef9f46c5bca81685e43f5c62904ee5635a2d2462",
+        "greatbow_matchups.py": "86472cf29788882d764f1bcfebaa847178de4dc3c9c7ec4d79ab8cc32042d874",
+        "greatbow_punish.py": "9a1dbba6de7e9cefc288a30327460ec02c8f44b75c7f22d85c81bfac694d123e",
+        "greatbow_roster_tactics.py": "2d27afc08ddb1cb2c29236b22b305ec5eb1167e3badebe1e37278f3dbcbad989",
+        "greatbow_field_tactics.py": "e6aa2a14095d5d5fb1d1d051809bf899b233ab85d6548952ee8181cd83bced64",
+        "prepared": "5430220e7a5d96ed9a0765cf044d50a5b50eed07e421bbf352228ee60557d802",
+        "field": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4"
+      },
+      "contacts_by_release": [
+        1,
+        0,
+        1
+      ],
+      "immediate": 1,
+      "motions": {
+        "228": 3
+      },
+      "unsampled": 0,
+      "native_releases": 3,
+      "ordinary": 3,
+      "art_samples": 0,
+      "precision": 3,
+      "below_35": {
+        "plants": 1,
+        "released": 0
+      },
+      "below_85": {
+        "plants": 2,
+        "released": 1
+      },
+      "low_choices": [
+        {
+          "hp": 25,
+          "reason": "after attack",
+          "planted": true,
+          "fired": false
+        }
+      ],
+      "r_inputs": {
+        "R 72 10": 5,
+        "R 30": 80,
+        "R 27": 3,
+        "R 29": 1,
+        "R 25": 2,
+        "R 21": 1,
+        "R 18": 1,
+        "R 16": 2,
+        "R 15": 1,
+        "R 14": 3,
+        "R 13": 3,
+        "R 12": 2,
+        "R 11": 3,
+        "R 10": 2,
+        "R 8": 2,
+        "R 7": 2,
+        "R 24": 1,
+        "R 22": 1,
+        "R 19": 1,
+        "R 17": 1,
+        "R 9": 2,
+        "R 28": 1,
+        "R 20": 1
+      },
+      "build": "051d64a4d8363918d7b87da6e45b40648a2a2033fbbdfb7f5b0354b20b3bf2cd",
+      "feedback": "3745ed4a6407beeb6076adcb7c48336cb6eb0b8b0cb47e086dc38f4b65cc416d",
+      "shot_values": {
+        "228": 3
+      },
+      "recovery_ticks": {
+        "24": 2,
+        "18": 1
+      },
+      "sampled_plants": 5,
+      "confirmed_normal_plants": 3,
+      "recent_rolls": 2,
+      "possible_fast_plants": 2,
+      "observed_pulls": 5,
+      "pivoted": 5,
+      "max_root_drift": 0.0,
+      "max_tip_drift": 0.0,
+      "braces": 4,
+      "perfects": 1,
+      "extra_blocks": 0,
+      "perfect_frames": [
+        7
+      ],
+      "attempts": 10,
+      "restored": 8,
+      "rolls": 11,
+      "clean_rolls": 8,
+      "calls": {},
+      "combat_lost": 775
+    },
+    {
+      "tag": "great_26_3_NewFieldForceCueTrialB0-1006-1",
+      "quest": 1006,
+      "monster": "Rajang",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 403.703,
+        "hp_start": 5445,
+        "hp_end": 5044,
+        "damage": 401,
+        "recovery": 0,
+        "hp_per_minute": 59.6,
+        "hunter_lost": 706,
+        "hunter_loss_per_minute": 104.9,
+        "faints": 3,
+        "large_heals": 8,
+        "apart_seconds": 153.67,
+        "simultaneous_ko": false
+      },
+      "net_hp": 401,
+      "low_hp_in_area_s": 92.81,
+      "confirmed_drinks": 7,
+      "ammo": {
+        "releases": 4,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 3,
+        "contacts": 3,
+        "unmatched": 0,
+        "sampled_slots": {
+          "0": 4
+        },
+        "preferred_samples": 4,
+        "sampled_releases": 4
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        76,
+        79,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        850,
+        750,
+        0
+      ],
+      "peak_meters": [
+        630,
+        630,
+        0
+      ],
+      "last_meters": [
+        630,
+        630,
+        0,
+        850,
+        750,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "64c1568b981b90e7815efb17da869e3b9c79c3ae5fa230fbc653dfa0f7662381",
+      "max_sample_gap": 1.094,
+      "style_events": {
+        "steady": 0
+      },
+      "technique_inputs": {
+        "target window": 9
+      },
+      "lead_samples": 4,
+      "draws": {
+        "starts": 8,
+        "releases": 4,
+        "contact_window_drops": [
+          134,
+          163,
+          104
+        ],
+        "sampled_draws": 8,
+        "reaction_interruptions": 4,
+        "unresolved": 0,
+        "timed_releases": 4,
+        "median_draw_s": 5.453,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 2,
+      "pose_count": 4,
+      "boot_cm": 0,
+      "tip_cm": 0.00049,
+      "arm": "Force",
+      "repeat": "B",
+      "profile": "force",
+      "met": 71.844,
+      "first_90": {
+        "seconds": 90.0,
+        "net_hp": 297,
+        "gross_hp": 297,
+        "faints": 0,
+        "starts": 3,
+        "releases": 2,
+        "complete": true
+      },
+      "together": {
+        "seconds": 226.172,
+        "net": 401
+      },
+      "longest_stall_s": 18.922,
+      "policies": {
+        "greatbow_full_hunt.py": "e039b9701096602fe3ddd037ef9f46c5bca81685e43f5c62904ee5635a2d2462",
+        "greatbow_matchups.py": "86472cf29788882d764f1bcfebaa847178de4dc3c9c7ec4d79ab8cc32042d874",
+        "greatbow_punish.py": "9a1dbba6de7e9cefc288a30327460ec02c8f44b75c7f22d85c81bfac694d123e",
+        "greatbow_roster_tactics.py": "2d27afc08ddb1cb2c29236b22b305ec5eb1167e3badebe1e37278f3dbcbad989",
+        "greatbow_field_tactics.py": "e6aa2a14095d5d5fb1d1d051809bf899b233ab85d6548952ee8181cd83bced64",
+        "prepared": "5430220e7a5d96ed9a0765cf044d50a5b50eed07e421bbf352228ee60557d802",
+        "field": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4"
+      },
+      "contacts_by_release": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "immediate": 0,
+      "motions": {
+        "228": 1,
+        "207": 2,
+        "132": 1
+      },
+      "unsampled": 0,
+      "native_releases": 4,
+      "ordinary": 4,
+      "art_samples": 0,
+      "precision": 1,
+      "below_35": {
+        "plants": 0,
+        "released": 0
+      },
+      "below_85": {
+        "plants": 1,
+        "released": 0
+      },
+      "low_choices": [],
+      "r_inputs": {
+        "R 72 10": 9,
+        "R 30": 158,
+        "R 29": 1,
+        "R 27": 3,
+        "R 24": 1,
+        "R 21": 4,
+        "R 19": 3,
+        "R 15": 1,
+        "R 12": 4,
+        "R 10": 3,
+        "R 7": 2,
+        "R 25": 2,
+        "R 17": 1,
+        "R 9": 3,
+        "R 8": 2,
+        "R 28": 1,
+        "R 23": 1,
+        "R 16": 1,
+        "R 14": 6,
+        "R 22": 1,
+        "R 11": 1
+      },
+      "build": "051d64a4d8363918d7b87da6e45b40648a2a2033fbbdfb7f5b0354b20b3bf2cd",
+      "feedback": "3745ed4a6407beeb6076adcb7c48336cb6eb0b8b0cb47e086dc38f4b65cc416d",
+      "shot_values": {
+        "228": 1,
+        "207": 2,
+        "132": 1
+      },
+      "recovery_ticks": {
+        "24": 2,
+        "18": 1
+      },
+      "sampled_plants": 8,
+      "confirmed_normal_plants": 6,
+      "recent_rolls": 2,
+      "possible_fast_plants": 2,
+      "observed_pulls": 8,
+      "pivoted": 8,
+      "max_root_drift": 0.0,
+      "max_tip_drift": 0.1653,
+      "braces": 2,
+      "perfects": 2,
+      "extra_blocks": 0,
+      "perfect_frames": [
+        3,
+        0
+      ],
+      "attempts": 7,
+      "restored": 7,
+      "rolls": 8,
+      "clean_rolls": 8,
+      "calls": {
+        "evade": 9,
+        "brace": 3
+      },
+      "combat_lost": 699
+    },
+    {
+      "tag": "great_26_3_NewFieldForceCueTrialB0-807-1",
+      "quest": 807,
+      "monster": "Rathian",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 497.141,
+        "hp_start": 4500,
+        "hp_end": 4432,
+        "damage": 68,
+        "recovery": 0,
+        "hp_per_minute": 8.2,
+        "hunter_lost": 885,
+        "hunter_loss_per_minute": 106.8,
+        "faints": 3,
+        "large_heals": 11,
+        "apart_seconds": 125.41,
+        "simultaneous_ko": false
+      },
+      "net_hp": 68,
+      "low_hp_in_area_s": 21.94,
+      "confirmed_drinks": 9,
+      "ammo": {
+        "releases": 4,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 1,
+        "contacts": 1,
+        "unmatched": 0,
+        "sampled_slots": {
+          "0": 4
+        },
+        "preferred_samples": 4,
+        "sampled_releases": 4
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        76,
+        79,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        850,
+        750,
+        0
+      ],
+      "peak_meters": [
+        230,
+        230,
+        0
+      ],
+      "last_meters": [
+        230,
+        230,
+        0,
+        850,
+        750,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "64c1568b981b90e7815efb17da869e3b9c79c3ae5fa230fbc653dfa0f7662381",
+      "max_sample_gap": 0.719,
+      "style_events": {
+        "steady": 0
+      },
+      "technique_inputs": {
+        "low HP punish": 1
+      },
+      "lead_samples": 5,
+      "draws": {
+        "starts": 12,
+        "releases": 4,
+        "contact_window_drops": [
+          67
+        ],
+        "sampled_draws": 12,
+        "reaction_interruptions": 8,
+        "unresolved": 0,
+        "timed_releases": 4,
+        "median_draw_s": 5.726,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 3,
+      "pose_count": 4,
+      "boot_cm": 0,
+      "tip_cm": 0.00101,
+      "arm": "Force",
+      "repeat": "B",
+      "profile": "force",
+      "met": 60.828,
+      "first_90": {
+        "seconds": 89.938,
+        "net_hp": 1,
+        "gross_hp": 1,
+        "faints": 0,
+        "starts": 2,
+        "releases": 1,
+        "complete": true
+      },
+      "together": {
+        "seconds": 347.484,
+        "net": 68
+      },
+      "longest_stall_s": 21.61,
+      "policies": {
+        "greatbow_full_hunt.py": "e039b9701096602fe3ddd037ef9f46c5bca81685e43f5c62904ee5635a2d2462",
+        "greatbow_matchups.py": "86472cf29788882d764f1bcfebaa847178de4dc3c9c7ec4d79ab8cc32042d874",
+        "greatbow_punish.py": "9a1dbba6de7e9cefc288a30327460ec02c8f44b75c7f22d85c81bfac694d123e",
+        "greatbow_roster_tactics.py": "2d27afc08ddb1cb2c29236b22b305ec5eb1167e3badebe1e37278f3dbcbad989",
+        "greatbow_field_tactics.py": "e6aa2a14095d5d5fb1d1d051809bf899b233ab85d6548952ee8181cd83bced64",
+        "prepared": "5430220e7a5d96ed9a0765cf044d50a5b50eed07e421bbf352228ee60557d802",
+        "field": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4"
+      },
+      "contacts_by_release": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "immediate": 0,
+      "motions": {
+        "228": 1,
+        "207": 3
+      },
+      "unsampled": 0,
+      "native_releases": 4,
+      "ordinary": 4,
+      "art_samples": 0,
+      "precision": 1,
+      "below_35": {
+        "plants": 1,
+        "released": 0
+      },
+      "below_85": {
+        "plants": 4,
+        "released": 2
+      },
+      "low_choices": [
+        {
+          "hp": 7,
+          "reason": "follow-through",
+          "planted": true,
+          "fired": false
+        }
+      ],
+      "r_inputs": {
+        "R 72 10": 10,
+        "R 30": 126,
+        "R 28": 1,
+        "R 26": 2,
+        "R 23": 2,
+        "R 21": 1,
+        "R 18": 1,
+        "R 15": 10,
+        "R 13": 1,
+        "R 12": 1,
+        "R 11": 2,
+        "R 7": 2,
+        "R 29": 1,
+        "R 20": 1,
+        "R 17": 1,
+        "R 16": 1,
+        "R 10": 1,
+        "R 8": 7
+      },
+      "build": "051d64a4d8363918d7b87da6e45b40648a2a2033fbbdfb7f5b0354b20b3bf2cd",
+      "feedback": "3745ed4a6407beeb6076adcb7c48336cb6eb0b8b0cb47e086dc38f4b65cc416d",
+      "shot_values": {
+        "228": 1,
+        "207": 3
+      },
+      "recovery_ticks": {
+        "18": 3,
+        "24": 1
+      },
+      "sampled_plants": 12,
+      "confirmed_normal_plants": 12,
+      "recent_rolls": 0,
+      "possible_fast_plants": 0,
+      "observed_pulls": 11,
+      "pivoted": 9,
+      "max_root_drift": 0.0,
+      "max_tip_drift": 0.0,
+      "braces": 5,
+      "perfects": 3,
+      "extra_blocks": 0,
+      "perfect_frames": [
+        4,
+        1,
+        0
+      ],
+      "attempts": 11,
+      "restored": 9,
+      "rolls": 18,
+      "clean_rolls": 13,
+      "calls": {
+        "evade": 22,
+        "brace": 8
+      },
+      "combat_lost": 876
+    },
+    {
+      "tag": "great_26_3_NewFieldForceCueTrialB0-1002-1",
+      "quest": 1002,
+      "monster": "Diablos",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 525.187,
+        "hp_start": 5445,
+        "hp_end": 4983,
+        "damage": 462,
+        "recovery": 0,
+        "hp_per_minute": 52.8,
+        "hunter_lost": 427,
+        "hunter_loss_per_minute": 48.8,
+        "faints": 3,
+        "large_heals": 5,
+        "apart_seconds": 341.0,
+        "simultaneous_ko": false
+      },
+      "net_hp": 462,
+      "low_hp_in_area_s": 6.02,
+      "confirmed_drinks": 0,
+      "ammo": {
+        "releases": 6,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 4,
+        "contacts": 4,
+        "unmatched": 0,
+        "sampled_slots": {
+          "0": 6
+        },
+        "preferred_samples": 6,
+        "sampled_releases": 6
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        76,
+        79,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        850,
+        750,
+        0
+      ],
+      "peak_meters": [
+        759,
+        750,
+        0
+      ],
+      "last_meters": [
+        759,
+        0,
+        0,
+        850,
+        750,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "1c225014de05227eab6ee93f7ad62f1b35ea1c59a183f9b281c971530c36945d",
+      "max_sample_gap": 0.782,
+      "style_events": {
+        "steady": 0
+      },
+      "technique_inputs": {
+        "charge recovery": 3,
+        "approach": 2,
+        "art input": 1
+      },
+      "lead_samples": 1,
+      "draws": {
+        "starts": 7,
+        "releases": 6,
+        "contact_window_drops": [
+          59,
+          104,
+          104,
+          45
+        ],
+        "sampled_draws": 7,
+        "reaction_interruptions": 1,
+        "unresolved": 0,
+        "timed_releases": 6,
+        "median_draw_s": 4.845,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        1
+      ],
+      "counter_windows": [],
+      "art_inputs": [
+        [
+          330.06,
+          "art input",
+          "RIGHT"
+        ]
+      ],
+      "ability_events": [
+        [
+          330.453,
+          "art",
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          5178,
+          [
+            759,
+            0,
+            0
+          ]
+        ],
+        [
+          335.282,
+          "art",
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          5133,
+          [
+            759,
+            0,
+            0
+          ]
+        ],
+        [
+          335.282,
+          "nearby HP drop",
+          45,
+          175
+        ]
+      ],
+      "art_released": [
+        0,
+        0,
+        1
+      ],
+      "art_contacts": [
+        0,
+        0,
+        1
+      ],
+      "delayed_bursts": 1,
+      "blocks": 2,
+      "pose_count": 6,
+      "boot_cm": 0,
+      "tip_cm": 0.00101,
+      "arm": "Force",
+      "repeat": "B",
+      "profile": "force",
+      "met": 73.438,
+      "first_90": {
+        "seconds": 89.953,
+        "net_hp": 0,
+        "gross_hp": 0,
+        "faints": 0,
+        "starts": 0,
+        "releases": 0,
+        "complete": true
+      },
+      "together": {
+        "seconds": 162.906,
+        "net": 462
+      },
+      "longest_stall_s": 21.109,
+      "policies": {
+        "greatbow_full_hunt.py": "e039b9701096602fe3ddd037ef9f46c5bca81685e43f5c62904ee5635a2d2462",
+        "greatbow_matchups.py": "86472cf29788882d764f1bcfebaa847178de4dc3c9c7ec4d79ab8cc32042d874",
+        "greatbow_punish.py": "9a1dbba6de7e9cefc288a30327460ec02c8f44b75c7f22d85c81bfac694d123e",
+        "greatbow_roster_tactics.py": "2d27afc08ddb1cb2c29236b22b305ec5eb1167e3badebe1e37278f3dbcbad989",
+        "greatbow_field_tactics.py": "e6aa2a14095d5d5fb1d1d051809bf899b233ab85d6548952ee8181cd83bced64",
+        "prepared": "5430220e7a5d96ed9a0765cf044d50a5b50eed07e421bbf352228ee60557d802",
+        "field": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4"
+      },
+      "contacts_by_release": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "immediate": 0,
+      "motions": {
+        "228": 4,
+        "175": 1,
+        "207": 1
+      },
+      "unsampled": 0,
+      "native_releases": 6,
+      "ordinary": 5,
+      "art_samples": 1,
+      "precision": 4,
+      "below_35": {
+        "plants": 0,
+        "released": 0
+      },
+      "below_85": {
+        "plants": 1,
+        "released": 1
+      },
+      "low_choices": [],
+      "r_inputs": {
+        "R 72 10": 5,
+        "R 30": 72,
+        "R 26": 2,
+        "R 23": 2,
+        "R 21": 2,
+        "R 18": 3,
+        "R 16": 4,
+        "R 14": 4,
+        "R 13": 4,
+        "R 11": 2,
+        "R 10": 4,
+        "R 9": 3,
+        "R 7": 4,
+        "R 28": 3,
+        "R 24": 1,
+        "R 15": 2,
+        "R 8": 2,
+        "R 25": 1,
+        "R 20": 2,
+        "R 12": 1,
+        "R 22": 1
+      },
+      "build": "051d64a4d8363918d7b87da6e45b40648a2a2033fbbdfb7f5b0354b20b3bf2cd",
+      "feedback": "3745ed4a6407beeb6076adcb7c48336cb6eb0b8b0cb47e086dc38f4b65cc416d",
+      "shot_values": {
+        "228": 4,
+        "175": 1,
+        "207": 1
+      },
+      "recovery_ticks": {
+        "24": 4,
+        "18": 1
+      },
+      "sampled_plants": 7,
+      "confirmed_normal_plants": 4,
+      "recent_rolls": 2,
+      "possible_fast_plants": 2,
+      "observed_pulls": 6,
+      "pivoted": 5,
+      "max_root_drift": 0.0,
+      "max_tip_drift": 0.0,
+      "braces": 2,
+      "perfects": 1,
+      "extra_blocks": 0,
+      "perfect_frames": [
+        5
+      ],
+      "attempts": 4,
+      "restored": 0,
+      "rolls": 4,
+      "clean_rolls": 3,
+      "calls": {},
+      "combat_lost": 347
+    },
+    {
+      "tag": "great_26_3_NewFieldForceCueTrialD0-1006-1",
+      "quest": 1006,
+      "monster": "Rajang",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 441.969,
+        "hp_start": 5580,
+        "hp_end": 5471,
+        "damage": 109,
+        "recovery": 0,
+        "hp_per_minute": 14.8,
+        "hunter_lost": 776,
+        "hunter_loss_per_minute": 105.3,
+        "faints": 3,
+        "large_heals": 9,
+        "apart_seconds": 219.77,
+        "simultaneous_ko": false
+      },
+      "net_hp": 109,
+      "low_hp_in_area_s": 75.13,
+      "confirmed_drinks": 8,
+      "ammo": {
+        "releases": 1,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 1,
+        "contacts": 1,
+        "unmatched": 0,
+        "sampled_slots": {
+          "0": 1
+        },
+        "preferred_samples": 1,
+        "sampled_releases": 1
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        76,
+        79,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        850,
+        750,
+        0
+      ],
+      "peak_meters": [
+        277,
+        277,
+        0
+      ],
+      "last_meters": [
+        277,
+        277,
+        0,
+        850,
+        750,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "64c1568b981b90e7815efb17da869e3b9c79c3ae5fa230fbc653dfa0f7662381",
+      "max_sample_gap": 4.375,
+      "style_events": {
+        "steady": 0
+      },
+      "technique_inputs": {
+        "target window": 6,
+        "low HP punish": 1
+      },
+      "lead_samples": 5,
+      "draws": {
+        "starts": 6,
+        "releases": 1,
+        "contact_window_drops": [
+          95
+        ],
+        "sampled_draws": 6,
+        "reaction_interruptions": 5,
+        "unresolved": 0,
+        "timed_releases": 1,
+        "median_draw_s": 4.953,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 2,
+      "pose_count": 1,
+      "boot_cm": 0,
+      "tip_cm": 0.00028,
+      "arm": "Force",
+      "repeat": "D",
+      "profile": "force",
+      "met": 87.797,
+      "first_90": {
+        "seconds": 89.953,
+        "net_hp": 95,
+        "gross_hp": 95,
+        "faints": 0,
+        "starts": 2,
+        "releases": 1,
+        "complete": true
+      },
+      "together": {
+        "seconds": 197.61,
+        "net": 109
+      },
+      "longest_stall_s": 33.953,
+      "policies": {
+        "greatbow_full_hunt.py": "e039b9701096602fe3ddd037ef9f46c5bca81685e43f5c62904ee5635a2d2462",
+        "greatbow_matchups.py": "86472cf29788882d764f1bcfebaa847178de4dc3c9c7ec4d79ab8cc32042d874",
+        "greatbow_punish.py": "9a1dbba6de7e9cefc288a30327460ec02c8f44b75c7f22d85c81bfac694d123e",
+        "greatbow_roster_tactics.py": "2d27afc08ddb1cb2c29236b22b305ec5eb1167e3badebe1e37278f3dbcbad989",
+        "greatbow_field_tactics.py": "e6aa2a14095d5d5fb1d1d051809bf899b233ab85d6548952ee8181cd83bced64",
+        "prepared": "5430220e7a5d96ed9a0765cf044d50a5b50eed07e421bbf352228ee60557d802",
+        "field": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4"
+      },
+      "contacts_by_release": [
+        1
+      ],
+      "immediate": 1,
+      "motions": {
+        "228": 1
+      },
+      "unsampled": 0,
+      "native_releases": 1,
+      "ordinary": 1,
+      "art_samples": 0,
+      "precision": 1,
+      "below_35": {
+        "plants": 0,
+        "released": 0
+      },
+      "below_85": {
+        "plants": 3,
+        "released": 1
+      },
+      "low_choices": [
+        {
+          "hp": 73,
+          "reason": "follow-through",
+          "planted": true,
+          "fired": false
+        }
+      ],
+      "r_inputs": {
+        "R 72 10": 6,
+        "R 30": 57,
+        "R 29": 1,
+        "R 26": 1,
+        "R 23": 1,
+        "R 21": 1,
+        "R 18": 1,
+        "R 15": 1,
+        "R 14": 1,
+        "R 12": 1,
+        "R 11": 1,
+        "R 9": 1,
+        "R 8": 1,
+        "R 7": 1
+      },
+      "build": "051d64a4d8363918d7b87da6e45b40648a2a2033fbbdfb7f5b0354b20b3bf2cd",
+      "feedback": "3745ed4a6407beeb6076adcb7c48336cb6eb0b8b0cb47e086dc38f4b65cc416d",
+      "shot_values": {
+        "228": 1
+      },
+      "recovery_ticks": {
+        "24": 1
+      },
+      "sampled_plants": 6,
+      "confirmed_normal_plants": 6,
+      "recent_rolls": 0,
+      "possible_fast_plants": 0,
+      "observed_pulls": 5,
+      "pivoted": 3,
+      "max_root_drift": 0.0,
+      "max_tip_drift": 1.6888,
+      "braces": 2,
+      "perfects": 0,
+      "extra_blocks": 0,
+      "perfect_frames": [],
+      "attempts": 10,
+      "restored": 8,
+      "rolls": 7,
+      "clean_rolls": 5,
+      "calls": {
+        "brace": 2,
+        "evade": 10
+      },
+      "combat_lost": 776
+    },
+    {
+      "tag": "great_26_3_NewFieldForceCueTrialD0-807-1",
+      "quest": 807,
+      "monster": "Rathian",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 264.484,
+        "hp_start": 4365,
+        "hp_end": 3932,
+        "damage": 567,
+        "recovery": 134,
+        "hp_per_minute": 128.6,
+        "hunter_lost": 362,
+        "hunter_loss_per_minute": 82.1,
+        "faints": 3,
+        "large_heals": 1,
+        "apart_seconds": 119.05,
+        "simultaneous_ko": false
+      },
+      "net_hp": 433,
+      "low_hp_in_area_s": 13.33,
+      "confirmed_drinks": 0,
+      "ammo": {
+        "releases": 3,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 3,
+        "contacts": 3,
+        "unmatched": 0,
+        "sampled_slots": {
+          "0": 3
+        },
+        "preferred_samples": 3,
+        "sampled_releases": 3
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        76,
+        79,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        850,
+        750,
+        0
+      ],
+      "peak_meters": [
+        771,
+        750,
+        0
+      ],
+      "last_meters": [
+        771,
+        12,
+        0,
+        850,
+        750,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "64c1568b981b90e7815efb17da869e3b9c79c3ae5fa230fbc653dfa0f7662381",
+      "max_sample_gap": 2.391,
+      "style_events": {
+        "steady": 0
+      },
+      "technique_inputs": {
+        "low HP punish": 1,
+        "art input": 1
+      },
+      "lead_samples": 0,
+      "draws": {
+        "starts": 5,
+        "releases": 3,
+        "contact_window_drops": [
+          134,
+          209,
+          209
+        ],
+        "sampled_draws": 5,
+        "reaction_interruptions": 2,
+        "unresolved": 0,
+        "timed_releases": 3,
+        "median_draw_s": 4.875,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        1
+      ],
+      "counter_windows": [],
+      "art_inputs": [
+        [
+          251.3,
+          "art input",
+          "RIGHT"
+        ]
+      ],
+      "ability_events": [
+        [
+          251.703,
+          "art",
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          3947,
+          [
+            759,
+            0,
+            0
+          ]
+        ]
+      ],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 3,
+      "pose_count": 3,
+      "boot_cm": 0,
+      "tip_cm": 0.00028,
+      "arm": "Force",
+      "repeat": "D",
+      "profile": "force",
+      "met": 54.375,
+      "first_90": {
+        "seconds": 90.0,
+        "net_hp": 0,
+        "gross_hp": 134,
+        "faints": 1,
+        "starts": 2,
+        "releases": 1,
+        "complete": true
+      },
+      "together": {
+        "seconds": 123.812,
+        "net": 433
+      },
+      "longest_stall_s": 14.063,
+      "policies": {
+        "greatbow_full_hunt.py": "e039b9701096602fe3ddd037ef9f46c5bca81685e43f5c62904ee5635a2d2462",
+        "greatbow_matchups.py": "86472cf29788882d764f1bcfebaa847178de4dc3c9c7ec4d79ab8cc32042d874",
+        "greatbow_punish.py": "9a1dbba6de7e9cefc288a30327460ec02c8f44b75c7f22d85c81bfac694d123e",
+        "greatbow_roster_tactics.py": "2d27afc08ddb1cb2c29236b22b305ec5eb1167e3badebe1e37278f3dbcbad989",
+        "greatbow_field_tactics.py": "e6aa2a14095d5d5fb1d1d051809bf899b233ab85d6548952ee8181cd83bced64",
+        "prepared": "5430220e7a5d96ed9a0765cf044d50a5b50eed07e421bbf352228ee60557d802",
+        "field": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4"
+      },
+      "contacts_by_release": [
+        1,
+        1,
+        1
+      ],
+      "immediate": 0,
+      "motions": {
+        "228": 3
+      },
+      "unsampled": 0,
+      "native_releases": 3,
+      "ordinary": 3,
+      "art_samples": 0,
+      "precision": 3,
+      "below_35": {
+        "plants": 0,
+        "released": 0
+      },
+      "below_85": {
+        "plants": 2,
+        "released": 1
+      },
+      "low_choices": [
+        {
+          "hp": 70,
+          "reason": "follow-through",
+          "planted": true,
+          "fired": true
+        }
+      ],
+      "r_inputs": {
+        "R 72 10": 4,
+        "R 30": 73,
+        "R 28": 1,
+        "R 25": 1,
+        "R 22": 1,
+        "R 19": 2,
+        "R 16": 3,
+        "R 15": 3,
+        "R 14": 3,
+        "R 13": 3,
+        "R 12": 3,
+        "R 11": 3,
+        "R 9": 3,
+        "R 8": 3,
+        "R 7": 2,
+        "R 26": 1,
+        "R 23": 1,
+        "R 20": 1,
+        "R 18": 1,
+        "R 10": 2,
+        "R 27": 1,
+        "R 24": 1,
+        "R 21": 1
+      },
+      "build": "051d64a4d8363918d7b87da6e45b40648a2a2033fbbdfb7f5b0354b20b3bf2cd",
+      "feedback": "3745ed4a6407beeb6076adcb7c48336cb6eb0b8b0cb47e086dc38f4b65cc416d",
+      "shot_values": {
+        "228": 3
+      },
+      "recovery_ticks": {
+        "24": 2,
+        "18": 1
+      },
+      "sampled_plants": 5,
+      "confirmed_normal_plants": 4,
+      "recent_rolls": 1,
+      "possible_fast_plants": 1,
+      "observed_pulls": 5,
+      "pivoted": 5,
+      "max_root_drift": 0.0,
+      "max_tip_drift": 0.0,
+      "braces": 3,
+      "perfects": 2,
+      "extra_blocks": 1,
+      "perfect_frames": [
+        14,
+        7
+      ],
+      "attempts": 1,
+      "restored": 0,
+      "rolls": 7,
+      "clean_rolls": 5,
+      "calls": {
+        "evade": 5,
+        "brace": 3
+      },
+      "combat_lost": 362
+    },
+    {
+      "tag": "great_26_3_NewFieldForceCueTrialD0-1002-1",
+      "quest": 1002,
+      "monster": "Diablos",
+      "policy": "field-1",
+      "style": 0,
+      "style_name": "Guild",
+      "kind": 26,
+      "weapon": "Greatbow",
+      "outcome": "third_faint",
+      "health": {
+        "seconds": 577.281,
+        "hp_start": 5580,
+        "hp_end": 5580,
+        "damage": 0,
+        "recovery": 0,
+        "hp_per_minute": 0.0,
+        "hunter_lost": 642,
+        "hunter_loss_per_minute": 66.7,
+        "faints": 3,
+        "large_heals": 9,
+        "apart_seconds": 353.25,
+        "simultaneous_ko": false
+      },
+      "net_hp": 0,
+      "low_hp_in_area_s": 49.41,
+      "confirmed_drinks": 5,
+      "ammo": {
+        "releases": 0,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 0,
+        "hit_releases": 0,
+        "contacts": 0,
+        "unmatched": 0,
+        "sampled_slots": {},
+        "preferred_samples": 0,
+        "sampled_releases": 0
+      },
+      "attack": [
+        99,
+        80
+      ],
+      "slots": [
+        76,
+        79,
+        0
+      ],
+      "start_meters": [
+        0,
+        0,
+        0,
+        850,
+        750,
+        0
+      ],
+      "peak_meters": [
+        0,
+        0,
+        0
+      ],
+      "last_meters": [
+        0,
+        0,
+        0,
+        850,
+        750,
+        0
+      ],
+      "controller": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4",
+      "recorder": "1c225014de05227eab6ee93f7ad62f1b35ea1c59a183f9b281c971530c36945d",
+      "max_sample_gap": 1.391,
+      "style_events": {
+        "steady": 0
+      },
+      "technique_inputs": {
+        "approach": 1
+      },
+      "lead_samples": 0,
+      "draws": {
+        "starts": 1,
+        "releases": 0,
+        "contact_window_drops": [],
+        "sampled_draws": 1,
+        "reaction_interruptions": 1,
+        "unresolved": 0,
+        "timed_releases": 0,
+        "median_draw_s": null,
+        "max_planted_drift_cm": 0
+      },
+      "art_started": [
+        0,
+        0,
+        0
+      ],
+      "counter_windows": [],
+      "art_inputs": [],
+      "ability_events": [],
+      "art_released": [
+        0,
+        0,
+        0
+      ],
+      "art_contacts": [
+        0,
+        0,
+        0
+      ],
+      "delayed_bursts": 0,
+      "blocks": 0,
+      "pose_count": 0,
+      "boot_cm": null,
+      "tip_cm": null,
+      "arm": "Force",
+      "repeat": "D",
+      "profile": "force",
+      "met": 104.5,
+      "first_90": {
+        "seconds": 90.0,
+        "net_hp": 0,
+        "gross_hp": 0,
+        "faints": 0,
+        "starts": 0,
+        "releases": 0,
+        "complete": true
+      },
+      "together": {
+        "seconds": 202.765,
+        "net": 0
+      },
+      "longest_stall_s": 43.078,
+      "policies": {
+        "greatbow_full_hunt.py": "e039b9701096602fe3ddd037ef9f46c5bca81685e43f5c62904ee5635a2d2462",
+        "greatbow_matchups.py": "86472cf29788882d764f1bcfebaa847178de4dc3c9c7ec4d79ab8cc32042d874",
+        "greatbow_punish.py": "9a1dbba6de7e9cefc288a30327460ec02c8f44b75c7f22d85c81bfac694d123e",
+        "greatbow_roster_tactics.py": "2d27afc08ddb1cb2c29236b22b305ec5eb1167e3badebe1e37278f3dbcbad989",
+        "greatbow_field_tactics.py": "e6aa2a14095d5d5fb1d1d051809bf899b233ab85d6548952ee8181cd83bced64",
+        "prepared": "5430220e7a5d96ed9a0765cf044d50a5b50eed07e421bbf352228ee60557d802",
+        "field": "06c819254ad19cbe48746d93c4ad0523736cd8d751439183bfa1ea7a8bb551b4"
+      },
+      "contacts_by_release": [],
+      "immediate": 0,
+      "motions": {},
+      "unsampled": 0,
+      "native_releases": 0,
+      "ordinary": 0,
+      "art_samples": 0,
+      "precision": 0,
+      "below_35": {
+        "plants": 0,
+        "released": 0
+      },
+      "below_85": {
+        "plants": 0,
+        "released": 0
+      },
+      "low_choices": [],
+      "r_inputs": {
+        "R 72 10": 1,
+        "R 30": 11
+      },
+      "build": "051d64a4d8363918d7b87da6e45b40648a2a2033fbbdfb7f5b0354b20b3bf2cd",
+      "feedback": "3745ed4a6407beeb6076adcb7c48336cb6eb0b8b0cb47e086dc38f4b65cc416d",
+      "shot_values": {},
+      "recovery_ticks": {},
+      "sampled_plants": 1,
+      "confirmed_normal_plants": 1,
+      "recent_rolls": 0,
+      "possible_fast_plants": 0,
+      "observed_pulls": 1,
+      "pivoted": 1,
+      "max_root_drift": 0.0,
+      "max_tip_drift": 0.0,
+      "braces": 1,
+      "perfects": 0,
+      "extra_blocks": 0,
+      "perfect_frames": [],
+      "attempts": 8,
+      "restored": 5,
+      "rolls": 6,
+      "clean_rolls": 4,
+      "calls": {},
+      "combat_lost": 597
+    }
+  ],
+  "exclusions": [
+    {
+      "tag": "great_26_3_NewFieldForceCueTrialC0-1002-1",
+      "end": "preparation",
+      "stall": 64.484
+    },
+    {
+      "tag": "great_26_3_NewFieldForceCueTrialC0-1006-1",
+      "end": "preparation",
+      "stall": 61.625
+    },
+    {
+      "tag": "great_26_3_NewFieldForceCueTrialC0-807-1",
+      "end": "third_faint",
+      "reason": "wrong coating",
+      "net_hp": 6,
+      "seconds": 647.375,
+      "ammo": {
+        "releases": 2,
+        "empty_tail": 0,
+        "depleted_at": null,
+        "nonpreferred_first_stack": 2,
+        "hit_releases": 2,
+        "contacts": 2,
+        "unmatched": 0,
+        "sampled_slots": {
+          "74": 2
+        },
+        "preferred_samples": 0,
+        "sampled_releases": 2
+      }
+    }
+  ],
+  "builds": {
+    "Force": "051d64a4d8363918d7b87da6e45b40648a2a2033fbbdfb7f5b0354b20b3bf2cd"
+  },
+  "targeting": "e5a52832ec9b9fb4edea7d628ba10bb50515622fb3f5a1946b127b8867eabd9a",
+  "guild": "ed48c62c4118094cf8366c53f177ae4de22ef09463b78bf081c0d49d1d39611f",
+  "survival": "8307ec1cb76d9e5576676ba654b39c3d80b86c60505e05273f975c48bfb95d51",
+  "recorders": {
+    "Base": "1c225014de05227eab6ee93f7ad62f1b35ea1c59a183f9b281c971530c36945d",
+    "Defense": "64c1568b981b90e7815efb17da869e3b9c79c3ae5fa230fbc653dfa0f7662381"
+  }
+}
