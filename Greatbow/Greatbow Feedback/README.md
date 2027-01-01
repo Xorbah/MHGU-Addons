@@ -28,7 +28,7 @@ The extra chime uses Windows playback on the default output at the game's startu
 
 Choose the initial facing as you plant. Once the lower tip touches down, tilt the left stick sideways to turn the bow. Full stick travels 15° per second and stops at 35° to either side of the planting direction. A light tilt makes a smaller correction. Center the stick to keep the new heading. A target outside the arc requires a new plant. There is no automatic tracking.
 
-In v1.0.0-rc.1, Nightwatch takes three seconds from initial plant to full draw. Releasing R before 1.5 seconds queues a full shot. After that point the EARLY prompt indicates Emergency Release is available. Turning does not spend Brace, reset charge or allow walking. Steering ends when the release starts. Hit reactions and normal recovery still take precedence.
+In v1.0.0, Nightwatch takes three seconds from initial plant to full draw. Releasing R before 1.5 seconds queues a full shot. After that point the EARLY prompt indicates Emergency Release is available. Turning does not spend Brace, reset charge or allow walking. Steering ends when the release starts. Hit reactions and normal recovery still take precedence.
 
 See [the field measurements](Planted%20aim.md) for the live checks and how to repeat them.
 

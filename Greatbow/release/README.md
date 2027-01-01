@@ -1,6 +1,6 @@
 # Packaging Greatbow for Windows
 
-Build the v1.0.0-rc.1 installer and matching Hunter Import together. See [INSTALL.txt](INSTALL.txt) for setup and [MIGRATION.md](MIGRATION.md) for save recovery. The v0.1.1 companion remains available with its original release.
+Build the v1.0.0 installer and matching Hunter Import together. See [INSTALL.txt](INSTALL.txt) for setup and [MIGRATION.md](MIGRATION.md) for save recovery. The v0.1.1 companion remains available with its original release.
 
 ## Maintainer build
 

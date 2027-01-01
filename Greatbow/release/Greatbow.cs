@@ -11,7 +11,7 @@ using System.Text;
 using System.Windows.Forms;
 
 class Greatbow {
-    internal const string Version = "Greatbow-1.0.0-rc.1";
+    internal const string Version = "Greatbow-1.0.0";
     internal const string FeedbackHash = "9807f226f438903165d7aafa92b5235166afa5a067271efb17a26ee593e51c2f";
     const string DE = "MHGU Definitive Edition";
     const string Core = "core-3.1.1.zip";
@@ -50,7 +50,7 @@ class Greatbow {
         if(File.Exists(local)) return Require(local,hash);
         Console.WriteLine("Downloading "+filename+" from GitHub...");
         using(var web=new WebClient()) {
-            web.Headers.Add("User-Agent","GreatbowInstaller/1.0.0-rc.1");
+            web.Headers.Add("User-Agent","GreatbowInstaller/1.0.0");
             byte[] bytes=web.DownloadData(url);
             Check(Sum(bytes)==hash,"Download checksum mismatch: "+filename);
             return bytes;
@@ -207,7 +207,7 @@ class Greatbow {
                 Launch(root,here,here);
                 return 0;
             }
-            Console.WriteLine("Greatbow 1.0.0-rc.1  |  Windows x64  |  Separate hunter profile");
+            Console.WriteLine("Greatbow 1.0.0  |  Windows x64  |  Separate hunter profile");
             if(args.Length>0) root=Path.GetFullPath(args[0]);
             else if(!File.Exists(Path.Combine(root,"mhgurecomp.exe"))) {
                 using(var dia=new OpenFileDialog()) {

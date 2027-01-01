@@ -33,7 +33,7 @@ $src=New-Item -ItemType Directory -Path "$dest\source\release" -Force
 Copy-Item -LiteralPath ($code+@("$PSScriptRoot\HunterImportTests.cs",$PSCommandPath,"$PSScriptRoot\MIGRATION.md")) -Destination $src.FullName
 Copy-Item -LiteralPath "$project\LICENSE","$project\THIRD_PARTY_NOTICES.md" -Destination "$dest\source"
 Add-Type -AssemblyName System.IO.Compression.FileSystem
-$name='Greatbow-v1.0.0-rc.1-Hunter-Import-win64.zip'
+$name='Greatbow-v1.0.0-Hunter-Import-win64.zip'
 $zip=Join-Path $Output $name
 [IO.Compression.ZipFile]::CreateFromDirectory($dest,$zip,[IO.Compression.CompressionLevel]::Optimal,$true)
 $sum=(Get-FileHash -LiteralPath $zip).Hash.ToLowerInvariant()

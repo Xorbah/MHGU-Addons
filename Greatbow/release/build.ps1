@@ -45,7 +45,7 @@ foreach($name in (& git -C $source ls-files -- .)){
 }
 if(!(Test-Path -LiteralPath "$src\release\Greatbow.cs")){throw 'Missing installer source.'}
 Add-Type -AssemblyName System.IO.Compression.FileSystem
-$zip=Join-Path $Output 'Greatbow-v1.0.0-rc.1-win64.zip'
+$zip=Join-Path $Output 'Greatbow-v1.0.0-win64.zip'
 [IO.Compression.ZipFile]::CreateFromDirectory($setup,$zip,[IO.Compression.CompressionLevel]::Optimal,$true)
 $sum=(Get-FileHash -LiteralPath $zip).Hash.ToLowerInvariant()
 [IO.File]::WriteAllText("$zip.sha256","$sum  $([IO.Path]::GetFileName($zip))"+[char]10,[Text.Encoding]::ASCII)

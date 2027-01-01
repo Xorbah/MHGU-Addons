@@ -2,13 +2,13 @@
 
 Greatbow adds a grounded ranged weapon to MHGURecomp. Plant the lower limb, commit to a slow draw and fire a single heavy greatarrow. The regular Bow keeps its own category. Greatbow has 29 forge entries, branching upgrades, six Hunter Styles and dedicated Hunter Arts.
 
-## Greatbow v1.0.0-rc.1
+## Greatbow v1.0.0
 
-[Windows release candidate](https://github.com/Xorbah/MHGU-Addons/releases/tag/greatbow-v1.0.0-rc.1) · [Installation](release/INSTALL.txt) · [Hunter Import](release/MIGRATION.md) · [Previous v0.1.1 installer](https://github.com/Xorbah/MHGU-Addons/releases/tag/greatbow-v0.1.1-r2)
+[Windows installer](https://github.com/Xorbah/MHGU-Addons/releases/tag/greatbow-v1.0.0) · [Installation](release/INSTALL.txt) · [Hunter Import](release/MIGRATION.md) · [Previous v0.1.1 installer](https://github.com/Xorbah/MHGU-Addons/releases/tag/greatbow-v0.1.1-r2)
 
-Use the supported MHGURecomp 0.20.5 Windows build and English MHGU 1.4.0 data. Extract the entire installer ZIP. Open **Install Greatbow.exe** and choose **mhgurecomp.exe**. The installer checks the game files and downloads the pinned dependencies. Open **Play Greatbow.exe** in the new **Greatbow-1.0.0-rc.1** folder. To bring over existing hunters, close the game and use **Import Hunters.exe** from this candidate's Hunter Import folder. Keep your original saves.
+Use the supported MHGURecomp 0.20.5 Windows build and English MHGU 1.4.0 data. Extract the entire installer ZIP. Open **Install Greatbow.exe** and choose **mhgurecomp.exe**. The installer checks the game files and downloads the pinned dependencies. Open **Play Greatbow.exe** in the new **Greatbow-1.0.0** folder. To bring over existing hunters, close the game and use **Import Hunters.exe** from the Hunter Import folder. Keep your original saves.
 
-[Read the release candidate audit](docs/Greatbow%20v1.0.0-rc.1%20audit.md) for installation, slope and multiplayer results.
+[Stable release checks](docs/Greatbow%20v1.0.0%20audit.md) cover the four-hunter clear and save migration. The [candidate audit](docs/Greatbow%20v1.0.0-rc.1%20audit.md) covers installation, uneven terrain and two-player tests.
 
 ## Playing Greatbow
 
@@ -21,7 +21,7 @@ See the [forge and controls guide](docs/Greatbow%20forge%20guide.md), [Hunter St
 
 ## v0.2.0 development update
 
-The balance trials below document earlier builds. The candidate uses the frozen `polish95` profile. The automated test hunter runs only in the test environment.
+The balance trials below document earlier builds. The release uses the frozen `polish95` profile. The automated test hunter runs only in the test environment.
 
 The [High Rank Guild comparison](docs/Greatbow%20Guild%20High%20Rank.md) covers 36 solo hunts against Rathian and Rajang, plus four timing trials. The new test hunter improved precision timing. All main hunts ended in three faints, leaving competitive clear times unresolved.
 
@@ -65,7 +65,7 @@ The [threat-based Emergency Release retest](docs/Greatbow%20threat%20release.md)
 
 The [v0.9.0 combat audit](docs/Greatbow%20v0.9.0%20combat.md) covers the local `final90` profile. Greatarrows gain 25% raw power and Greatbows gain 10 affinity points. Post-shot strafes travel up to 384 units. The standard draw remains three seconds with planted movement locked.
 
-The [v0.9.5 visual review](docs/Greatbow%20v0.9.5%20visuals.md) covers the local `polish95` profile. The charge meter shows Emergency Release and passive armor separately. The bow follows the hunter through recoil and strafing. The v1.0.0-rc.1 installer uses this native build and a matching feedback module that also synchronizes Emergency Release.
+The [v0.9.5 visual review](docs/Greatbow%20v0.9.5%20visuals.md) covers the local `polish95` profile. The charge meter shows Emergency Release and passive armor separately. The bow follows the hunter through recoil and strafing. The v1.0.0 installer uses this native build and a matching feedback module that also synchronizes Emergency Release.
 
 <details>
 <summary>Progression, combat and balance test history</summary>
@@ -121,7 +121,7 @@ Use Bash, x86-64 MinGW-w64 and Vulkan headers. Set `VULKAN_HEADERS` to the inclu
 
 ```bash
 out="$(mktemp -d)"
-export GB_GUILD_TRIALS=1  # Include the pinned release candidate profile
+export GB_GUILD_TRIALS=1  # Include the pinned release profile
 bash "Greatbow Feedback/build.sh" "$out/stage"
 bash "Greatbow Feedback/build.sh" "$out/fixture" --test
 echo "$out"

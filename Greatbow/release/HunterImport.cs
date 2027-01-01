@@ -131,7 +131,7 @@ class HunterImport {
         string final=Path.Combine(profile,"Hunters-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")+"-"+Guid.NewGuid().ToString("N").Substring(0,6));
         string message=hunters+"\n\nFrom\n"+folder+"\n\nNew profile\n"+final+
             "\n\nCopy all hunter slots? Existing saves will stay in place. Future progress stays separate.";
-        if(interactive && MessageBox.Show(message,"Import hunters into Greatbow v1.0.0-rc.1",
+        if(interactive && MessageBox.Show(message,"Import hunters into Greatbow v1.0.0",
             MessageBoxButtons.OKCancel,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)!=DialogResult.OK) return null;
         Closed();
         return CopySet(files,folder,final);
@@ -182,11 +182,11 @@ class HunterImport {
                 return 0;
             }
             Check(gui || (args.Length==3 && args[0]=="--import"),
-                "Usage: Import Hunters.exe --import <path to system> <Greatbow-1.0.0-rc.1 folder>");
+                "Usage: Import Hunters.exe --import <path to system> <Greatbow-1.0.0 folder>");
             string profile,source;
             if(gui) {
                 Closed();
-                string target=Pick("Choose Play Greatbow.exe inside Greatbow-1.0.0-rc.1","Play Greatbow.exe",Path.GetDirectoryName(Self),null);
+                string target=Pick("Choose Play Greatbow.exe inside Greatbow-1.0.0","Play Greatbow.exe",Path.GetDirectoryName(Self),null);
                 if(target==null) return 0;
                 profile=Path.GetDirectoryName(target);
                 string old=Path.Combine(Directory.GetParent(profile).FullName,@"Greatbow-0.1.1\save\save_0");

@@ -1,4 +1,4 @@
-"""Build the Greatbow 1.0.0-rc.1 binary delta from a verified development profile."""
+"""Build the Greatbow 1.0.0 binary delta from a verified development profile."""
 import argparse
 import gzip
 import hashlib
@@ -43,7 +43,7 @@ def build(game, dependencies, out):
     rom = game / 'data/romfs/nativeNX'
     mods = game / 'mods'
     native = mods / DE / 'exefs'
-    # The verified release candidate stages all 58 archives together.
+    # The verified release profile stages all 58 archives together.
     anim = icons = mods / DE / 'romfs/nativeNX'
     if len(list((anim/'arc/weapon/w10').glob('*.arc'))) != 55:
         raise ValueError('Expected all 55 Greatbow models')
